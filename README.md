@@ -1,23 +1,99 @@
 # Local Maximal-Canard Thresholds under Runge–Kutta Discretization: Shifts and Their Zeros
 
-**Haibo Lu** · Shanghai Institute of Technology
+**Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0009-0000-2717-5968)
 
-[Read the paper (PDF)](fold-response-law-nonlinearity.pdf) ·
-[Download the source and reproduction bundle (ZIP)](fold-response-law-nonlinearity-source.zip) ·
-[Jump to Theorem B certificate replay](#replay-theorem-b)
+[**Read the 54-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.0.0/fold-response-law-nonlinearity.pdf) ·
+[**Download the source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
+[**Replay Theorem B**](#replay-theorem-b)
 
-This preprint asks how Runge–Kutta discretization changes the parameter at
-which the attracting and repelling slow manifolds meet near a planar
-fast–slow fold. Theorem A derives the leading small-step shift and identifies
-the third-order chain-tree defect as the one that contributes to it.
-Theorem B classifies exact zero-shift step sizes for a specified three-stage
-family: two simple zeros can merge at a quadratic contact and disappear.
+The initial public manuscript and artifacts are pinned at [v1.0.0](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0).
+
+## The question
+
+Near a planar fast–slow fold, a local maximal canard appears when the
+attracting and repelling slow manifolds meet. The paper measures that
+meeting by continuing two selected invariant graphs to the **same
+section** and taking the difference of their heights. The zero of this
+difference determines the threshold. The flow and its Runge–Kutta (RK)
+discretization use the same geometric measurement, so their threshold
+parameters can be compared directly.
+
+The paper answers two different questions: **what is the leading shift
+at small steps**, and **can the shift vanish at a strictly positive step?**
+
+## Theorem A: what causes the small-step shift?
+
+For the compact classes of normalized analytic folds and finite-stage
+RK families of classical order at least two specified in the paper,
+the flow and map threshold roots are unique and simple in a common
+local parameter window. With normalized step $h$ and slow parameter
+$\varepsilon=r^2$, the leading shift in the normalized unfolding parameter is
+
+$$
+\lambda_{\mathrm{RK}}-\lambda_{\mathrm{flow}}
+  = K_\theta(J)\,h^2\varepsilon^2+\text{remainder}.
+$$
+
+- **Only one third-order defect contributes at leading order.** The coefficient
+  is proportional to the chain-tree defect
+  $\beta_\theta=b_\theta^\mathsf{T}A_\theta c_\theta-1/6$ and to a combination
+  of the fold's Taylor coefficients. The bushy-tree defect does not enter
+  after projecting the transported local error to the section. The
+  leading shift can therefore vanish for a method of classical order two:
+  the paper gives an explicit two-stage example. This is cancellation of
+  the leading threshold error, not exact equality at a positive step.
+- **The incoming graph choice matters at very small steps.** With independent
+  admissible graph selections, the remainder consists of an
+  $O(h^2r^5)$ term and an exponentially small term in $1/r^2$. The latter need
+  not be smaller than the numerical shift if the step is extremely small.
+  With the paper's second-order matching of the incoming graphs, the
+  remainder is $O(h^2r^5)$ uniformly, with no lower step restriction
+  relative to $r$.
+- **Proof idea.** The paper computes the one-step height error at a common
+  output abscissa, transports it on the two sides of the fold, and projects
+  it with half-Gaussian weights. The transverse derivative of the section
+  splitting converts the resulting height error into a parameter shift.
+
+## Theorem B: when do the flow and map thresholds agree exactly?
+
+For a specified **three-stage RK family at a Rosenzweig–MacArthur fold**,
+the paper studies the full positive-step window of the theorem rather than
+only its small-step expansion. With the other scan parameters fixed, varying
+the stated chain parameter leads to:
+
+| Parameter regime | Exact zero-shift step sizes in the stated window |
+| --- | --- |
+| Below the contact threshold | Two simple equalities |
+| At the contact threshold | One quadratic contact, and no other equality |
+| Above the contact threshold | No equality |
+
+The proof compares the **actual** map threshold with the actual flow
+threshold, not just the roots of a trial equation. It transports the trial
+graph's error to the common section, brackets the map threshold by opposite
+signs, and checks the height and curvature of a normalized threshold
+difference. A strictly positive normalization factor preserves the physical
+zeros. The [interval certificate](reproduction/CERTIFICATE.md) checks the
+bounds used for this classification and the separate marked-step diagram.
+The finite-step classification is specific to the field, family, and
+parameter ranges in the paper; it is not a general theorem for every RK method.
+
+## Where to read
+
+| Part of the paper | What it covers |
+| --- | --- |
+| §2 | Both theorem statements, their assumptions, and a proof roadmap |
+| §3 | The small-step law, the role of incoming graph selection, and the section error |
+| §4 | The finite-step classification, numerical bounds, and the marked-step comparison |
+| §5 | The van der Pol example and coefficients for standard RK methods |
+| Appendices S1–S6 | Technical estimates and the interval verification details |
+
+See the [proof map](reproduction/PROOF_MAP.md) for a more detailed cross-reference.
 
 ## Replay Theorem B
 
-The [certificate guide](reproduction/CERTIFICATE.md) maps the computations
-to the paper's hypotheses and bounds. In a fresh clone, with the tested
-Python environment (3.14.4) available:
+The [certificate guide](reproduction/CERTIFICATE.md) maps each computation
+to the bound it verifies. From a fresh clone, with the tested Python version
+(3.14.4) available:
 
 ~~~sh
 cd reproduction
@@ -28,16 +104,15 @@ python -m pip install -r requirements.txt
 make finite-audit
 ~~~
 
-The replay checks 4,416 interval boxes for the stated physical section.
-It uses Arb through python-flint and does not require rebuilding the PDF.
-This is a reproducible interval-arithmetic certificate, not a claim that
-the manuscript is formalized in Lean.
+The replay checks **4,416 interval boxes** for the specified physical
+section. It uses Arb through python-flint and does not require rebuilding
+the PDF. This is an interval-arithmetic certificate, not a claim that the
+manuscript has been formalized in Lean.
 
 ## Rebuild the paper and figures
 
-The [source directory](reproduction/) is the extracted reproduction bundle.
-Its [build and integrity manifest](reproduction/SUBMISSION_MANIFEST.md)
-lists the TeX and Python toolchain and the targets to build the paper and
-audit the figures, statements and links. The [proof map](reproduction/PROOF_MAP.md)
-locates the analytical and computational steps. The root
-[checksums](SHA256SUMS) cover the downloadable PDF and ZIP.
+The [reproduction directory](reproduction/) is an exact extraction of the
+versioned bundle. Its [build and integrity manifest](reproduction/SUBMISSION_MANIFEST.md)
+lists the TeX and Python toolchain, the paper build, and the figure, statement,
+and link audits. The plot inputs, numerical data, and production scripts
+are included. The [root checksums](SHA256SUMS) cover the downloadable PDF and ZIP.
