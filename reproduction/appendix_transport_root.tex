@@ -1,0 +1,520 @@
+\section{Exact transport and capture of the numerical root}
+\label{app:transport-root}
+
+For the section response and the root transfer in \cref{thm:displacement}, reduce \(h_0\le1\) and take
+\begin{equation}
+ \label{app-tr:small-rectangle}
+ 0<r\le r_0,\qquad 0<h\le h_0,\qquad H=hr\le r.
+\end{equation}
+Use the oriented branches \eqref{app-geom:oriented-branches} on both wings.
+
+\subsection{Secant bounds on the stopped chains}\label{sec:fold-secant-validity}
+We verify the hypotheses of \cref{app-tr:common-target} for the fold
+comparator \eqref{app-tr:shifted-comparator} on every full cell of
+\eqref{app-tr:stopped-chain}. In the straightened height
+\(W\) of \eqref{app-geom:bridge-factorization}, the base rate
+\(\mathcal P(\varsigma rz,W,L,\nu,h)\) and its \(W\)-derivative are bounded, and its partial
+\(z\)-derivative is \(O(r)\). In the inner height \(Y\) used for the
+residual one has \(Y=B(z,L)+W\), where
+\[
+ B(z,L)=r^{-2}\phi_J(\varsigma rz)+\Gamma_J^0(\varsigma rz,L).
+\]
+Hence \(|B_z|\le C(1+z)\), \(|B_{zz}|\le C\).
+Each source is within \(CH\) of the common target by the bounded
+base rates on the two graphs. The straight segment in \((z,Y)\)
+between their inputs stays in a fixed enlarged divided tube: its
+\(W\)-coordinate differs from the linear interpolation of the two
+\(W\) inputs by at most \(C|\zeta-\xi|^2\).
+On this segment \(|\mathcal P_Y|\le C\) and
+\(|(\partial_z\mathcal P)_Y|\le C(1+z)\) by the chain rule.
+Also \(|e'|\le C(1+z)\) from the divided graph slope, including the
+constant comparator shift. On a terminal evaluation extension the same
+bound follows from the bounded second \(z\)-derivative and the slope
+at zero. For \(z\) between the sources,
+\(H(1+|z|)\le C h(r+\delta)\). After a class-uniform reduction of
+\(h_0\), these bounds give \eqref{eq:fold-secant-margins} on the whole
+chain. In \(W\) coordinates the same
+test applies directly, also to two invariant graphs in
+\cref{app-geom:shielding}, using the bounded slopes established there.
+The fixed-\(r\) limit in \cref{app-tr:moving-terminal} uses these same
+contained cells. The multiplier is identical in the two coordinates. Its numerator
+before division is the difference of normal outputs at one target,
+and its denominator is the height difference at one source.
+Subtracting \(B\) cancels in each difference. At coincident inputs
+the smooth secant formula gives the same identity by continuity.
+
+The stopping count \(N\) can change with \((J,\theta,r,h,L)\).  On an
+open piece on which it is constant, all cell data are as differentiable in
+\(L\) as the graphs.  On the overlap of two adjacent pieces, adding the
+last contained cell replaces
+\[
+ P_Nd(z_N)
+ \quad\hbox{by}\quad
+ P_N\{M_Nd(z_{N+1})+\rho_N\}
+ =P_{N+1}d(z_{N+1})+P_N\rho_N.
+\]
+The two expressions agree on the overlap, as do their \(L\)-derivatives.
+
+\subsection{Gaussian products and mesh-weighted quadrature}
+
+In \eqref{eq:finite-green} the contribution of a polynomial source \(p\)
+involves \(H\sum_{k<N}P_kp(\xi_{k+1})\) on each wing. Here \(P\) denotes a positive polynomial majorant whose
+degree may increase from line to line.  Fixed algebraic powers of
+\(r^{-1}\) are absorbed by increasing the integer \(M\).
+
+
+The superscript \(\mathrm{pw}\) on a \(C_L^1\) norm means the supremum
+of the value and its total \(L\)-derivative over all open fixed-count
+patches. We first record the value estimate for general polynomial data.
+\begin{lemma}[Weighted-chain quadrature]
+ \label{app-res:quadrature-interface}
+Let \(0<r\le r_0\le1\), \(H=hr\), \(0<h\le h_0\le1\).
+Suppose a chain \(0=z_0<\cdots<z_N\), with \(z_N\asymp r^{-1}\), has
+\(c_0H\le\Delta_k=z_{k+1}-z_k\le C_0H\) on every cell. Let its
+sources \(\xi_{k+1}\) and products \(P_k\) satisfy
+\begin{align*}
+ |\xi_{k+1}-z_k|&\le CHP_*(z_{k+1}),\\
+ |P_k-e^{-2z_k^2}|&\le C(r+H)P_*(z_k)e^{-cz_k^2}
+                           +Cr^{-M}e^{-c/r^2},\\
+ |\Delta_k-H/2|&\le CH(r+H)P_*(z_{k+1})
+                      \quad\text{when }z_{k+1}\le\delta_*/r .
+\end{align*}
+Here \(P_*\) is a fixed nonnegative polynomial majorant, \(\delta_*>0\)
+is fixed and all bounds are uniform in the chain and step.
+Then every fixed polynomial \(p\) satisfies
+\begin{equation}
+ \label{app-res:weighted-quadrature}
+ H\sum_{k<N}P_kp(\xi_{k+1})
+ =2\int_0^\infty\eexp^{-2z^2}p(z)\dd z
+  +\ord(r+H)+\ord(r^{-M'}\eexp^{-c'/r^2}).
+\end{equation}
+In particular,
+\begin{equation}
+ \label{app-res:discrete-hermite-cancellation}
+ H\sum_{k<N}P_k\mathscr H_2(\xi_{k+1})
+ =\ord(r+H)+\ord(r^{-M'}\eexp^{-c'/r^2}).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+The global mesh bounds give \(HN\le C/r\) and
+\(H\sum (1+z_k)^m e^{-cz_k^2}\le C_m\), by counting nodes on unit
+intervals. Replace \(P_k\) by its Gaussian using the assumed comparison,
+then replace \(p(\xi_{k+1})\) by \(p(z_k)\) by the polynomial mean-value
+bound. The respective errors are \(O(r+H)+O(r^{-M'}e^{-c'/r^2})\)
+and \(O(H)\). Put \(f(z)=e^{-2z^2}p(z)\). In replacing \(Hf(z_k)\) by
+\(2\Delta_k f(z_k)\), inner cells cost \(O(r+H)\) in total; the others
+satisfy \(z_k\ge\delta_*/r-C_0H\) and cost only a Gaussian tail.
+The left rectangle error is at most \(\max\Delta_k\int_0^{z_N}|f'|\);
+the tail beyond \(z_N\asymp1/r\) is exponentially small. For
+\(\mathscr H_2\) use \eqref{eq:hermite-zero-moment}.
+\end{proof}
+
+For the actual chains one also needs the derivative of the quadrature.
+The mesh expansion is local to \(z_{k+1}\le\delta_*/r\).
+The derivative bounds \eqref{app-tr:mesh-L-derivative} and
+\eqref{app-tr:multiplier-L-derivative} extend through the stopping
+collar on each fixed-count parameter piece.
+\begin{lemma}[Products and half-Gaussian quadrature]
+ \label{app-tr:gaussian-quadrature}
+Uniformly on both signed chains, the cell mesh and multiplier obey,
+as long as \(z_{k+1}\le\delta_*/r\) for a fixed small \(\delta_*>0\),
+\begin{align}
+ z_{k+1}-z_k
+ &=\frac H2+\ord\bigl(HrP(z_{k+1})\bigr),
+ \label{app-tr:mesh}\\
+ M_k
+ &=1-2Hz_{k+1}
+   +\ord\bigl(HrP(z_{k+1})+H^2P(z_{k+1})\bigr),
+ \label{app-tr:multiplier-jet}\\
+ \abs{\xi_{k+1}-z_k}&\le CHP(z_{k+1}).
+ \label{app-tr:aligned-source}
+\end{align}
+On a fixed-stopping-index parameter piece, let \(\mathsf D_L\) denote the
+total \(L\)-derivative of cell data, including the motion of their sources
+and targets.  After increasing \(P\),
+\begin{align}
+ \abs{\mathsf D_Lz_k}+\abs{\mathsf D_L\xi_{k+1}}
+ &\le CrP(z_{k+1}),
+ \label{app-tr:mesh-L-derivative}\\
+ \abs{\mathsf D_LM_k}&\le CHrP(z_{k+1}).
+ \label{app-tr:multiplier-L-derivative}
+\end{align}
+On every contained cell one has positive spacing comparable to \(H\),
+\(M_k\ge1/2\), and
+\begin{equation}
+ \label{app-tr:coarse-products}
+ \begin{aligned}
+ 0<P_j&\le C\eexp^{-cz_j^2},
+ &\abs{\mathsf D_LP_j}&\le CrP(z_j)\eexp^{-cz_j^2},\\
+ H\sum_{j<N}
+ \left(P_j+r^{-1}\abs{\mathsf D_LP_j}\right)
+ (1+z_j)^m&\le C_m.
+ \end{aligned}
+\end{equation}
+These estimates hold for every degree \(m\) needed in the proof. At
+each parameter on a fixed-count patch, put \(e^P_j=P_j-\eexp^{-2z_j^2}\).
+\begin{equation}
+ \label{app-tr:product-comparison}
+ |e^P_j|+|\mathsf D_L e^P_j|
+ \le C(r+H)P(z_j)\eexp^{-cz_j^2}
+      +Cr^{-M}\eexp^{-c/r^2}.
+\end{equation}
+Put \(I_Q=\int_0^\infty e^{-2X^2}Q_{10}(X)\,\dd X\). Then
+\begin{align}
+ \left\|H\sum_{k<N}P_kQ_{10}(\xi_{k+1})-2I_Q
+ \right\|_{C_L^1,\mathrm{pw}}
+ &\le C\bigl(r+H+r^{-M}\eexp^{-c/r^2}\bigr),
+ \label{app-tr:Q-quadrature}\\
+ \left\|H\sum_{k<N}P_k\mathscr H_2(\xi_{k+1})
+ \right\|_{C_L^1,\mathrm{pw}}
+ &\le C\bigl(r+H+r^{-M}\eexp^{-c/r^2}\bigr).
+ \label{app-tr:H-quadrature}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+
+On the inner cells the canonical horizontal speed is
+\(X^2-Y_0(X)=1/2\). Write \(\mathcal P^w\) for the base rate
+evaluated on the incoming numerical graph, so \(z_{k+1}-z_k=H\mathcal P^w\).
+In \eqref{app-geom:bridge-base-quotient}, \(Q_J(0)=1/2\),
+\(Q_J(x)-Q_J(0)=O(rz)\) and \(W=O(r)\) by
+\eqref{app-geom:projection-control}; the bounded divided remainder is
+\(O(\nu)\). This gives \eqref{app-tr:mesh}. Independently the aligned
+source satisfies \(\xi_{k+1}-z_k=H\mathcal P^e(\xi_{k+1})=O(H)\)
+by \eqref{app-tr:aligned-target}. The normal multiplier comes from
+\eqref{app-tr:exact-multiplier} in \(W\): \(R=1-Hz\kappa_J(x)+O(H^2z^2)\),
+\(\kappa_J(0)=2\), and the comparator slope is \(O(r)\). These give
+\eqref{app-tr:multiplier-jet}.
+For the differentiated mesh use straightened height on a fixed-count patch. Along the incoming graph
+\(\mathcal P^w(z,L)=\mathcal P(\varsigma rz,w(z,L),L,\nu,h)\) satisfies
+\[
+ \mathcal P^w_z=\varsigma r\mathcal P_x+\mathcal P_W w_z=O(r),
+ \qquad \mathcal P^w_L=\mathcal P_L+\mathcal P_W w_L=O(r)
+\]
+by \eqref{app-geom:bridge-base-quotient}, \cref{app-geom:projection-control,eq:bridge-parameter-jet}. For a matched rule this
+uses its admitted collar jets on the stopping overlap and the same
+inward propagation in \cref{app-geom:construction}. The shifted
+flow comparator has the same bounds. Write \(\ell_k=\mathsf D_Lz_k\).
+The fixed target gives \(\ell_0=0\), and differentiating
+\(z_k=z_{k+1}-H\mathcal P^w(z_{k+1},L)\) gives exactly
+\begin{equation}
+ \ell_{k+1}
+ =\{1+HrA_k\}\ell_k+HrB_k,
+ \qquad
+ \abs{A_k}\le C,\qquad \abs{B_k}\le P(z_{k+1}).
+ \label{app-tr:mesh-sensitivity-recurrence}
+\end{equation}
+Here the factor \(1+HrA_k\) is \((1-H\mathcal P^w_z)^{-1}\) and
+\(rB_k=\mathcal P^w_L/(1-H\mathcal P^w_z)\). Iteration gives
+\begin{equation}
+ \abs{\ell_k}
+ \le CrH\sum_{j<k}P(z_{j+1})
+       \prod_{j<\ell<k}\{1+CHr\}
+ \le CrP_1(z_k).
+ \label{app-tr:mesh-sensitivity-bound}
+\end{equation}
+Since \(Hr k\le Crz_k\le C\delta\), the product in
+\eqref{app-tr:mesh-sensitivity-bound} is uniformly bounded; the remaining
+mesh sum is bounded by a polynomial integral.  Differentiating the
+aligned-target equation gives the
+same bound for \(\mathsf D_L\xi_{k+1}\). To differentiate the secant
+multiplier use \(W\) coordinates. In them \(V_W=R+Hr\mathcal B_W\),
+\(R_z=O(H)\) and the source velocities are \(O(rP)\). The flow
+comparator's slope and its first \((z,L)\) derivatives are \(O(r)\)
+by \eqref{eq:bridge-second-jet}.
+Consequently \(\mathsf D_L\overline V_W=O(HrP)\),
+\(\mathsf D_L(Ha\overline e')=O(HrP)\), and differentiation of
+\(Ha\overline V_z\) costs at most \(O(HrP)\), since
+\(V_z=R_zW+\varsigma Hr^2\mathcal B_x\).
+The denominator margin in \eqref{app-tr:exact-multiplier} now
+gives \eqref{app-tr:multiplier-L-derivative}.
+
+On all cells the aligned multiplier satisfies
+\(\log M_k\le-cHz_{k+1}+CH\) and \(M_k\ge1/2\), by the secant bounds and
+\eqref{app-geom:bridge-damping}. Apply \eqref{app-tr:segment-product}
+on every subchain; in particular \(0<P_j\le Ce^{-cz_j^2}\) and
+\begin{equation}\label{app-tr:weighted-polynomial-sum}
+ H\sum_{k<N}e^{-cz_k^2}(1+z_k)^m\le C_m .
+\end{equation}
+For the derivative, differentiate the finite recurrence
+\(P_{j+1}=M_jP_j\):
+\begin{equation}
+ \mathsf D_LP_j
+ =\sum_{\ell<j}
+   \left(\prod_{k<\ell}M_k\right)
+   (\mathsf D_LM_\ell)
+   \left(\prod_{\ell<k<j}M_k\right).
+ \label{app-tr:differentiated-product}
+\end{equation}
+Each summand contains \(HrP(z_{\ell+1})\) by
+\eqref{app-tr:multiplier-L-derivative}.  The two segment products in
+\eqref{app-tr:segment-product} combine to
+\(CP(z_j)\eexp^{-cz_j^2}\).  Summing the remaining factor \(H\) gives
+\[
+ \abs{\mathsf D_LP_j}
+ \le CrP(z_j)\eexp^{-cz_j^2}.
+\]
+Applying \eqref{app-tr:weighted-polynomial-sum} once more proves the last
+bound in \eqref{app-tr:coarse-products}.
+
+Put
+\[
+ \overline M_k
+ =\exp\{-2(z_{k+1}^2-z_k^2)\}.
+\]
+Equations \eqref{app-tr:mesh} and
+\eqref{app-tr:multiplier-jet} give
+\begin{equation}\label{app-tr:cell-value-comparison}
+ \abs{M_k-\overline M_k}\le CH(r+H)P(z_{k+1}),\qquad z_{k+1}\le\delta_*/r .
+\end{equation}
+The exact product--Duhamel identity
+\begin{equation}
+ \label{app-tr:product-duhamel}
+ P_j-\prod_{k<j}\overline M_k
+ =\sum_{\ell<j}
+   \left(\prod_{k<\ell}M_k\right)
+   (M_\ell-\overline M_\ell)
+   \left(\prod_{\ell<k<j}\overline M_k\right)
+\end{equation}
+with \eqref{app-tr:cell-value-comparison} and the segment estimates proves the value part of
+\eqref{app-tr:product-comparison}; the ideal product telescopes exactly to
+\(\eexp^{-2z_j^2}\). For the derivative, \eqref{app-tr:coarse-products}
+and \eqref{app-tr:mesh-L-derivative} give directly
+\[
+ |\mathsf D_L e^P_j|\le|\mathsf D_LP_j|+
+  4z_j\eexp^{-2z_j^2}|\mathsf D_Lz_j|\le CrP(z_j)e^{-cz_j^2}.
+\]
+For prefixes reaching \(\delta_*/r\), each of the
+actual and ideal products, together with its derivative, already has
+size \(O(r^{-M}e^{-c'/r^2})\) by \eqref{app-tr:segment-product} and
+\eqref{app-tr:differentiated-product}. This proves
+\eqref{app-tr:product-comparison} throughout the chain.
+The value quadratures now follow from \cref{app-res:quadrature-interface}
+using the global mesh, source and product bounds just proved.
+
+For the derivative, differentiate the \emph{whole} sum on a fixed-\(N\)
+patch. Both polynomials \(p=Q_{10},\mathscr H_2\) are independent of \(L\);
+their limiting integrals are constant. Thus the differentiated sum is
+\[
+ H\sum_{k<N}\big[(\mathsf D_LP_k)p(\xi_{k+1})+
+     P_k p'(\xi_{k+1})\mathsf D_L\xi_{k+1}\big]=O(r)
+\]
+by \eqref{app-tr:mesh-L-derivative} and \eqref{app-tr:coarse-products}.
+More explicitly, let \(A=\{k:z_{k+1}>\delta_*/r\}\) at the parameter
+being estimated. By the global mesh and \eqref{app-tr:coarse-products},
+\begin{equation}\label{app-tr:outer-tail}
+ H\sum_{k\in A}\big(P_k+r^{-1}|\mathsf D_LP_k|\big)(1+z_k)^m
+ +\int_{\delta_*/(2r)}^\infty e^{-cz^2}(1+z)^m\,\dd z
+ \le C r^{-M}e^{-c'/r^2}.
+\end{equation}
+A node crossing \(\delta_*/r\) changes
+only which pointwise bound applies, never the differentiated expression.
+This proves \cref{app-tr:Q-quadrature,app-tr:H-quadrature}.
+\end{proof}
+
+\subsection{The two terminal-data regimes}
+
+The two regimes of \cref{thm:displacement} require different estimates
+of the terminal term \(P_Nd(z_N,L)\) in \eqref{eq:finite-green}.
+The exact residual of the shifted flow comparator can be written, on the
+side \(\varsigma\), as
+\begin{equation}
+ \label{app-tr:oriented-residual}
+ \rho_{\varsigma,k}
+ =-\varsigma H^3\mathcal Q_\varsigma
+       (r,H,\xi_{k+1},L),
+\end{equation}
+where \cref{prop:exact-residual} gives
+\begin{equation}
+ \label{app-tr:full-residual-quotient}
+ \mathcal Q_\varsigma(r,H,z,L)
+ =rQ_{10}(z)+H\gamma_\theta\mathscr H_2(z)
+  +\ord\bigl(r^2P(z)+rHP(z)+H^2P(z)\bigr).
+\end{equation}
+The quotient here is pulled back to \(z=|X|\) on the chosen wing:
+its signed graph argument is \(X=\varsigma \xi_{k+1}\).
+Both displayed polynomials are even.
+
+
+For the reference comparison the terminal discrepancy in divided height
+is bounded by \(Cr^{-M}\). Thus for independent selections the terminal
+term on the reference graphs obeys
+\begin{equation}
+ \label{app-tr:arbitrary-terminal}
+ \abs{P_Nd_\varsigma(z_N,L)}
+ \le Cr^{-M}\eexp^{-c/r^2}.
+\end{equation}
+
+Changing from the reference graphs to arbitrary graphs costs the bound in \eqref{eq:selection-shielding}.
+For a fold-matched pair \(\mathfrak p\), compare the pair itself.  In the inner coordinate, condition
+\eqref{eq:fold-matched-condition} and the comparator shift define on the
+original normalized collar
+\[
+ \gamma_{\varsigma,h}(z,L)
+ =H^{-2}d_{\varsigma,h}(z,L).
+\]
+At the moving terminal of \eqref{app-tr:stopped-chain} this gives
+\begin{equation}
+ \label{app-tr:matched-terminal}
+ d_{\varsigma,h}(z_N,L)
+ =H^2\gamma_{\varsigma,h}(z_N(L),L),
+ \qquad
+ \norm{\gamma_{\varsigma,h}(z_N(\cdot),\cdot)}_{C_L^1,\mathrm{pw}}
+ \le C_{\mathfrak p}r^{-M}.
+\end{equation}
+The Gaussian endpoint product now
+gives
+\begin{equation}
+ \label{app-tr:matched-terminal-shielding}
+ \norm{P_N\gamma_{\varsigma,h}(z_N(\cdot),\cdot)}_{C^0}
+ \le C_{\mathfrak p}r^{-M}\eexp^{-c/r^2}.
+\end{equation}
+
+In \eqref{eq:finite-green}, the weighted remainder is
+\(O(H^2(r^2+rH+H^2))\) and the Hermite term is \(O(H^3(r+H))\)
+up to Gaussian tails, by \cref{app-tr:gaussian-quadrature}.
+Since \(H\le r\), these give \eqref{eq:one-side-response}, and for
+the matched pair give
+\begin{equation}
+ \label{app-tr:matched-one-side}
+ \left\|
+ \frac{d_{\varsigma,h}(0,\cdot)}{H^2}
+ +2\varsigma rI_Q
+ \right\|_{C^0}
+ \le C_{\mathfrak p}
+ \left(r^2+rH+r^{-M}\eexp^{-c/r^2}\right).
+\end{equation}
+
+For the derivative at fixed \(r\), retain the full quotient
+\(\mathcal Q_\varsigma\) at zero step.
+\begin{lemma}[Moving-terminal cancellation]
+ \label{app-tr:moving-terminal}
+For each fixed \(0<r\le r_0\) and every fold-matched rule
+\(\mathfrak p\), there is a function
+\(\chi_\varsigma^{\mathfrak p}(J,r,L,\theta)\) such that
+\begin{equation}
+ \label{app-tr:fixed-r-one-side-limit}
+ \left\|
+ \frac{d_{\varsigma,h}(0,\cdot)}{H^2}
+ -\chi_\varsigma^{\mathfrak p}(J,r,\cdot,\theta)
+ \right\|_{C_L^1}
+ \le C_{r,\mathfrak p}h.
+\end{equation}
+Moreover,
+\begin{equation}
+ \label{app-tr:chi-fold-asymptotic}
+ \chi_\varsigma^{\mathfrak p}
+ =-2\varsigma rI_Q
+  +\ord\bigl(r^2+r^{-M}\eexp^{-c/r^2}\bigr)
+\end{equation}
+in \(C_L^0\), uniformly over the fold and method classes as
+\(r\downarrow0\).
+\end{lemma}
+
+\begin{proof}
+
+Work at fixed \(r\) on an open \(N\)-cell patch.
+\Cref{app-tr:mesh-L-derivative} bounds all source and target velocities by
+\(C_r\) for the total derivative \(\mathsf D_L\) along the nodes.
+We first estimate the undivided graph error along the entire chain.
+Write \(d_j=d(z_j(L),L)\). At fixed \(r\), admissibility bounds the
+individual graph jets. In the exact secant formula
+\eqref{app-tr:exact-multiplier} the identity step has multiplier one.
+Smooth stage increments therefore give
+\(|M_j|\le1+C_rH,\ |\mathsf D_LM_j|\le C_rH\), even for nonlinear normal
+dependence. The divided residual \eqref{app-tr:oriented-residual} gives
+\(|\rho_j|+|\mathsf D_L\rho_j|\le C_rH^3\). By \eqref{app-tr:matched-terminal}
+the terminal value and its total derivative are \(O_{r,\mathfrak p}(H^2)\).
+Differentiating \(d_j=M_jd_{j+1}+\rho_j\), and setting
+\(a_j=|d_j|+|\mathsf D_Ld_j|\), gives
+\begin{equation}\label{eq:fixed-radius-chain-error}
+ a_j\le (1+C_rH)a_{j+1}+C_rH^3,\qquad
+ \max_{0\le j\le N}a_j\le C_{r,\mathfrak p}H^2 ,
+\end{equation}
+since \(NH\le C_r\).
+
+At the same terminal \(Z=z_N(L)\), put
+\(\gamma_0(z,L)=U_{\varsigma,2}(\varsigma rz,L)-q_\theta\).
+Matching in \(C_x^3C_L^1\) gives
+\(\gamma_{\varsigma,h}(Z,L)-\gamma_0(Z,L)=O_{C_L^1,r,\mathfrak p}(h)\)
+because \(\mathsf D_L=\partial_L+Z'\partial_z\) and \(Z'=O_r(1)\).
+Let \(p_\varsigma>0\) be the inward speed of the selected flow and
+\(G_k=G_\varsigma(0,z_k;r,L)\) its normal transport to the section,
+normalized by \(G_0=1\). We first compare a single cell.
+\begin{align}
+ z_{k+1}-z_k
+ &=Hp_\varsigma(z_{k+1},r,L)+\ord_{C_L^1,r}(H^2),
+ \label{app-tr:fixed-r-mesh}\\
+ M_k
+ &=\frac{G_\varsigma(0,z_{k+1};r,L)}
+         {G_\varsigma(0,z_k;r,L)}
+   +\ord_{C_L^1,r}(H^2),
+ \label{app-tr:fixed-r-multiplier}\\
+ \xi_{k+1}&=z_k+\ord_{C_L^1,r}(H),
+ \label{app-tr:fixed-r-source}\\
+ \mathcal Q_\varsigma(r,H,\xi_{k+1},L)
+ &=\mathcal Q_\varsigma(r,0,z_k,L)
+   +\ord_{C_L^1,r}(H).
+ \label{app-tr:fixed-r-residual}
+\end{align}
+Indeed the common-target identity gives
+\(z_{k+1}-\xi_{k+1}=Ha\,d_{k+1}/(1-Ha\overline e')\) with bounded
+\(C_L^1\) factors at fixed \(r\). Replacing the two secant inputs by
+points on the unshifted flow graph costs \(O_{C_L^1,r}(H^2)\) in
+height, including the shift \(q_\theta H^2\). In \(M_k-1\) all
+input-dependent terms carry \(H\). Thus even the differentiated normal
+nonlinearity contributes only \(O_r(H)(|d_{k+1}|+|\mathsf D_Ld_{k+1}|+H^2)\).
+The derivative of the full RK update in its signed step at zero is the
+flow vector field. Hence at the flow graph the target-aligned
+linearization has the same first-order term as the normal flow transport
+over the cell. The bounded second derivatives of the step and flow
+give the \(O_{C_L^1,r}(H^2)\) remainder in
+\eqref{app-tr:fixed-r-multiplier}.
+
+For the source term in the fixed-radius limit use the mixed quotient derivatives in
+\cref{sec:divided-proof}. Write \(Q_0(z,L)=\mathcal Q_\varsigma(r,0,z,L)\)
+and \(G(z)=G_\varsigma(0,z;r,L)\). On the overlap
+\(\Gamma_h=d/H^2=\gamma_0+O_{C_x^3C_L^1,r}(h)\). Its exact equation is
+\(\Gamma_h(z_k)=M_k\Gamma_h(z_{k+1})-\varsigma H\mathcal Q_\varsigma(r,H,\xi_{k+1},L)\).
+The outward difference is
+\((G_{k+1}\Gamma_h(z_{k+1})-G_k\Gamma_h(z_k))/(z_{k+1}-z_k)\).
+By \cref{app-tr:fixed-r-mesh,app-tr:fixed-r-multiplier,app-tr:fixed-r-residual}
+the result tends to \(\varsigma GQ_0/p_\varsigma\).
+The comparison in the spatial matching norm controls the difference
+quotient also after an \(L\)-derivative. Taking a collar cell at each
+base point yields
+\begin{equation}\label{app-tr:continuous-compatibility}
+ (G\gamma_0)_z=\varsigma G Q_0/p_\varsigma .
+\end{equation}
+Consequently the expression
+\begin{equation}\label{app-tr:continuous-stopped-expression}
+ \chi_\varsigma=G(Z)\gamma_0(Z,L)-
+          \varsigma\int_0^Z G(z)Q_0(z,L)\,\frac{\dd z}{p_\varsigma(z)}
+\end{equation}
+is independent of the stopping point on the overlap. In its total derivative
+the endpoint terms \(Z'[(G\gamma_0)_z-\varsigma GQ_0/p_\varsigma]\)
+cancel exactly.
+
+In \eqref{app-tr:product-duhamel} take the comparison multiplier
+\(G_{k+1}/G_k\). The cell error is \(O_{C_L^1,r}(H^2)\), and
+\(|\mathsf D_L M_k|=O_r(H)\) gives bounded prefix and suffix derivatives over
+\(NH\le C_r\). Thus
+\(\max_j\|P_j-G_j\|_{C_L^1}\le C_{r,\mathfrak p}H\).
+Use the same \(Z=z_N(L)\) on both sides. Replacing each divided forcing
+cell \(HP_k\mathcal Q_\varsigma\) by
+\(\Delta_k G_kQ_0(z_k)/p_\varsigma(z_k)\) costs \(O_{C_L^1,r}(H^2)\).
+For its integrand \(f=GQ_0/p_\varsigma\) the integral-minus-rectangle
+error is \(\Delta_k^2\int_0^1(1-t)f_z(z_k+t\Delta_k,L)\dd t\).
+Since \(\Delta_k,\mathsf D_L\Delta_k=O_r(H)\) and \(\mathsf D_Lz_k=O_r(1)\), its
+total derivative has the same order. The accumulated forcing error is
+\(O_{C_L^1,r}(H)\). The terminal product error is \(O_{C_L^1,r,\mathfrak p}(h)\)
+by matching at \(Z\) and the product estimate. This proves
+\eqref{app-tr:fixed-r-one-side-limit} on the patch.
+On overlapping patches \eqref{app-tr:exact-cell-recurrence} identifies the
+two complete stopped sums and hence their derivatives. The continuous
+expression is independent of \(Z\), so the estimates paste across the
+window. Taking \(h\downarrow0\) in \eqref{app-tr:matched-one-side}
+proves \eqref{app-tr:chi-fold-asymptotic}.
+\end{proof}

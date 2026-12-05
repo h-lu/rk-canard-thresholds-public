@@ -1,0 +1,124 @@
+\section{Affine normalization and exact Runge--Kutta covariance}
+\label{app:affine-normalization}
+
+
+For the physical fold in \cref{prop:affine-normalization} the scales and shear are
+\begin{equation}
+ \label{eq:affine-scales}
+ a_x=\frac{2}{\tau f_{uu}},
+ \qquad
+ a_y=-\frac{a_x}{\tau f_v},
+ \qquad
+ a_\eps=-\frac{1}{\tau^2f_vg_u},
+ \qquad
+ a_\lambda=-\frac{2g_u}{\tau\mathcal T},
+\end{equation}
+\begin{equation}
+ \label{eq:affine-fold-shear}
+ \ell=\frac{2g_u\widehat f_{u\mu}}
+              {\tau f_{uu}\mathcal T}.
+\end{equation}
+The six noncanonical coefficients for this gauge are
+\begin{equation}
+ \label{eq:affine-normalized-coefficients}
+ \begin{aligned}
+ A&=\frac{\tau a_x^2}{6}f_{uuu},
+ &B&=\tau a_y f_{uv},\\
+ C_\eps&=\tau a_\eps
+       \left(f_{u\eta}-\frac{f_{uv}f_\eta}{f_v}\right),
+ &E&=\frac{a_x g_{uu}}{2g_u},\\
+ F_s&=\frac{a_y g_v}{a_x g_u},
+ &S_\eps&=\frac{a_\eps}{a_x g_u}
+       \left(g_\eta-\frac{g_vf_\eta}{f_v}\right).
+ \end{aligned}
+\end{equation}
+If along a specified regime the normalized displacement satisfies
+\begin{equation}
+ \label{eq:normalized-coefficient-law}
+ \lambda_{\rk}-\lambda_{\fl}
+ =K_\theta(J)h^2\eps^2+o(h^2\eps^2),
+\end{equation}
+the corresponding physical coefficient and law are
+\begin{equation}
+ \label{eq:physical-coefficient-transform}
+ \boxed{
+ K_\theta^{\phys}
+ =\frac{a_\lambda}{\tau^2a_\eps^2}K_\theta(J),}
+ \qquad
+ \mu_{\rk}-\mu_{\fl}
+ =K_\theta^{\phys}k^2\eta^2+o(k^2\eta^2).
+\end{equation}
+The transformation is affine in the frozen parameters and state, with a
+constant time scale. A nonlinear change of state or a state-dependent
+change of time followed by discretization generally changes the RK map.
+
+\begin{corollary}[Uniformity over compact physical families]
+ \label{cor:uniform-physical-families}
+Suppose the physical germs in a compact family are holomorphic on a common
+neighbourhood, depend continuously on the family parameter in its supremum
+norm, and satisfy uniform versions of
+\eqref{eq:physical-fold-conditions} and \(\mathcal T\ne0\); in particular,
+assume that \(\abs{f_v}\), \(\abs{f_{uu}}\), \(\abs{g_u}\),
+\(\abs{\mathcal T}\), and \(-f_vg_u\) have positive uniform lower bounds.
+Then one may choose common normalized polydiscs and a single \(\tau>0\) so
+that the affine images form a normalized analytic fold class in the sense of
+\cref{def:normalized-fold-class}.  The affine scales and their inverses are
+uniformly bounded, and every uniform normalized threshold estimate transfers
+to the physical family through \eqref{eq:physical-normalized-variables} and
+\eqref{eq:physical-coefficient-transform}.
+\end{corollary}
+
+\begin{proof}[Proof of \cref{prop:affine-normalization,cor:uniform-physical-families}]
+The fold curve at \(\eta=0\) solves \(f=f_u=0\). Its Jacobian in
+\((v,u)\) is triangular with nonzero diagonal \(f_v,f_{uu}\).
+Implicit differentiation gives
+\[
+ \begin{gathered}
+ v'_{\rm fold}=-f_\mu/f_v,\qquad u'_{\rm fold}=-\widehat f_{u\mu}/f_{uu},\\
+ (g|_{\rm fold})'=\widehat g_\mu-g_u\widehat f_{u\mu}/f_{uu}=\mathcal T/f_{uu}.
+ \end{gathered}
+\]
+
+Write \(\mathcal A(z)=Pz+q_{\eps,\lambda}\) for
+\eqref{eq:affine-normalization-map}, with \(P=\diag(a_x,a_y)\).
+The transformed field is \(F_J=\tau P^{-1}(f,\eta g)\circ\mathcal A\)
+at \(\eta=a_\eps\eps,\ \mu=a_\lambda\lambda\). The scales
+\eqref{eq:affine-scales} give
+\[
+ \tau a_x f_{uu}/2=1,\qquad \tau a_y f_v/a_x=-1,\qquad
+ \tau a_\eps a_x g_u/a_y=1 .
+\]
+The vertical translation cancels the pure fast \(\eps,\lambda\) terms
+since \(f_u=0\), and \(f_vg_u<0\) gives \(a_\eps>0\).
+The fast \(x\lambda\) and slow-bracket \(\lambda\) coefficients are
+\(\tau(f_{uu}\ell+\widehat f_{u\mu}a_\lambda)\) and
+\((g_u\ell+\widehat g_\mu a_\lambda)/(a_xg_u)\).
+The shear \eqref{eq:affine-fold-shear} gives respectively \(0,-1\).
+With \(\ell=0\) and \(a_\lambda=-a_xg_u/\widehat g_\mu\), the second
+still equals \(-1\) and the first gives \eqref{eq:fixed-section-D}.
+Differentiating \(F_J\) gives the six coefficients
+\eqref{eq:affine-normalized-coefficients}. All remaining Taylor monomials
+have weight at least four in the fast equation and three inside the slow
+bracket. The real affine transformation preserves holomorphicity and reality.
+
+For each normalized stage \(Z_i\), multiplication of
+\eqref{eq:normalized-rk-map} by \(P\) gives
+\[
+ \mathcal A(Z_i)=\mathcal A(z)+\tau h\sum_j a_{ij}(f,\eta g)(\mathcal A(Z_j)).
+\]
+The same identity for the weighted output proves exact conjugacy for
+\(k=\tau h\), including implicit stages on the branch from zero step.
+The stage substitution in \eqref{eq:rk-adjoint} gives the returning stages;
+local stage uniqueness identifies the contained branch. On \(x=0\) the physical abscissa is
+\(u=\ell\lambda\), and the common vertical translation cancels in the splitting.
+Hence \(\Delta^{\phys}(\mu)=a_y\Delta(\mu/a_\lambda)\) and
+\(\mu_\bullet=a_\lambda\lambda_\bullet\). Substitution of
+\(h=k/\tau,\ \eps=\eta/a_\eps\) gives \eqref{eq:physical-coefficient-transform}.
+
+On the compact family of \cref{cor:uniform-physical-families}, the jet
+formulas and uniform denominator bounds control the scales, their nonzero
+inverses and the shear. A smaller common polydisc maps inside the
+physical holomorphic neighbourhood. Taylor projection is continuous in
+the \(H^\infty\) topology on nested polydiscs, hence the normalized data
+are compact. Here \(D=0\), so the uniform unfolding bound is \(D+2=2\).
+\end{proof}

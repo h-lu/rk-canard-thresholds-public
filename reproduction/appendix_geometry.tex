@@ -1,0 +1,785 @@
+\section{Uniform invariant-graph geometry}
+\label{app:fold-geometry}
+
+For \cref{prop:fold-geometry} we construct the actual graphs, compare
+the section heights of two selections on the same wing of the same
+dynamics, and compute the transverse flow slope.
+
+Recall \(L_0(J)\) from \eqref{eq:main-L0-definition}.  It is continuous and
+bounded on \(\Gclass\).  Fix \(L_*>0\) so that
+\(\abs{L_0(J)}\le L_*-2\) for every \(J\in\Gclass\), and put
+\(\Lambda=[-L_*,L_*]\).  All reductions below preserve this fixed
+parameter interval.
+
+The collars, overlaps, critical graph \(\phi_J\), and pasted heights are
+those of \cref{def:admissible-selection}. After shrinking \(\delta\),
+\(\partial_y f_J\) stays bounded away from zero for \(|x|\le3\delta\),
+uniformly on the compact class.
+
+\subsection{The divided flow equation}
+
+Put \(\nu=r^2\) temporarily and write
+\begin{equation}
+ \label{app-geom:divided-coordinate}
+ \eps=\nu,
+ \qquad \lambda=\nu L,
+ \qquad y=\phi_J(x)+\nu v.
+\end{equation}
+The identity \(f_J(x,\phi_J(x);0,0)=0\) makes
+\(f_J(x,\phi_J(x)+\nu v;\nu,\nu L)\) analytically divisible by \(\nu\).
+Consequently the normalized flow has the divided form
+\begin{equation}
+ \label{app-geom:divided-flow}
+ \dot x=\nu\mathcal A_J(x,v,L,\nu),
+ \qquad
+ \dot v=\mathcal B_J(x,v,L,\nu).
+\end{equation}
+
+To locate the reduced normal equilibrium, set on the critical graph
+\begin{equation}
+ \label{app-geom:critical-coefficients}
+ \begin{aligned}
+  a_J(x)&=\partial_\eps f_J(x,\phi_J(x);0,0),
+  &b_J(x)&=\partial_\lambda f_J(x,\phi_J(x);0,0),\\
+  c_J(x)&=\partial_y f_J(x,\phi_J(x);0,0),
+  &q_J(x)&=g_J(x,\phi_J(x);0,0).
+ \end{aligned}
+\end{equation}
+All apparent singularities at \(x=0\) in
+\begin{equation}
+ \label{app-geom:reference-graph}
+ \begin{gathered}
+ Q_J(x)=q_J(x)/\phi_J'(x),\qquad \kappa_J(x)=-c_J(x)\phi_J'(x)/x,\\
+ \Gamma_J^0(x,L)=(Q_J(x)-a_J(x)-Lb_J(x))/c_J(x)
+ \end{gathered}
+\end{equation}
+are removable.  After reducing \(\delta\), compactness gives constants
+independent of \(J\) such that
+\begin{equation}
+ \label{app-geom:coercivity}
+ 0<Q_-\le Q_J(x)\le Q_+,
+ \qquad
+ 0<\kappa_-\le\kappa_J(x)\le\kappa_+.
+\end{equation}
+
+Set \(v=\Gamma_J^0+e\). At \(\nu=0\) the divided fast rate is
+\(Q_J(x)+c_J(x)e\). By \eqref{app-geom:coercivity} it stays positive
+on a fixed tube \(|e|\le e_*\), uniformly for \(|x|\le\delta,\ L\in\Lambda\)
+and small \(\nu\). Analytic division of \eqref{app-geom:divided-flow} gives
+\begin{equation}
+ \label{app-geom:scalar-fold-equation}
+ \nu\mathcal A_J(x,e,L,\nu)\partial_xe
+ =x\kappa_J(x)e+\nu\mathcal F_J(x,e,L,\nu),
+ \qquad
+ 0<A_-\le\mathcal A_J\le A_+.
+\end{equation}
+The normal coefficient \(x\kappa_J(x)\) vanishes at the fold; the rate per unit \(x\) is \(x\kappa_J/(\nu\mathcal A_J)\).  In
+the signed coordinate
+\begin{equation}
+ \label{app-geom:signed-coordinate}
+ x=\varsigma rz,
+ \qquad
+ \varsigma=-1\quad(q=\att),
+ \qquad
+ \varsigma=1\quad(q=\rep),
+\end{equation}
+fix one solution \(e\) and evaluate \(\mathcal A_J\) along it. The
+homogeneous factor carrying its centered height from \(t\) to \(z\) in
+variation of constants is
+\(G(z,t)=\exp[-\int_z^t s\,\kappa_J/\mathcal A_J\,\dd s]\). Thus
+\begin{equation}
+ \label{app-geom:gaussian-propagator}
+ \abs{G(z,t)}\le C\exp\{-c(t^2-z^2)\},
+ \qquad 0\le z\le t\le\delta/r.
+\end{equation}
+
+\subsection{Collar graphs and continuation to the fold}
+
+First construct the actual oriented step in divided coordinates. The
+stage calculation is local to the original field; the completion in
+this lemma serves the independent reference graphs.
+\begin{lemma}[Uniform divided stages and completed collar maps]
+ \label{app-geom:completed-collar-map}
+Let \(q\in\{\att,\rep\}\) and \(K_q=I_q^{\rm col}\times\Lambda\). On the attracting collar take the positive
+step with tableau \(\theta\); on the repelling collar take the negative
+step with tableau \(\theta^\dagger\).  After reducing \(r_0,h_0\), the
+corresponding stage branch exists on a fixed divided-coordinate
+neighbourhood and has the form
+\begin{equation}
+ \label{app-geom:local-divided-map}
+ P_{q,p}(w,v)=
+ \bigl(w+h\nu\mathcal A_{q,p}(w,v),
+       v+h\mathcal B_{q,p}(w,v)\bigr),
+ \qquad w=(x,L),
+\end{equation}
+where the \(L\)-component of \(\mathcal A_{q,p}\) is zero and
+\(p=(J,\nu,h,\theta)\).  The factors and their state derivatives through
+order eight are bounded uniformly.  On a fixed normal strip one can
+complete \eqref{app-geom:local-divided-map} to a global diffeomorphism
+\(\widetilde P_{q,p}\), equal to the local branch on a smaller fixed
+neighbourhood, such that the strip is invariant, every fixed-\(v\) base map is
+invertible. Write \(\mathcal L_{ij}\) for the Lipschitz bounds with
+respect to \(w,v\) (columns) of the base increment and the full normal
+output (rows). Then
+\begin{equation}
+ \label{app-geom:completed-map-derivatives}
+ \begin{aligned}
+  \mathcal L_{11},\mathcal L_{12}&\le Ch\nu,&
+  \mathcal L_{21}&\le Ch,&
+  \mathcal L_{22}&\le1-\kappa h,\\
+  \norm{D^j(h\nu\widetilde{\mathcal A}_{q,p})}&\le C_jh\nu
+       &&(1\le j\le8),&
+  \norm{D_w(v+h\widetilde{\mathcal B}_{q,p})}&\le C_1h,\\[-1mm]
+  \norm{D^j(v+h\widetilde{\mathcal B}_{q,p})}&\le C_jh
+       &&(2\le j\le8).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the absolute row and weight bounds \(B_A,B_b\) from \cref{def:rk-family}
+and the paragraph following \eqref{eq:rk-contained-inverse}.
+Write an input and its stages as
+\[
+ y=\phi_J(x)+\nu v,
+ \qquad
+ Y_i=\phi_J(X_i)+\nu V_i.
+\]
+There is an analytic function \(\widehat f_J\), on a fixed neighbourhood
+of the divided collar, for which
+\[
+ f_J(x,\phi_J(x)+\nu v;\nu,\nu L)
+ =\nu\widehat f_J(x,v,L,\nu).
+\]
+In the next two displays write \(\tau=\tau_\varsigma=-\varsigma h\)
+for the signed RK step, with the forward tableau on the attracting
+wing and its adjoint on the repelling wing. The stage equations are
+\begin{equation}
+ \label{app-geom:divided-stage-system}
+ \begin{aligned}
+  X_i&=x+\tau\nu\sum_m a_{im}(\vartheta)
+        \widehat f_J(X_m,V_m,L,\nu),\\
+  V_i&=v+\tau\sum_m a_{im}(\vartheta)
+       g_J(X_m,\phi_J(X_m)+\nu V_m;\nu,\nu L)\\
+     &\hspace{17mm}
+       -\frac{\phi_J(X_i)-\phi_J(x)}{\nu}.
+ \end{aligned}
+\end{equation}
+The last quotient has the nonsingular representation
+\begin{equation}
+ \label{app-geom:stage-phi-division}
+ \frac{\phi_J(X_i)-\phi_J(x)}{\nu}
+ =\frac{X_i-x}{\nu}
+   \int_0^1\phi_J'(x+t(X_i-x))\dd t.
+\end{equation}
+Given candidate stages, compute the new \(X_i\) by the first equation
+and use it in the integral. The factor \((X_i-x)/\nu=\tau\sum_m a_{im}\widehat f_J\)
+is smooth also at \(\nu=0\). Thus the map taking all candidate stages
+to their updated values has derivative
+bounded by \(C|\tau| B_A<1/2\) for small \(h_0\). Its unique branch
+and its uniformly invertible stage Jacobian give
+\begin{equation}
+ \label{app-geom:uniform-stage-increments}
+ \max_i\abs{X_i-x}\le Ch\nu,
+ \qquad
+ \max_i\abs{V_i-v}\le Ch,
+\end{equation}
+with the same bounds after every state differentiation used here.
+Thus all stages remain in one fixed neighbourhood, for explicit and
+implicit tableaux alike.
+
+The same division of the output gives \eqref{app-geom:local-divided-map}.
+At \(h=\nu=0\) the oriented normal field is affine in \(v\) with
+slope \(\le-5\kappa\) near \(K_q\), on either collar. Choose \(R>1\)
+so its value at zero is less than \(\kappa R\) in magnitude.
+On a fixed neighbourhood \(U_q\) of \(K_q\), reducing \(h_0,r_0\)
+gives \(|\mathcal B(w,0)|<2\kappa R\) and
+\(\partial_v\mathcal B\le-4\kappa\) on \(|v|\le R+2\).
+Take base and normal cutoffs \(0\le\chi_q,\zeta\le1\), equal to one
+on a neighbourhood of \(K_q\) and on \([-R,R]\), respectively, and
+supported inside \(U_q\) and \((-R-2,R+2)\). Extend the normal derivative by
+\begin{equation}
+ \label{app-geom:normal-derivative-extension}
+ \begin{aligned}
+  d_{q,p}(w,v)
+  &=-2\kappa+\zeta(v)
+     \{\partial_v\mathcal B_{q,p}(w,v)+2\kappa\},\\
+  \overline{\mathcal B}_{q,p}(w,v)
+  &=\mathcal B_{q,p}(w,0)+\int_0^v d_{q,p}(w,t)\dd t.
+ \end{aligned}
+\end{equation}
+Extend the cutoff term by zero and set
+\begin{equation}
+ \label{app-geom:deterministic-map-completion}
+ \begin{aligned}
+  \widetilde{\mathcal B}_{q,p}(w,v)
+  &=\chi_q(w)\overline{\mathcal B}_{q,p}(w,v)
+    +(1-\chi_q(w))(-2\kappa v),\\
+  \widetilde{\mathcal A}_{q,p}(w,v)
+  &=\chi_q(w)\zeta_A(v)\mathcal A_{q,p}(w,v),
+ \end{aligned}
+\end{equation}
+where \(\zeta_A\) is one on the strip and compactly supported in the normal
+buffer. This construction gives \(-C_B\le\partial_v\widetilde{\mathcal B}\le-2\kappa\)
+and bounds all derivatives of \(\widetilde{\mathcal B}+2\kappa v\).
+The field points inward at \(\pm R\); the normal step has derivative in
+\([1-hC_B,1-2\kappa h]\), so its image stays in the strip. The full
+step and the fixed-height base map satisfy
+\(\operatorname{Lip}(\widetilde P-\mathrm{id})\le Ch\) and
+\(\operatorname{Lip}(\pi_w\widetilde P(\cdot,v)-\mathrm{id})\le Ch\nu\).
+Inverting by contraction and differentiating
+\eqref{app-geom:deterministic-map-completion} gives the asserted bounds.
+\end{proof}
+
+\begin{lemma}[Uniform graph derivatives for a closing normal gap]\label{lem:collar-jets}
+Fix an integer \(m\ge1\). Let \((T,V)=(w+u,v+b)\) preserve a fixed normal strip over a Euclidean
+base, or its periodic lift. Suppose the maps and their fixed-height
+base maps are diffeomorphisms, and, through order \(m+1\),
+the positive-order derivatives of \(u,b\) are bounded by \(Ch\omega,Ch\),
+respectively. Suppose \(\|V_v\|\le1-\kappa h\).
+For \(h>0,\ \omega\ge0\) sufficiently small, the
+invariant graph has a uniform total \(C^m\) bound in its base variables.
+\end{lemma}
+
+\begin{proof}
+Use the identity as the unperturbed base map. With \(\mathcal L_{11}\)
+the bound on the base increment derivative, the four blocks satisfy
+\eqref{app-geom:completed-map-derivatives} through the stated order
+with \(\omega\) in place of \(\nu\).
+Put \(d=1-\mathcal L_{11}-\mathcal L_{22}\ge3\kappa h/4\).
+Then \(2\sqrt{\mathcal L_{12}\mathcal L_{21}}\le Ch\sqrt\omega<d/2\).
+Invariance of a slope bound \(\ell\) requires
+\(\mathcal L_{21}+\mathcal L_{22}\ell
+\le\ell(1-\mathcal L_{11}-\ell\mathcal L_{12})\).
+The smaller root at equality is
+\(\ell=2\mathcal L_{21}/(d+\sqrt{d^2-4\mathcal L_{12}\mathcal L_{21}})\le C\).
+The inverse-base and normal rates satisfy
+\[
+ \beta=1-\mathcal L_{11}-\ell\mathcal L_{12}\ge1-C_*h\omega,\qquad
+ N=\mathcal L_{22}+\ell\mathcal L_{12}\le1-3\kappa h/4 .
+\]
+Taking \(mC_*\omega\le\kappa/2\) gives \(N/\beta^j\le1-c h\) for
+\(1\le j\le m\). These are the strict slope and smoothness conditions
+of \cite[H1 and Remark~0, Theorems~3 and~5, pp.~3, 7--15]{NippStoffer1992};
+the strip is a closed subset of the ambient normal line. The theorem
+gives the unique invariant graph and its derivatives for each \(h>0\).
+
+For their uniform bounds put \(D_S=(T(\cdot,S))^{-1}\).
+Differentiate \(S=V(\cdot,S)\circ D_S\) and the inverse equation
+\(T(\cdot,S)\circ D_S=\mathrm{id}\).
+At order \(j\) the coefficient of \(D^jS\circ D_S\), including its
+\(j\) inverse base factors, has norm at most \(N/\beta^j\)
+\cite[eqs.~(29)--(32), pp.~21--22]{NippStoffer1992}.
+With lower jets bounded, \(DD_S=I+O(h\omega)\); the lower-jet terms in
+each higher inverse derivative are \(O(h\omega)\).
+Every remaining term contains a higher normal-output derivative, a
+base derivative of its increment, a base-increment derivative, or a
+higher inverse-base derivative. Its bound is \(C_j h\). Consequently
+\begin{equation}\label{app-geom:uniform-collar-jets}
+ \|D^jS\|\le (N/\beta^j)\|D^jS\|+C_j h,\qquad \|D^jS\|\le C_j/c .
+\end{equation}
+The strip and slope bounds start the induction. The difference quotient
+at the preceding order has the same lower-jet factors; the \(m+1\)
+map derivatives bound the final quotient. On a lifted circle,
+uniqueness under period translation makes the graph periodic.
+\end{proof}
+
+The additional flow derivative in the following construction has the weights of \cref{def:enhanced-selection}. At order five the collar bound is on
+\(r^{-2}\partial_x^5\partial_L^j(m-\phi_J)\); the bridge bound is on
+\(r^3\partial_x^5\partial_L^j u\), \(0\le j\le2\), including the
+continuation to \(\varsigma x/r=-\ell_{\rm ev}\).
+
+\begin{lemma}[Nonempty uniform selection classes]
+ \label{app-geom:construction}
+There are \(B_{\rm sel}<\infty\) and \(r_0,h_0>0\) for which the flow and
+map selection classes of \cref{def:admissible-selection} are
+nonempty.  The construction supplies reference graphs with all the
+displayed bounds; its flow references have one additional uniform
+\(x\)-derivative.
+\end{lemma}
+
+\begin{proof}
+For the flow, complete each oriented field separately on the collar, using
+the derivative cutoff \eqref{app-geom:normal-derivative-extension}
+for the normal field. The reduced graph is \(\Gamma_J^0\);
+\eqref{app-geom:coercivity} gives the uniform normal gap. These are the
+bounded-domain and parameter hypotheses of \cite[Theorem~1 and Remark~0,
+pp.~1--7]{Nipp1992Smooth}, with frozen base variable \(L\).
+For its time-\(h\) map \((T,V)\) the integrated variational equations give
+\(\|D^j(T-\mathrm{id}_{w})\|\le C_jh\nu\),
+\(\|D^j(V-v)\|\le C_jh\) through the required orders \(j\ge1\),
+and \(|V_v|\le1-\kappa h\). The base-to-normal feedback costs \(O(h^2\nu)\).
+Apply \cref{lem:collar-jets} with \(m=7,\ \omega=\nu\).
+Commutation of time maps and uniqueness preserve the graph under the
+flow. For the separately completed numerical map use
+\cref{app-geom:completed-collar-map,lem:collar-jets} with the same orders.
+These seven base derivatives include \(i\le5,\ j\le2\) in \(x,L\).
+The completed numerical graph satisfies
+\begin{equation}
+ \label{app-geom:collar-location}
+ \norm{S-\Gamma_J^0}_{C^0(I_q^{\rm col}\times\Lambda)}\le C(h+\nu).
+\end{equation}
+Indeed, at \(\nu=0\) the base map is the identity, and the unique invariant
+graph is the pointwise root of
+\(\widetilde{\mathcal B}_{q,(J,0,h,\theta)}(w,v)=0\).  On the local
+neighbourhood, consistency of the stage branch and the normal implicit-function
+bound place this root within \(Ch\) of \(\Gamma_J^0\).  The maps at
+\(\nu>0\) and \(\nu=0\), made with the same cutoffs, differ by
+\(O(h\nu)\) in both components.  Corollary 4 of Nipp--Stoffer gives the
+explicit fixed-graph comparison
+\[
+ \norm{S_\nu-S_0}_{C^0}
+ \le\frac{\ell\,O(h\nu)+O(h\nu)}{1-N}
+ \le C\nu,
+ \qquad 1-N\ge\frac12\kappa h
+\]
+\cite[Corollary~4, pp.~12--14]{NippStoffer1992}.  This proves
+\eqref{app-geom:collar-location} without a constant singular in \(h\).
+
+Restriction to the local neighbourhood gives
+\(m_{\rk,q}=\phi_J+\nu S\), with the collar estimates and branch
+identities in \cref{def:admissible-selection}.  Each graph target has a unique predecessor on the constructed branch.
+Global injectivity and the contained inverse identity
+\eqref{eq:rk-contained-inverse} give the opposite branch identity whenever
+both endpoints remain in the original normalized collar.  Finally, the base factor on
+the graph is the forward rate \(\mathcal P=(x'-x)/(\tau_\varsigma\nu)\);
+it stays positive and approaches \(Q_J\) as \(h,\nu\to0\). Hence
+\eqref{app-geom:coercivity} gives \eqref{app-geom:map-drift} after one
+last reduction.
+It remains to reach \(x=0\).  Put \(X=x/r\) and \(H=hr\).  In the signed
+coordinate \eqref{app-geom:signed-coordinate}, orient both sides toward the
+fold by
+\begin{equation}
+ \label{app-geom:oriented-branches}
+ \tau_\varsigma=-\varsigma h,
+ \qquad
+ \widehat H_\varsigma=-\varsigma H,
+ \qquad
+ \vartheta_\varsigma=
+ \begin{cases}
+  \theta,&\varsigma=-1,\\
+  \theta^\dagger,&\varsigma=1.
+ \end{cases}
+\end{equation}
+Put \(\nu=r^2\), \(x=\varsigma rz\) and
+\(W=(y-\phi_J(x))/\nu-\Gamma_J^0(x,L)\). We first calculate one
+unscaled normalized step at fixed \(x,h\), including at \(\nu=0\). On a fixed tube
+in \((x,W,L)\), the divided equations
+\eqref{app-geom:divided-stage-system}--\eqref{app-geom:stage-phi-division}
+have uniformly bounded derivatives through all the finite orders needed
+below. Indeed their integrands extend across \(x=0\), and the stage
+Jacobian is the identity plus \(O(h B_A)\).
+
+At \(\nu=0\) all stage abscissae equal \(x\). The divided fast rate is
+\(Q_J+c_J W_i\), and the reduced slow factor is
+\(q_J(x)=g_J(x,\phi_J(x);0,0)=\phi'_J Q_J\).
+Thus the normal stage rates are
+\(q_J-\phi'_J(Q_J+c_JW_i)=x\kappa_J W_i\). Writing
+\(u=\tau_\varsigma x\kappa_J(x)=-Hz\kappa_J(x)\), the stages and output
+in the normal coordinate are exactly
+\[
+ \begin{gathered}
+ (W_i)_i=(I-u\Amat_{\vartheta_\varsigma})^{-1}\one W,\qquad W^+=R_{\vartheta_\varsigma}(u)W,\\
+ R_\vartheta(u)=1+u b_\vartheta^T(I-u\Amat_\vartheta)^{-1}\one .
+ \end{gathered}
+\]
+Write \(\vartheta=\vartheta_\varsigma\) and \(R(z)=R_\vartheta(u)\). The difference between the
+actual normal output and \(R(z)W\) also vanishes at \(h=0\) for every
+\(\nu\). Integrating its mixed \((h,\nu)\) derivative on the
+rectangle at fixed \(x,W,L\) therefore gives the exact map
+\begin{equation}
+ \label{app-geom:bridge-factorization}
+ T=z-H\mathcal P(x,W,L,\nu,h),\qquad
+ V=R(z)W+Hr\,\mathcal B(x,W,L,\nu,h).
+\end{equation}
+Here \(Hr=h\nu\), and \(\mathcal P\) is the weighted mean of the divided
+fast stage rates. Both coefficients and their required partial derivatives
+in the unscaled normalized variables are uniformly bounded on the tube, for both
+tableaux. The frozen value is
+\begin{equation}
+ \label{app-geom:bridge-base-quotient}
+ \mathcal P|_{\nu=0}=Q_J(x)+c_J(x)b_\vartheta^T
+          (I-u\Amat_\vartheta)^{-1}\one W,\qquad
+ \mathcal P_L=O(\nu),\quad \partial_z\mathcal P|_W=O(r).
+\end{equation}
+In expressions with argument \(z\), \(\mathcal P\) denotes its pullback under
+\(x=\varsigma rz\); a partial \(z\)-derivative holds \(W,L\) fixed.
+The \(L\)-derivative here is at fixed \(W,x\). The frozen expression is
+independent of \(L\). For the oriented time map of the flow the same
+calculation gives \(R(z)=e^u\) and replaces the row factor in
+\eqref{app-geom:bridge-base-quotient} by \(\int_0^1e^{tu}\dd t\).
+By \eqref{app-geom:coercivity} and \(R_\vartheta(u)=1+u+O(u^2)\),
+a fixed sufficiently small \(W\)-tube has
+\begin{equation}
+ \label{app-geom:bridge-damping}
+ 0<R(z)\le e^{-cHz},\qquad |R_z|\le CH,\qquad
+ cH\le z-T\le CH .
+\end{equation}
+Indeed \(|u|\le C h\delta\) and
+\(|u_z|=H|\kappa_J+x\kappa'_J|\le CH\).
+
+Start on a fundamental arc inside the collar about
+\(z=3\delta/(4r)\), ending one inward step from its initial point.
+On this fixed physical overlap write the invariant collar height as
+\(y=\phi_J(x)+\nu(\Gamma_J^0(x,L)+w)\). Then \(w\) is bounded,
+and as a function of \(x,L\) it has bounded
+collar derivatives by \eqref{eq:main-selection-bounds}
+(or \eqref{app-geom:uniform-collar-jets} for the constructed graph).
+With \(x'=x+\tau_\varsigma\nu\mathcal P\), invariance and
+\eqref{app-geom:bridge-factorization} give
+\[
+ (1-R)w=Hr\,\mathcal B-[w(x',L)-w(x,L)] .
+\]
+On this overlap \(1-R\ge c_\delta h\). The bracket is
+\((x'-x)\int_0^1 w_x(x+t(x'-x),L)\dd t\). Its first two
+\(L\)-derivatives at fixed \(x\) are also \(O(h\nu)\) by the collar
+bounds, since \(x'-x\) and its first two derivatives are \(O(h\nu)\).
+The multiplier is independent of \(L\). Equivalently the unknown
+\(w_L\) on the right has coefficient \(O(h\nu)\), absorbed by
+\(1-R\ge c_\delta h\); at second order the same holds for \(w_{LL}\).
+Hence
+\(w,w_L,w_{LL}=O(\nu)\) on the initial arc. Each spatial
+\(z\)-derivative there contributes a factor \(r\). These estimates apply
+also to any admitted collar used to start a matched pair.
+
+Along successive inward steps let \(s\ge t\) be the source and final
+abscissa of any segment. For outward numbering \(0=z_0<\cdots<z_N\),
+\eqref{app-geom:bridge-damping} gives the following bound for every
+positive multiplier \(M_k\le\exp(-cHz_{k+1}+CH)\):
+\begin{equation}\label{app-tr:segment-product}
+ \prod_{a\le k<b}M_k\le C'\exp[-c'(z_b^2-z_a^2)],\qquad
+ c_0H\le z_{k+1}-z_k\le C_0H .
+\end{equation}
+Indeed \(\sum Hz_{k+1}\ge c_1(s^2-t^2)\) and \(\sum H\le C_1(s-t)\);
+absorb the linear exponent using \(s^2-t^2\ge(s-t)^2\).
+Summing \(H\) times these bounds over either cell end is uniform,
+by the lower spacing and the integrable Gaussian in \(s-t\).
+Applying
+\eqref{app-geom:bridge-factorization} along individual orbits now gives
+\(|w|\le C(\nu+r)\le C'r\) up to a first exit from the tube. For small
+\(r\) this prevents exit.
+
+For a graph image \(\bar w\), write \(b=w_z\) and evaluate its new slope
+\(\bar b\) at the target. Differentiating the invariance identity
+\(\bar w(T,L)=V\) at fixed \(L\) gives the exact quotient
+\begin{equation}
+ \label{app-geom:exact-regraphing}
+ D=1-H(\varsigma r\mathcal P_x+\mathcal P_W b),\qquad
+ \bar b=\frac{(R+Hr\mathcal B_W)b+R_z w
+                       +\varsigma Hr^2\mathcal B_x}{D}.
+\end{equation}
+Until \(|b|\) first exceeds one, \(D=1+O(H)>0\). The coefficient of
+\(b\) in the quotient has absolute value at most \(e^{-cHz+CH}\).
+Its remaining numerator has size \(O(Hr)\), by \(|R_z|\le CH\) and
+the height bound just proved. The segment estimate and the initial
+\(O(r)\) slope therefore give \(|\bar b|\le C r\), strictly below one
+for small \(r\). Induction continues the graph to the fold and gives
+\begin{equation}
+ \label{app-geom:projection-control}
+ |w|+|w_z|\le Cr,\qquad D=1+O(Hr),\qquad 1/2\le D\le3/2 .
+\end{equation}
+
+At fixed target the next parameter derivative satisfies
+\[
+ \bar w_L=(R+Hr\mathcal B_W+H\bar b\mathcal P_W)w_L
+                 +Hr\mathcal B_L+H\bar b\mathcal P_L .
+\]
+The same products give
+\begin{equation}\label{eq:bridge-parameter-jet} |w_L|\le Cr . \end{equation} In particular the extended
+base map \(G(z,L)=(T(z,w(z,L),L),L)\) has
+\(DG=I+O(Hr)\). For its second derivatives, differentiate
+\(\bar w\circ G=V(z,w,L)\) twice and subtract \(\bar b\) times
+the second derivative of the base output \(T\). The coefficient of \(D^2w\)
+is \(R+Hr\mathcal B_W+H\bar b\mathcal P_W\), with two inverse
+base factors for the target norm. The remaining terms are \(O(Hr)\):
+the frozen part contributes \(R_{zz}w\) and \(R_z Dw\),
+where \(R_{zz}=O(Hr+H^2)\). The \(\mathcal B\) terms carry \(Hr\),
+and the remaining base derivatives carry \(H\bar b\).
+The initial second-jet bounds therefore give
+\begin{equation}\label{eq:bridge-second-jet}\|D^2_{z,L}w\|\le Cr .\end{equation}
+In particular these conclusions use only admitted collar jets when the
+incoming graph is prescribed.
+
+For the constructed references, successive total derivatives of orders
+\(3\le j\le7\) have the same principal normal coefficient and \(j\)
+inverse base factors. After the lower jets are bounded, each remaining
+term either differentiates \(R\) in \(z\), differentiates the term
+\(Hr\mathcal B\), or differentiates the base increment \(-H\mathcal P\).
+Their combined size is \(O_j(H)\). Thus the segment estimate gives
+\(\|D^j w\|\le C_j\) from the uniform collar jets. Returning to
+\(y=\phi_J+r^2(\Gamma_J^0+w)\) gives the required weighted bridge
+bounds. The same propagation for the flow uses its oriented time map
+and the flow continuation. On a bounded evaluation interval beyond
+zero, \eqref{app-geom:scalar-fold-equation} in \(z\) has the form
+\(w_z=z a(z,w,L)w+r b(z,w,L)\) with bounded smooth coefficients.
+Integration from zero, also after up to two \(L\)-derivatives, gives
+\(w,w_L,w_{LL}=O(r)\) there. The equation then gives the same bound
+for all mixed jets \(\partial_z^i\partial_L^jw\), \(i\le5,\ j\le2\):
+differentiate \(za w+r b\) at most four times in \(z\) and twice in \(L\).
+Each summand retains \(r\) or a lower spatial jet of \(w\), starting
+with the three bounds at \(i=0\). The change \(x=\varsigma rz\),
+\(y=\phi_J+r^2(\Gamma_J^0+w)\) gives the stated weighted bounds also on
+\(-\ell_{\rm ev}\le z\le0\).
+
+The collar graph and its first inward image agree on their open overlap
+by collar invariance. Injectivity transports this equality across every seam.
+At the fold we restrict the last full image to the targets ending at
+\(z=0\). Each retained target has a unique predecessor,
+so the forward and inverse graph identities \eqref{app-geom:map-graph-equations} hold there by \eqref{eq:rk-contained-inverse}.  The pasted bridge is consequently invariant under the positive-step
+Runge--Kutta map and its contained inverse, including at every
+retained endpoint.
+
+The continued flow graph agrees with its collar on the initial overlap by
+uniqueness of the scalar graph equation. Pasting each collar to its own bridge on both wings, taking \(B_{\rm sel}\) larger than the resulting
+uniform bounds, and reducing \(r_0,h_0\) completes the construction.
+\end{proof}
+\subsection{A slow-tube estimate independent of weight signs}
+The graph drift controls even the individual fast stage rates.
+
+\begin{lemma}[Uniform slow tube]
+ \label{app-geom:slow-tube}
+Every admissible flow or numerical-map graph satisfies
+\begin{equation}
+ \label{app-geom:common-slow-tube}
+ \abs{\widehat m_{\bullet,q}(x;L)-\phi_J(x)}\le Cr^2
+\end{equation}
+on its full side interval.  The constant is uniform for every compact
+finite-stage order-two family, without a sign condition on the Runge--Kutta
+weights.
+\end{lemma}
+
+\begin{proof}
+For the flow, \eqref{app-geom:flow-graph-equation} directly gives
+\(\abs{f_J(x,\widehat m_{\fl,q};r^2,r^2L)}\le Cr^2\).  Uniform
+monotonicity in \(y\), together with
+\(f_J(x,\phi_J(x);r^2,r^2L)=O(r^2)\), proves
+\eqref{app-geom:common-slow-tube}.
+
+For a map input \(z=(x,\widehat m_{\rk,q}(x;L))\), let \(Z_i\) be its
+stages and put \(M=\max_i\abs{f_J(Z_i)}\).
+The stage equations, the absolute row bound \(B_A\) and the slow component give
+\begin{equation}
+ \label{app-geom:stage-fast-bound}
+ M\le\abs{f_J(z)}+Ch(M+r^2).
+\end{equation}
+The identity \(b_\theta^T\one=1\) gives
+\begin{equation}
+ \label{app-geom:weighted-stage-bound}
+ \left|f_J(z)-\sum_i b_i(\theta)f_J(Z_i)\right|
+ \le CB_bh(M+r^2).
+\end{equation}
+The output drift \eqref{app-geom:map-drift} says
+\(\sum_i b_i f_J(Z_i)=O(r^2)\).  Reducing \(h_0\) absorbs the \(hM\)
+terms in \eqref{app-geom:stage-fast-bound}--
+\eqref{app-geom:weighted-stage-bound}, yielding
+\(M+\abs{f_J(z)}\le Cr^2\).  Uniform monotonicity in \(y\) then proves
+\eqref{app-geom:common-slow-tube} for the map.
+\end{proof}
+\subsection{Gaussian shielding of the outer selection}
+Compare two selections for the same dynamics at a common target.
+
+\begin{lemma}[Exponential closeness at the central section]
+ \label{app-geom:shielding}
+For two admissible selections of the same flow, or of the same map with the
+same \(\theta\), and either side \(q\),
+\begin{equation}
+ \label{app-geom:shielding-estimate}
+ \max_{0\le j\le2}\sup_{L\in\Lambda}
+ \left|
+ \partial_L^j
+ \left(y_{\bullet,q}^{\sigma_\bullet}(r^2L)
+      -y_{\bullet,q}^{\widetilde\sigma_\bullet}(r^2L)
+ \right)
+ \right|
+ \le Cr^{-M}\eexp^{-c/r^2}
+\end{equation}
+for fixed \(C,c>0\) and an integer \(M\).
+\end{lemma}
+
+\begin{proof}
+By \cref{app-geom:slow-tube}, the centered heights \(e_1,e_2\) of two
+flow bridges are bounded. At fixed \(x,L,\nu=r^2\) write
+\(e_t=e_2+t(e_1-e_2)\) and \(A(e)=\mathcal A_J(x,e,L,\nu)\) in
+\eqref{app-geom:scalar-fold-equation}. The drift bounds
+\eqref{app-geom:flow-graph-equation} give \(c_d\le A(e_i)\le C_d\).
+Since \(A_e=\partial_y f_J<0\) on the tube, these bounds hold between
+the heights as well. There \(A(e)=Q_J+c_Je+O_{C_e^1}(\nu)\)
+by analytic division. Hence \(A-eA_e=Q_J+O(\nu)\ge Q_-/2\).
+Subtracting the two spatial equations for \(d=e_1-e_2\) gives
+\begin{equation}
+ \label{app-geom:flow-secant}
+ \partial_zd=(z\mathcal H+r\mathcal R)d,
+ \qquad \mathcal H\ge c_H>0.
+\end{equation}
+Here \(\mathcal H=\kappa_J\int_0^1[(A-eA_e)/A^2](e_t)\,\dd t
+\ge\kappa_-Q_-/(2C_d^2)\), and
+\(\mathcal R=\varsigma\int_0^1\partial_e(\mathcal F_J/A)(e_t)\,\dd t\)
+is bounded. Integrating from \(t\) inward to \(z\) gives
+the Gaussian bound in
+\eqref{app-geom:gaussian-propagator}.  One and two \(L\)-derivatives form a
+triangular system with the same principal propagator.  The terminal bounds
+from \eqref{eq:main-selection-bounds} therefore give a fixed algebraic
+power of \(r^{-1}\) times \(\exp(-c/r^2)\) at \(z=0\).
+
+For two map graphs, sources with the same abscissa generally have different
+targets. For either admissible graph set
+\(w=(\widehat m-\phi_J)/r^2-\Gamma_J^0\) at \(x=\varsigma rz\).
+Lemma~\ref{app-geom:slow-tube} bounds \(|w|\), and
+\eqref{eq:main-selection-bounds} bounds \(|w_{zz}|\) on the bridge.
+From each point one can take a unit segment in at least one direction
+inside \([0,\delta/r]\). Taylor's formula there gives
+\(|w_z|\le2\|w\|_\infty+\|w_{zz}\|_\infty/2\), including at \(z=0\).
+On the collar the divided collar bound gives \(w_z=O(r)\).
+On this bounded tube the divided stages in
+\cref{app-geom:bridge-factorization,app-geom:bridge-base-quotient}
+have bounded first \(z,W\) derivatives of \(\mathcal P_\varsigma\).
+Thus \(T_w'=1-H(\mathcal P_z+\mathcal P_W w_z)=1+O(H)\) is positive
+on each graph. Drift gives a unique contained predecessor for each
+target from zero up to the stopping overlap. The one-cell identity
+\eqref{app-tr:exact-multiplier} from \cref{app-tr:common-target} applies in
+the \(W\) coordinate; its denominator factors
+\(1-H\overline{\mathcal P}_z\) and \(1-Ha\overline e'\) are bounded below by
+\(3/4\) and \(2/3\) by \eqref{eq:fold-secant-margins}. In the differentiated
+recurrence below, \(D_L\) is the total derivative along the moving nodes
+\(z_k(L)\), with the section target \(z_0=0\) fixed. Applying this identity to
+\eqref{app-geom:map-graph-equations} with zero residual, bounded
+\(\mathcal P_z,\mathcal P_W,w_z\) make both denominator corrections \(O(H)\). The normal derivative is
+\(R_{\vartheta_\varsigma}(-Hz\kappa_J)+O(H^2+Hr)\) on the bounded
+tube. Aligning the abscissae costs \(O(H)\) in its multiplier by the
+slope bound. Hence
+\begin{equation}
+ \label{app-geom:common-target-recurrence}
+ d_k=M_kd_{k+1},
+ \qquad
+ \log M_k\le-cH z_{k+1}+CH,
+ \qquad
+ \frac12\le M_k\le2.
+\end{equation}
+Apply \eqref{app-tr:segment-product} starting at the section. This gives
+\(0<\prod_{k<j}M_k\le C e^{-cz_j^2}\) on the entire chain.
+To differentiate the product, start each chain at the fixed target
+\(z_0=0\). On an open stopping patch let \(N\) be its length, and
+\(D_L\) the derivative along its moving nodes. Each inverse base step
+has \(z\)-derivative \(1+O(H)\). Its remaining first and second
+derivatives, after subtracting the identity, are \(O(Hr^{-m})\) for a
+fixed \(m\), by the stage equations, \eqref{eq:main-selection-bounds}
+and \(T'_w\ge1/2\). Since \(NH\le C/r\), differentiating the base
+recursion once and then twice gives
+\(\max_{k\le N}(|D_Lz_k|+|D_L^2z_k|)\le r^{-m'}e^{C/r}\);
+the aligned sources obey the same bound. At fixed sources the derivatives
+of \(M_k-1\) through order two are \(O(Hr^{-m})\) by the same secant
+formula (the identity step has unit multiplier). As \(M_k\ge1/2\),
+\begin{equation}
+ \label{app-geom:L-derivative-recurrence}
+ \left|D_L^j\sum_{k<N}\log M_k\right|\le r^{-m''}e^{C/r},
+ \qquad j=1,2 .
+\end{equation}
+Differentiate \(d(0,L)=d(z_N,L)\exp(\sum_{k<N}\log M_k)\).
+The terminal derivatives obey the same type of bound by admissibility.
+Since \(z_N\asymp r^{-1}\), \eqref{app-tr:segment-product} absorbs
+these losses, with a smaller positive Gaussian exponent. Every retained
+cell, including the one ending at zero, obeys
+\eqref{app-geom:map-graph-equations}; on overlapping stopping patches
+the two products represent the same section value with its derivatives.
+Multiplying by the scale factor
+\(r^2\), and enlarging one common exponent \(M\), proves
+\eqref{app-geom:shielding-estimate} for both dynamics.
+\end{proof}
+
+\subsection{The transverse flow profile}
+The reference flow profile supplies the slope at the captured root.
+
+\begin{lemma}[Gaussian flow crossing]
+ \label{app-geom:flow-profile}
+Every admissible flow selection satisfies
+\eqref{eq:flow-splitting-profile} in \(C_L^2(\Lambda)\), has one simple
+threshold root in a fixed neighbourhood of \(L_0(J)\), and satisfies
+\eqref{eq:flow-physical-slope} at that root.
+\end{lemma}
+
+\begin{proof}
+Use first the reference flow selection from
+\cref{app-geom:construction}.  The normalized finite jet gives
+\begin{equation}
+ \label{app-geom:critical-jet-expansions}
+ \begin{aligned}
+  \phi_J(x)&=x^2+(A+B)x^3+O(x^4),
+  &q_J(x)&=x+(E+F_s)x^2+O(x^3),\\
+  a_J(x)&=C_\eps x+O(x^2),
+  &b_J(x)&=Dx+O(x^2),\\
+  c_J(x)&=-1+Bx+O(x^2).
+ \end{aligned}
+\end{equation}
+For \(x=\varsigma rz\), let
+\(E_\varsigma(z,L)=(\widehat m_{\fl,q}-\phi_J)(\varsigma rz,L)/r^2
+-\Gamma_J^0(\varsigma rz,L)\), the straightened reference height, and
+\(U_\varsigma=E_\varsigma/r\).  Equation
+\eqref{app-geom:scalar-fold-equation} becomes
+\begin{equation}
+ \label{app-geom:scaled-flow-equation}
+ \partial_zU_\varsigma
+ =z\mathcal H_{\varsigma,r}(z,L)U_\varsigma
+  +\varsigma\mathcal G_{\varsigma,r}(z,L),
+\end{equation}
+where, through two \(L\)-derivatives,
+\begin{equation}
+ \label{app-geom:flow-coefficient-limit}
+ \mathcal H_{\varsigma,r}=4+O(r(1+z)),
+ \qquad
+ \mathcal G_{\varsigma,r}
+ =(D+2)(L_0(J)-L)+O(r(1+z)).
+\end{equation}
+In fact \(Q_J(0)=1/2,\ \Gamma_J^0(0,L)=-1/2\), and
+\((\Gamma_J^0)_x(0,L)=C_\eps+DL-B/2-G_2/2+3F_3/4\)
+by \eqref{app-geom:critical-jet-expansions}.
+In the divided normal field \(g_J-\phi'_J\mathcal A_J\) at \(x=0\),
+substitution of \(y=-\nu/2,\lambda=\nu L\) gives the first slow
+coefficient \(S_\eps-L-F_s/2\). Subtracting the velocity of
+\(\Gamma_J^0\) and dividing by \(Q_J(0)\) gives
+\(2(S_\eps-L-F_s/2)-(\Gamma_J^0)_x(0,L)=(D+2)(L_0-L)\)
+by \eqref{eq:main-L0-definition}. The linear normal coefficient is
+\(\kappa_J(0)/Q_J(0)=4\).
+
+The inward kernel of \eqref{app-geom:scaled-flow-equation} satisfies
+\begin{equation}
+ \label{app-geom:flow-kernel-limit}
+ \mathcal K_{\varsigma,r}(t,L)
+ =\eexp^{-2t^2}
+  +\ord_{C_L^2}\!\left(rP(t)\eexp^{-ct^2}\right)
+\end{equation}
+in \(C_L^2\).  Finite variation of constants from \(\delta/r\) to zero
+therefore gives
+\begin{equation}
+ \label{app-geom:one-side-flow-value}
+ U_\varsigma(0,L)
+ =\varsigma(D+2)(L-L_0(J))
+   \int_0^\infty\eexp^{-2t^2}\dd t
+  +O_{C_L^2}(r)
+  +O_{C_L^2}(r^{-M}\eexp^{-c/r^2}).
+\end{equation}
+At \(x=0\), the common terms
+\(\phi_J(0)+r^2\Gamma_J^0(0,L)\) cancel between the two sides, and
+\[
+ \Delta_\fl^{\rm ref}(r^2L)
+ =r^3\{U_1(0,L)-U_{-1}(0,L)\}.
+\]
+Since
+\(2\int_0^\infty\eexp^{-2t^2}\dd t=\sqrt{\pi/2}\), this is
+\eqref{eq:flow-splitting-profile} for the reference selection.  The
+shielding estimate \eqref{app-geom:shielding-estimate} transfers the
+profile, with its first two \(L\)-derivatives, to every flow selection.
+
+The compact lower bound on
+\(a(J)=(D+2)\sqrt{\pi/2}\) makes the splitting strictly increasing on a
+fixed neighbourhood of \(L_0(J)\) for small \(r\).  Its endpoint signs are
+opposite, so it has exactly one simple zero there.  Finally,
+\[
+ \partial_\lambda\Delta_\fl
+ =r^{-2}\partial_L\Delta_\fl
+ =a(J)r+O(r^2)+O(r^{-M}\eexp^{-c/r^2}),
+\]
+which proves the \(\lambda\)-slope assertion.
+\end{proof}
+
+\Cref{app-geom:construction,app-geom:shielding,app-geom:flow-profile} prove
+\cref{prop:fold-geometry}.

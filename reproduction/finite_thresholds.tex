@@ -1,0 +1,605 @@
+\section{Proof of the positive-step classification}\label{sec:finite}
+We now fix the physical field and the inlet graphs in
+\cref{thm:finite-envelope}. We locate the attack root for each dynamics at
+\(U=2/5\), bound their difference, then differentiate the section
+equation along the map root.
+
+\noindent\textbf{Theorem B certificate and replay.}
+\hyperref[app:finite]{Appendix S6} identifies the interval tests used in
+this proof. From the extracted source archive, run \texttt{make finite-audit}
+to replay the certificate. The archive's \texttt{CERTIFICATE.md} maps the
+checks to the bounds they establish.
+
+\subsection{The physical field, tableau and incident graphs}\label{sec:finite-data}
+The parameter compared in \cref{thm:finite-envelope} is the attack rate \(a\).
+We use the dimensionless slow-predator equations of
+\cite[Sec.~2.1]{PoggialeEtAl2020} before their time reparametrization.
+Renaming the state \(U,V\) and factoring \(U/(b+U)\) in the prey rate gives
+
+\begin{equation}\label{eq:attack-field}
+ \begin{gathered}
+ \dot U=P(U)[f(U)-aV],\qquad \dot V=\eta[aP(U)-m]V,\\
+ P(U)=U/(b+U),\qquad f(U)=(1-U)(b+U).
+ \end{gathered}
+\end{equation}
+
+Take \(b=1/5,\ m=9/10\) and read at \(U=u=2/5\).
+Set \(G=9/20,\ s_0=2/3,\ c_p=G^2/(s_0u)\) and
+\(a=27/20+\eta c_p L\), where \(27/20=m/P(u)\) is the singular
+attack. Use the step, slow and moment coordinates in
+\eqref{eq:finite-box}--\eqref{eq:moment-box}.
+
+Write \(w=(1,2,1)^T/4,\ c=(0,1/2,1)^T,\ s=(-1,0,1)^T,\ n=(1,-2,1)^T\)
+and \(e_2=(0,1,0)^T\). With \(t_0=129/150323855360,\ g_0=7t_0/64\)
+and \(\delta^\circ=-1161/461168601842738790400\), the tableau has weights
+\(w\), nodes \(c\) and stage matrix
+\begin{equation}\label{eq:finite-tableau}
+ \begin{aligned}
+ A={}&\tfrac1{48}\begin{pmatrix}2&-2&0\\13&12&-1\\12&26&10\end{pmatrix}
+       +(\delta\one-\theta_Ts)s^T
+       +(t_0 e_2+\delta^\circ s+\mu_T\one)n^T,\\
+ \delta={}&\delta^\circ d,\qquad \theta_T=10^{-9}t,\qquad
+ \mu_T=\tfrac{32}{7}\big[g_0(q-1)-(25/128-9\delta/16)\theta_T\big].
+ \end{aligned}
+\end{equation}
+In particular \(w^TAc=1/6+\delta\). Each step scan freezes \(q,d,t,y\).
+
+The two inlet graphs are fixed as follows. On the attracting wing take
+\(j=+1\), on the repelling wing \(j=-1\), so \(j=-\varsigma\) in the
+fold coordinates of \cref{sec:general-data}. Put \(W=19/50,\ U=u-jW\xi\)
+and \(V=f(U)/a+\eta v\) on a circle of period two in \(\xi\).
+Complete the inward field by weighting its local expression by
+\(\chi(\xi)\) and the exterior field \((.35\eta,-(v-.15)/2)\) by
+\(1-\chi\). The flow uses the invariant graph of this completed field.
+If \(C_k\) is its inward time step, and \(T_{j,k},P_{j,k}\) are the
+original inward RK and flow steps expressed in the same coordinates,
+the numerical inlet is the invariant graph of
+\(C_k+\psi(\xi)(T_{j,k}-P_{j,k})\). Form the RK stages in the original
+affine physical coordinates before this change of variables.
+On a fundamental interval each switch rises, stays at one and falls, with
+successive endpoints
+\[
+ \chi:\ (-.63,-.57,-.08,-.06),\qquad
+ \psi:\ (-.54,-.51,-.11,-.095).
+\]
+Each rise is a rescaled \(e^{-1/x}/(e^{-1/x}+e^{-1/(1-x)})\) for
+\(0<x<1\), each fall its reflection, with value zero off the support.
+From the open overlap about \(\xi=-11/50\) continue the graphs to \(U=u\)
+by their original inward dynamics, using the backward flow or contained
+RK inverse on the repelling side. Let \(L_h,L_f\) be their respective
+map and flow matching parameters in \(|L-3/8|\le r\). The center
+\(3/8\) is the leading trial coefficient \(c_1(h)\)
+in \cref{supp:finite-transfer}. Their physical
+displacement is \(\Phi=\Delta a=\eta c_p(L_h-L_f)\).
+A marked scan freezes \(q,d,t\) and \(k=k_b>0\) and varies \(\eta\).
+
+\subsection{From the trial attack to the physical section}\label{sec:finite-transfer-body}
+We first locate the two physical roots. A degree-44 trial approximates
+their displacement. To bound its error even as \(k\downarrow0\), we
+correct both its height and its attack by their discrepancies from the
+joined flow at zero step.
+Read each selected graph at its first inward passage to \(U=u\).
+For the map, start at this exact abscissa and follow its contained
+preimages back to the open inlet overlap. Adding one step there gives
+the same graph by invariance. Thus neighbouring choices of the last
+inlet cell give identical section functions, including their derivatives
+through order two for \(k>0\). With \(B=3/5\), put
+\(X=(u-U)/(Br)\), \(Y=(1-aV/B^2)/r^2\). Thus \(X=0\) on
+the physical section. At each trial attack and for each
+\(\bullet=\fl,\rk\) separately, the oriented splitting is
+\[
+ J_\bullet(L)=Y_{\bullet,\att}(0;L)-Y_{\bullet,\rep}(0;L),\qquad
+ V_{\bullet,\rep}(u)-V_{\bullet,\att}(u)=B^2r^2J_\bullet(L)/a .
+\]
+Because \(B^2r^2/a>0\), the reversed \(Y\)-ordering in \(J_\bullet\) has
+the physical repelling-minus-attracting sign in this identity.
+Here \(j=+1\) labels the attracting wing. On the periodic inlet, off
+\(\operatorname{supp}\psi\) the step is the completed flow, including
+both transitions of \(\chi\). Its normal multiplier is at most
+\(e^{-.01k}\) and its along-graph base derivative at least
+\(e^{-.004k}\). On the source switch the corresponding bounds are
+\(1-.02k\) and \(1-.007k\). In both regions the normal multiplier
+contracts after division by zero, one or two powers of the base
+derivative. Differentiating the graph identity gives its first and
+second spatial and parameter derivatives at fixed positive step.
+The \hyperlink{rk-inlet-enclosures}{inlet multiplier estimates} use a
+\hyperlink{rk-switch-mesh}{mesh of 4,416 boxes} on the switched strip.
+The support of \(\psi\) lies inside the \(\chi=1\) plateau with room for
+the base displacement \(<2.5\eta k\). Thus both steps in its correction
+use the original rational field.
+Separate inward-arc estimates continue the graphs to the fold.
+
+On the physical inward arcs put \(p=(a-27/20)/\eta=c_pL\) and
+\(\omega=U(aV-f)/(\eta f)\). In these coordinates the step is
+\[
+ \begin{gathered}
+ U'=U+jk\eta A_1,\qquad
+ \omega'=\omega+jk[D(\omega-9/40)+\eta R_1],\\
+ D=f'(U)P(U)\,w^T[I-jkP(U)f'(U)T]^{-1}\one .
+ \end{gathered}
+\]
+Here \(T=A\) or \(\one w^T-A\) is the inward tableau. At fixed
+input \(U,\omega\), step and tableau, \(D_p=0\). Let \(b_i,b_o\)
+be the input and output graph derivatives in \(p\) at their respective
+fixed abscissas, and \(s_o\) the output graph slope. Differentiating
+the output graph at \(U'\) gives
+\[
+ j b_o=(\partial_\omega\omega'-s_o\partial_\omega U')\,j b_i
+             +k\eta(R_{1,p}-s_o A_{1,p}).
+\]
+The multiplier is positive and the source exceeds \(.03k\eta\)
+on the inward tube (\cref{supp:finite-transfer}). By phase \(-.29\)
+the adverse inlet derivative has decayed below \(.001\eta/64\).
+For \(k\ge1/64\) one last source there dominates this error.
+For \(0<k\le1/4\) the last \(\lfloor1/k\rfloor\) sources span at least
+\(.75\) time units with suffix products above \(1/2\).
+At \(U=u\) write \(b_{\att},b_{\rep}\) for the two fixed-\(U\) derivatives
+\(\partial_p\omega\). The positive multipliers carry \(j b>0\) to
+the section, so \(b_{\att}>0>b_{\rep}\). Since \(Y(u)=-\omega(u)/G\)
+and \(p=c_pL\), throughout \(|L-3/8|\le r\) we have
+\[
+ J_L=(J_{\rk})_L=-\frac{c_p}{G}(b_{\att}-b_{\rep})<0 .
+\]
+For \(0<k\le1/4\) the retained sources give each signed derivative
+\(j b>(.75\cdot .03/2-.001)\eta>.01\eta\), hence \(J_L<-.02\eta\).
+For the flow let \(\widehat p\) be the attack supplied by the Laurent
+trial in \cref{supp:finite-transfer}. At \(p=\widehat p-10^{-52}\)
+the spatial forcing exceeds \(.3\,10^{-52}\) and dominates the
+incoming error on both wings. Inward integration raises the repelling
+\(\omega\) and lowers
+the attracting \(\omega\) against the trial. At \(\widehat p+10^{-52}\)
+the signs reverse. Thus the lower test has \(J_{\fl}>0\) and the upper
+test \(J_{\fl}<0\). The negative fixed-section attack slope gives
+the unique \(L_f\) in \(|L-3/8|\le r\)
+(\cref{supp:finite-transfer}). We now bracket the map zero in
+\(|L-3/8|\le r\).
+
+To compare the two roots, freeze the tableau and compute a trial graph
+\(S=\sum_{n=0}^{44}r^n S_n(X,h)\) and attack
+\(rL_m(h)=\sum_{n=1}^{44}r^n c_n(h)\), starting from \(S_0=X^2-1/2\).
+Insert the stages of step \(rh\) into the graph identity at their
+output abscissa and divide its residual by \(rh\). At radius degree
+\(n\), the lower coefficients give the polynomial \(f_n\) in
+\begin{equation}\label{eq:finite-trial-recursion}
+ \tfrac12\partial_X S_n-2XS_n+c_n=f_n(X,h).
+\end{equation}
+Descending powers of \(X\) determine \(S_n\) and the remaining constant
+\(c_n\). The symmetry \((r,X,rL)\mapsto(-r,-X,-rL)\) leaves \(Y,h\)
+fixed. Uniqueness in \eqref{eq:finite-trial-recursion} gives
+\(c_{2i}=0\). Thus \(L_m\) contains only the even radius powers
+\(r^{n-1}\) for odd \(n\le43\). Its \(h^0\) column is the truncated
+flow trial, and its \(h^1\) column vanishes by order two.
+
+At the true attack \(L_f\) the two flow graphs join to \(M(X)\).
+The two real arcs \(U=u+jW\upsilon,\ 0\le\upsilon\le .54\), together
+contain the spatial core \(|X|\le10.2\), or \(|U-u|\le10.2Br\).
+We correct the trial graph and its attack together, using
+\begin{equation}\label{eq:corrected-attack}
+ S(X,r,h)+M(X)-S(X,r,0),\qquad L_*=L_m(h)+L_f-L_m(0).
+\end{equation}
+At \(h=0\) these are the actual graph \(M\) and attack \(L_f\).
+For the corrected graph \(S_c\) in \eqref{eq:corrected-attack} advance
+\((X,S_c(X))\) by the inward step \(jrh\), obtaining \((X',Y')\).
+The signed unit residual is \(\rho=(Y'-S_c(X'))/(jrh)\).
+Its value at zero step vanishes by flow tangency. Its linear term
+vanishes by order two and the missing linear columns of graph and attack.
+For real \(|X|\le10.2\), \(M-S(\cdot,r,0)\) is bounded by \(10^{-46}\)
+on the disk of radius \(.05\) about \(X\). Its slope error is below
+\(10^{-44}\) on the concentric \(.03\) disk, which contains the stage
+displacement \(<.0011\) for \(|h|\le1\). Together with the degree-44 tail
+this bounds \(|\rho|<10^{-41}\) on the unit step disk
+(\cref{supp:finite-transfer}). Applying the maximum principle
+after division by \(h^2\) gives \(10^{-41}h^2\) on the real capture core.
+
+To bracket the actual map threshold, we transport the residual on each
+wing to the section at two attack rates, one on each side of the
+corrected trial value. Counting inward, let \(i=0\) be the first
+preimage reached on tracing back from \(X_n=0\) to \(|X_0|\ge10\);
+then \(10\le |X_0|<10.01\). At the true map preimage \(X_i\) put
+\(E_i=Y_{\rk,j}(X_i)-S_c(X_i)\). For the step starting at
+\((X_i,S_c(X_i)+v)\), subtract \(S_c\) at its own output abscissa.
+The resulting scalar function has value \(j\ell_i\rho_i\) at
+\(v=0\), with \(\ell_i=rh>0\), and \(E_{i+1}\) at \(v=E_i\).
+Its vertical secant \(\widehat m_i>0\) therefore gives
+\(E_{i+1}=\widehat m_i E_i+j\ell_i\rho_i\).
+Write \(P_i=\prod_{l<i}\widehat m_l\) and
+\(I=(\sum_{i<n}\ell_i/P_{i+1})^{-1}\). Iteration gives
+\begin{equation}\label{eq:finite-value-bracket}
+ \frac{j I E_n}{P_n}
+   =j I E_0+\sum_{i<n}\frac{I\ell_i}{P_{i+1}}\rho_i,
+ \qquad \sum_{i<n}\frac{I\ell_i}{P_{i+1}}=1 .
+\end{equation}
+On the full window \eqref{eq:finite-box} we have
+\(r_{\rm cert}:=(7/10)(3/2048)\le r\le(101/100)(3/2048)\) and \(h=uk\le1\).
+The coefficient sum in \cref{supp:finite-transfer} therefore gives
+\(\lvert L_m(h)-3/8\rvert<r_{\rm cert}/8\).
+With the flow correction \(\lvert L_f-L_m(0)\rvert\le2\cdot10^{-52}\)
+and \(0<k\le5/2\), it follows that
+\[
+ |L_*-3/8|+10^{-38}k^2
+ <r_{\rm cert}/8+2\cdot10^{-52}+(5/2)^2\,10^{-38}<r_{\rm cert}.
+\]
+Thus \(L_*\pm10^{-38}k^2\) both lie in \(\lvert L-3/8\rvert<r\),
+where \(J\) is strictly decreasing.
+
+We compare each test with \(L_*\), where \(|\rho(X,L_*)|<10^{-41}u^2k^2\)
+on \(|X|\le10.2\). With mean inner stage velocities \((\bar f,\bar g)\)
+and \(\Lambda=rL\), differentiation at fixed \(X,S_c\) gives
+\[
+ \partial_L\rho=r\bigl(\bar g_\Lambda-S_c'(X+jrh\bar f)\bar f_\Lambda\bigr)
+ <-.89r .
+\]
+The stage check in \cref{supp:finite-transfer} bounds the expression in
+parentheses within \(.11\) of \(-1\) throughout the tests. We compare
+the attacks at each fixed source first, then evaluate the inequality
+on the actual preimages belonging to that test.
+
+For \(k\le1/4\) the physical one-step RK--flow error is \(O(k^3)\).
+The circle contraction gives an \(O(k^2)\) inlet error. The inward arc
+adds at most \(3\cdot10^6/k\) local errors of size \(O(k^3)\).
+Including the trial and the change of attack gives
+\(|E_0|<10^{11}k^2\). For \(k\ge1/4\) the real height tube gives
+\(|E_0|<1\le16k^2\). Finally, on each wing the prefix products ending
+in \(1\le |X_{i+1}|\le2\) are below \(10^{-53}\), and those cells have
+\(\sum\ell_i>1\). Hence \(I<10^{-53}\) for that chain.
+\Cref{supp:finite-transfer} gives the entrance and prefix estimates.
+Since \(.89r\,10^{-38}>10^{-41}u^2+10^{11}10^{-53}\) even at
+\(y=y_-\), we have \(jE_n>0\) at the lower test and \(jE_n<0\) at
+the upper test, using each wing's weights at each test. The common trial
+height cancels in \(J\), giving
+\(J(L_*-10^{-38}k^2)>0>J(L_*+10^{-38}k^2)\). Thus the unique map
+threshold satisfies
+\begin{equation}\label{eq:physical-attack-bracket}
+ R=L_h-L_f-[L_m(h)-L_m(0)],\qquad |R|<10^{-38}k^2,\quad 0<k\le5/2 .
+\end{equation}
+
+For the curvature we differentiate the two map readings at the same
+attack \(L\). Write \(l=L-L_m(h)\). In the next two derivative
+formulas \(\xi\) is a path parameter for the step, slow parameter or
+tableau, initially at fixed \(l\).
+For these derivatives use \(v=Y-S(X,r,h)\) and write an inward
+step as \((X,v)\mapsto(g,Z)\). Its graph identity is
+\(E_o(g,\xi)=Z\) at \(v=E_i(X,\xi)\), where \(i,o\) indicate
+input and output. On the true preimages of the section put
+\[
+ d_i=g_X+g_vE_{i,X}>0,\qquad m_i=Z_v-E_{o,X}g_v>0,\qquad
+ P_{ij}=\prod_{i\le s<j}m_s .
+\]
+At a fixed output abscissa differentiation gives
+\(E_{o,\xi}=m_i E_{i,\xi}+Z_\xi-E_{o,X}g_\xi\).
+Iterating on each wing gives the terminal derivative
+\begin{equation}\label{eq:finite-terminal-column}
+ E_{n,\xi}=P_{0n}E_{0,\xi}
+    +\sum_i P_{i+1,n}(Z_\xi-E_{o,X}g_\xi)_i .
+\end{equation}
+Both wings subtract the same \(S(0,r,h)\); the flow correction
+\(M(0)-S(0,r,0)\) would likewise cancel. Thus for these graph errors
+\(J=E_{+,n_+}-E_{-,n_-}\). Along its zero \(J_l=J_L<0\) and
+\(l'=(E_{+,n_+,\xi}-E_{-,n_-,\xi})/(-J_L)\).
+
+For the second derivative choose the same affine offset
+\(l(0)+\xi l'(0)\) from \(L_m(h)\) on both wings, centering \(\xi\) at zero.
+All \(\xi\)-partials now include this tilt. Write \(p_i=dX_i/d\xi\)
+for the motion of the true preimage with final target fixed, so \(p_n=0\).
+Pulling its direction \((0,1)\) back one step gives
+\[
+ p_i=(p_o-g_\xi-g_vE_{i,\xi})/d_i,\qquad
+ v_i=(p_i,1,E_{i,X}p_i+E_{i,\xi})
+\]
+in input order \((X,\xi,v)\). Differentiate the graph identity twice
+in this direction and subtract \(E_{o,X}\) times the base acceleration.
+The incoming directional Hessian then has multiplier \(m_i\).
+Its terminal value on each wing is
+\begin{equation}\label{eq:finite-terminal-hessian}
+ H_{\pm}=P_{0n}D^2 E_0[(p_0,1)]^2+
+ \sum_i P_{i+1,n}(D^2 Z-E_{o,X}D^2 g)_i[v_i]^2 ,
+\end{equation}
+with \(n=n_\pm\). Since this offset path has zero second derivative,
+twice differentiating the actual zero equation gives
+\(l''=(H_+-H_-)/(-J_L)\). At fixed \(y\) the flow correction in
+\(R=l-[L_f-L_m(0)]\) is constant in step and moments. A slow
+derivative of \(R\) also differentiates this correction.
+
+To compare curvature on different slices, put
+\[
+ C=(3/2048)^6(s_0/G)(u/G)^4\,\frac{2539107}{104857600000},
+ \quad N=Ck^2ye^2,\quad F=(L_h-L_f)/N .
+\]
+From the \(r^2h^2,r^4h^3,r^6h^4\) columns of
+\(L_m(h)-L_m(0)\) take the terms
+\(C[-3d\,ye^2k^2+4q\,y^2ek^3-y^3k^4]\):
+the chain and gain give the first two coefficients, and the last term
+extracts the reference quartic contribution. Dividing these terms by
+\(N\) gives \(4qz-3d-z^2\). The remaining trial monomials, including
+the variation in the quartic coefficient, and the actual-root error
+\(R/N\) form \(E=F-(4qz-3d-z^2)\).
+With \(\sigma=\log k\), the two terminal Hessians bound
+\(|R_{\sigma\sigma}|<1.5\,10^{-32}\) on \(1\le z\le5/2\).
+At fixed \(y\), \(z_\sigma=z\) and the positive normalization
+\(N\) has \(N_\sigma=2N\).
+Hence \(\partial_z(R/N)=(R_\sigma-2R)/(zN)\). One more
+application of \(\partial_z=z^{-1}\partial_\sigma\) gives
+\begin{equation}\label{eq:finite-curvature-transfer}
+ \partial_z^2(R/N)=\frac{R_{\sigma\sigma}-5R_\sigma+6R}{z^2N}.
+\end{equation}
+Adding this enclosure to the signed trial curvature gives
+\(\lvert\partial_z^2[(L_h-L_f)/N]+2\rvert<.03\) on this band.
+For \(m=d,q\) on \(1.49\le z\le2.01\) apply the same transport in
+the directions \(D_\pm=\partial_\sigma\pm a_m\partial_m\), \(a_m=1/2\).
+Subtracting the two directional Hessians and differentiating \(R_m/N\)
+gives
+\begin{equation}\label{eq:finite-mixed-slope}
+ R_{\sigma m}=\frac{D_+^2R-D_-^2R}{4a_m},\qquad
+ \partial_z\partial_m(R/N)=\frac{R_{\sigma m}-2R_m}{zN}.
+\end{equation}
+\Cref{supp:finite-transfer} bounds the terminal first derivatives of
+\(R\). For the centered moment the additional mixed test is at the
+lower-face mark in \cref{app:finite-signs}, item~\ref{band:marked}.
+
+\subsection{The step maximum and the local fold}\label{sec:finite-count}
+To count the zeros of the physical shift, we use the bounds on the
+normalized shift and its derivatives. At fixed slow
+parameter, \(z=yk/e\) is an increasing coordinate in the step.
+
+\begin{proof}[Proof of \cref{thm:finite-envelope}]
+Since \(\Phi=\eta c_p N F\), the positive factors leave the signs
+of \(F\) at positive steps unchanged. The enclosures in \cref{app:finite-signs}, item~\ref{band:outer}, give
+\(F<0\) on \(0<z\le1/4\) and on \(4\le z\le y(5/2)/e\), including the
+upper endpoint. For \(z\ge4\), the normalized main term
+\(4q/z-3d/z^2-1\) is bounded above by its value at \(z=4\),
+\(q=q_{\max}\), and \(d=1/2\), which is below \(-.09\), while
+for \(k\le1/4\) we have \(|E|/z^2<.1/16\). For \(k>1/4\),
+item~\ref{band:outer} gives \(E/z^2<.05-(2/3225)k^2\).
+At the open step end the limiting value in physical
+units is \(\lim_{k\downarrow0}\Delta a/k^2=B_\eta+\delta^\circ dT_\eta\).
+Here \(B_\eta\) is the intercept at zero chain defect and bushy defect
+\(1/48\), and \(T_\eta\) is the response per unit chain defect of the
+same selection. They are obtained from the \(k^2\) coefficients of
+the actual height \(aV\), read at fixed attack at the start of each
+switch rise and transported to \(U=u\). At the flow root we divide their
+repelling-minus-attracting response, including the two interior source
+integrals, by \(D_a=-\partial_a[a(V_{\fl,\rep}-V_{\fl,\att})]>0\).
+The exact bound \(0<B_\eta/T_\eta<2^{-96000}|\delta^\circ|\),
+together with \(T_\eta>0,\ d\ge1/2,\ \delta^\circ<0\), makes the trace
+strictly negative (\cref{eq:finite-trace}).
+
+On \(1/4\le z\le4\) one has \(k\le1/4\), so item~\ref{band:outer}
+gives \(|E_z|<.2/z\). Hence \(F_z=4q-2z+E_z\) is positive on
+\([1/4,1]\) and negative on \([5/2,4]\). Throughout \(1\le z\le5/2\),
+item~\ref{band:core} of \cref{app:finite-signs} gives
+\[
+ -2.03<F_{zz}<-1.97,\quad |F_d+3|<.000055,\quad
+ |E|<.004,\quad |E_z|<.00061 .
+\]
+Thus on every slice \(z\mapsto F(z,q,d,t,y)\) has a unique interior
+maximum of the normalized shift in this band. Its
+height is positive at \(d=1/2\) by evaluation at \(z=2q\), and negative
+at \(d=3/2\) since \(4q^2-3d+.004<0\). At the peak, stationarity
+\(F_z=0\) removes the moving-peak term \(F_zZ_d\), so the derivative of the
+peak height with respect to \(d\) is \(F_d\). The separate bound
+\(\lvert F_d+3\rvert<.000055\) gives \(F_d<0\). There is exactly one
+chain level \(g\) where the peak height is zero. Below \(g\) each flank
+crosses zero once, upward then downward. At \(g\) the roots merge at a
+quadratic maximum, and above \(g\) the peak lies below zero. The
+positive factor \(\eta c_pN\) preserves these crossing signs for
+the physical threshold difference.
+
+At every stationary zero \(F_z=4q-2Z+E_z=0\), so
+\(|Z-2q|<.00061/2\). Hence all such zeros lie in \(1.49<Z<2.01\),
+where \cref{app:finite-signs}, item~\ref{band:peak}, bounds the mixed derivatives.
+On \(F=0\) at fixed \(z,y,t\), changing \(q\) requires a chain
+adjustment \(d_q=-F_q/F_d\). The step slope along this match therefore
+has derivative \(S=F_{zq}-F_{zd}F_q/F_d\). At the moving peak its
+position contributes \(F_{zz}Z_q\) as well. Differentiating
+\(F=F_z=0\), with \(D=(\partial_{\log y})_k-(\partial_{\log k})_y\), gives
+\[
+ g_{\log y}=-DF/F_d,\qquad Z_q=-S/F_{zz},\qquad g_q=-F_q/F_d>0 .
+\]
+Here \(D\) holds \(z\) fixed. To check the physical hypotheses set
+\(A_p=\eta c_pN>0\). At \(F=F_z=0\), differentiating \(\Phi=A_pF\)
+gives
+\[
+ \Phi_{kk}=A_p(y/e)^2 F_{zz},\qquad
+ \eta\Phi_\eta=A_p DF,\qquad
+ \det D_{d,q}(\Phi,\Phi_k)=A_p^2(y/e)F_dS .
+\]
+Indeed \((\partial_{\log y})_k F=DF+zF_z\), and the derivatives of
+\(A_p\) multiply a zero or contribute a multiple of the first determinant
+row. In \eqref{eq:finite-margins} the bound for \(DF\) uses boxes
+containing stationary zeros; the bounds for \(S,F_dS\) hold on
+\(1.49\le z\le2.01\) across the moment and slow boxes. They give the
+negative curvature, negative fixed-step slow derivative and nonzero
+moment determinant in \eqref{eq:signed-fold-test}. They also bound
+\(g_{\log y}\) and \(Z_q\) as stated. To locate a prescribed marker,
+fix \(t\) and \(y=y_-\), so \(k= z/16\). At \(q=3/4\) the slope
+bound \(|Z-2q|<.00061/2\) gives \(Z<1.505<16(19/200)\).
+For the upper gain use the height equation at a stationary zero,
+\[
+ 3g=4q^2-(Z-2q)^2+E(Z,q,g,t,y_-).
+\]
+At \(q=q_{\max}=1+1/75000\) it gives
+\[
+ |g-4/3|\le[4(q_{\max}^2-1)+(.00061/2)^2+.004]/3<.003 .
+\]
+The upper-gain test in \cref{app:finite-signs}, item~\ref{band:marked}, gives
+\(F_z(2,q_{\max},d,t,y_-)>10^{-6}\) for \emph{every} \(d\) in this
+interval. Apply it at \(d=g\). Since \(F_{zz}<0\) and the stationary
+slope is zero, \(Z>2\). Continuity and \(Z_q>1.9\) now give exactly
+one gain for each \(19/200\le k_b\le1/8\), including both ends.
+At that gain \(d=g\) is unique. For local retuning, the real
+three-stage tableaux with \(c=A\one\) form a smooth ten-dimensional
+order-two chart here. Take \(w_1,w_3\) and all entries of \(A\)
+except \(A_{22}\) as coordinates: \(w^T\one=1\) determines \(w_2\ne0\),
+and \(w^TA\one=1/2\) determines \(A_{22}\). The two independent lift
+directions \(d,q\) extend to local coordinates in this chart.
+At the fixed positive mark, the strict stage, cone and base margins
+persist in a neighbourhood; the same differentiated graph transforms
+give joint \(C^2\) dependence there. The physical determinant now gives
+local solutions for \(d,q\) at the same mark and slow face.
+\end{proof}
+
+Near a marked stationary equality write the zero set as a slow height
+over the step. This height has a local maximum at the contact. Its
+excess above the marked match is an exact square under the following
+signed conditions, for any displacement \(\Phi\) and two controls \(p\).
+
+\begin{lemma}[Marked slow crossing and step fold]\label{lem:marked-fold}
+Use \(x=k-k_b,\ s=\eta-\eta_b\). Suppose \(\Phi\) is jointly \(C^2\)
+near \((0,0,p_c)\), up to the face if \(s\ge0\). At that point suppose
+\begin{equation}\label{eq:signed-fold-test}
+ \Phi=\Phi_x=0,\qquad \Phi_{xx}<0,\quad \Phi_s<0,\qquad
+ \det D_{p_1,p_2}(\Phi,\Phi_x)\ne0 .
+\end{equation}
+The slow derivative holds the physical step fixed. There are local \(C^1\)
+coordinates \(X=X(x,p)\), \(H_b=H_b(p)\), \(V=V(p)\), with \(X(0,p)=0\),
+\(X_x>0\), and a positive factor \(\rho\), such that
+\begin{equation}\label{eq:marked-normal}
+ \Phi=\rho\,[H_b-s+2VX-X^2].
+\end{equation}
+The pair \((H_b,V)\) replaces \((p_1,p_2)\) with the other controls held
+fixed. The marked slow crossing is downward at \(s=H_b\). The step fold
+is at \(s=H_b+V^2\). Below the fold there are two nearby step roots
+\(X=V\pm\sqrt{H_b+V^2-s}\), crossing upward and downward in this order.
+At the fold there is one quadratic maximum, and above it there are no
+nearby roots. Only portions of these branches in the physical window are
+counted, including an admitted face. On a marked match the step slope has
+the sign of \(V\).
+
+When both heights belong to the window, their difference in physical
+slow parameter is exactly \(V^2\). As \(p\to p_c\) along such pairs with
+\(V\ne0\),
+\begin{equation}\label{eq:physical-gap}
+ \frac{\eta_{\rm fold}-\eta_{\rm marked}}
+      {\Phi_k(k_b,\eta_{\rm marked},p)^2}
+ \longrightarrow \left.\frac{1}{2\Phi_{kk}\Phi_\eta}\right|_{(k_b,\eta_b,p_c)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Solve \(\Phi(x,B(x,p),p)=0\) for the slow height. At the reference point
+\(B_x=0\) and \(B_{xx}=-\Phi_{xx}/\Phi_s<0\). Its local maximizer
+\(c(p)\) is \(C^1\). Introduce the signed square root
+\[
+ \begin{gathered}
+ W=\operatorname{sgn}(x-c)\sqrt{B(c,p)-B(x,p)},\\
+ H_b=B(0,p),\qquad V=-W(0,p),\qquad X=W+V .
+ \end{gathered}
+\]
+Taylor's formula gives \(W/(x-c)\to a=\sqrt{-B_{xx}(c,p)/2}>0\)
+locally uniformly. Off the critical graph,
+\(W_x=-B_x/(2W)\) and \(W_p=[B_p(c,p)-B_p(x,p)]/(2W)\).
+Their limits at the graph are \(a\) and \(-B_{xp}(c,p)/(2a)\),
+also the derivatives there by the same expansion. Thus \(W\) is \(C^1\).
+Completing the square gives \(B=H_b+2VX-X^2\).
+The average of \(-\Phi_s\) from \(B\) to \(s\) gives \(\rho>0\).
+
+At the reference point \(H_{b,p}=-\Phi_p/\Phi_s\) and
+\(2a V_p=-(\Phi_{xp}+\Phi_{xs}H_{b,p})/\Phi_s\). Subtracting a multiple
+of the first row gives the moment determinant in \eqref{eq:signed-fold-test}
+divided by \(2a\Phi_s^2\). On the zero set the step slope has the sign
+of \(V-X\), since \(X_x>0\) and \(\rho>0\). The two roots have opposite
+slopes and meet at \(X=V\) when \(s=H_b+V^2\). At the marked zero,
+\(2V X_x=-\Phi_k/\Phi_\eta\), giving \eqref{eq:physical-gap}. On a lower
+face one may construct the coordinates using the \(C^2\) extension
+\(6\Phi(x,-s,p)-8\Phi(x,-2s,p)+3\Phi(x,-3s,p)\) for \(s<0\). Thus \(H_b,V\) are defined throughout a parameter neighbourhood of \(p_c\). At the lower face the physical root count uses \(s\ge0\).
+\end{proof}
+
+\subsection{The marked step}
+At \(k_b=1/8\) define the lower-face chain level \(d=b_s(q,t)\)
+by \(\Phi(k_b,2^{-20},b_s(q,t),q,t)=0\), with controls ordered
+as \((d,q,t)\). A stationary equality also requires \(\Phi_k=0\).
+First fix \(q,t\) and compare the slow scans for different chain levels
+\(d\), keeping the tableau fixed within each scan. The table then takes
+\(d=b_s(q,t)\) and counts step zeros at each slow value. All cutoffs and face conventions of
+\cref{thm:finite-envelope} apply.
+\begingroup
+\emergencystretch=1em
+\begin{corollary}[Classification at the marked step \(k_b=1/8\)]
+\label{cor:marked-diagram}
+For each \((q,t)\) let \(b_s(q,t)\) denote the unique chain level
+giving a lower slow-face match.
+At \(d<b_s\) this step has one downward interior slow crossing, at
+\(d=b_s\) one downward crossing on the included lower face, and at
+\(d>b_s\) none. The marked reading on the upper face is strictly negative.
+
+For each \(t\) the coincidence gain \(q_c\) lies in
+\((.9999,1+1/75000)\). At \(d=b_s,\ y=y_-\), the step slope has the
+sign of \(q-q_c\), and for \(q\ne q_c\)
+\begin{equation}\label{eq:chain-gap}
+ \tfrac54(q-q_c)^2<g(q,t,y_-)-b_s(q,t)<\tfrac75(q-q_c)^2.
+\end{equation}
+The gap is zero at \(q_c\). There is exactly one
+\(q_e(t)\in(.99,.9995)\) with \(g(q_e,t,y_+)=b_s(q_e,t)\).
+For each row below set \(d=b_s(q,t)\) and freeze the tableau.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Gain & Step equalities as \(y\) increases from \(y_-\) to \(y_+\)\\
+\midrule
+\(q<q_e\) & Two simple equalities on every slice\\
+\(q=q_e\) & Two simple equalities until a contact at \(y_+\)\\
+\(q>q_e,\ q\ne q_c\) & Two simple equalities, an interior contact, then none\\
+\(q=q_c\) & One contact at \(y_-\), then none\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the interior-contact case
+\[
+ 11250(q-q_c)^2<\log(\eta_{\rm fold}/2^{-20})
+                 <1400000(q-q_c)^2 .
+\]
+\end{corollary}
+\endgroup
+
+\begin{proof}[Proof of \cref{cor:marked-diagram}]
+At \(k_b=1/8\) one has \(z=4y\), from \(2\) to above \(4\).
+At \(y_-\), \(F(2)=8q-4-3d+E\) is positive at \(d=1/2\) and
+negative at \(d=3/2\), since \(|E|<.004\). Thus \(F_d<0\) gives
+exactly one marked chain value \(b_s\), independently of stationarity.
+On the upper face \(z=4y_+>4\) gives a strictly negative reading.
+Along the mark the fixed-step log-slow derivative of \(F\) is
+\(z(4q-2z)+(\partial_{\log y}E)_k\). By \cref{app:finite-signs}, item~\ref{band:marked}, this derivative is negative at every marked
+zero, including the narrow strip near \(z=2,\ q=1\). The positive
+physical factor preserves its sign at a zero. The lower-face bracket
+and these downward crossings give the stated interior and face counts.
+
+At \(d=b_s,\ y_-\) set \(s_1(q)=F_z(2,q,b_s,t,y_-)\), using \(z,q,d,t,y\)
+as arguments. Differentiating along \(F=0\) gives
+\(s_1'=F_{zq}-F_{zd}F_q/F_d=S\in(3.99,4.01)\), and the endpoint tests at
+\(q=.9999\) and \(1+1/75000\) have opposite signs.
+The rise from the marked zero to the peak lies between
+\(s_1^2/(2\cdot2.03)\) and \(s_1^2/(2\cdot1.97)\) for \(s_1\ne0\),
+by integrating the two curvature bounds. Dividing by the magnitude of
+the peak's chain slope, between \(2.999\) and \(3.001\), proves
+\eqref{eq:chain-gap}.
+
+For the ordering at the upper face put \(J_e(q)=g(q,t,y_+)-b_s(q,t)\). The drop of \(g\) across the
+slow interval lies between \(10^{-6}\log(y_+/y_-)\) and
+\(\log(y_+/y_-)/9000\). By \eqref{eq:chain-gap}, \(J_e>0\) on
+\(q\le.99\) and \(J_e<0\) on \(q\ge.9995\).
+On the intervening interval the derivatives \(g_q(q,t,y_+)\) and
+\((b_s)_q(q,t)\) are
+\((4z+E_q)/(3-E_d)\) at \((z,d,y)=(Z,g,y_+)\) and \((2,b_s,y_-)\),
+respectively. Since \(|Z-2q|\le\sup|E_z|/2\), the deviation
+\(\lvert J_e'-\tfrac83(q-1)\rvert\) is at most
+\[
+ \frac{2(.00061)+2(.00032)+(8/3)(1+q_{\max})(.000055)}
+           {3-.000055}<.00075 .
+\]
+Thus \(J_e'<0\) on this bracket. Strict slow monotonicity gives the four
+rows. Integrating \(g_{\log y}\) from the lower face to the fold gives
+the logarithmic bounds.
+\end{proof}
+
+On the narrower strip \(|q-1|\le1/200000\), fix \(q\) and vary \(t\)
+along the marked match \(d=b_s(q,t)\). Its step slope has derivative
+\(S_t:=F_{zt}-F_{zd}F_t/F_d>0\) (the constrained \(t\)-slope).
+Thus \(\det D_{d,t}(F,F_z)=F_dS_t<0\) there. At \(z=2\) the slope
+is negative for \(t=3/4\) and positive for \(t=11/8\)
+(\cref{app:finite-signs}, item~\ref{band:marked}).
+Hence for each such \(q\) there is a unique interior
+\((d_c,t_c)\) at the lower-face marker \(1/8\). At fixed critical
+chain increasing \(t\) creates the pair because the peak height has
+derivative \(F_t>0\) at contact. At fixed critical \(t\), increasing
+\(d\) removes it because \(F_d<0\). These orientations use the strip
+bounds in \cref{app:finite-signs}, item~\ref{band:marked}, on the marked chain of \cref{cor:marked-diagram}.

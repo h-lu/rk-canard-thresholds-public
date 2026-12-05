@@ -1,0 +1,71 @@
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{mathrsfs}
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{enumitem,aliascnt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+
+\allowdisplaybreaks
+\setlength{\headheight}{15pt}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newcounter{localstatement}[section]
+\renewcommand{\thelocalstatement}{\thesection.\arabic{localstatement}}
+\renewcommand{\theHlocalstatement}{\theHsection.\arabic{localstatement}}
+% Keep one numerical sequence and give cross-references the printed result type.
+\newcommand{\sharedtheorem}[2]{%
+  \newaliascnt{#1}{localstatement}%
+  \newtheorem{#1}[#1]{#2}%
+  \aliascntresetthe{#1}}
+\sharedtheorem{proposition}{Proposition}
+\sharedtheorem{lemma}{Lemma}
+\sharedtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\sharedtheorem{definition}{Definition}
+\theoremstyle{remark}
+\sharedtheorem{remark}{Remark}
+
+\crefname{equation}{equation}{equations}
+\crefname{figure}{figure}{figures}
+\crefname{section}{section}{sections}
+\crefname{appendix}{appendix}{appendices}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eexp}{\mathrm e}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\newcommand{\att}{\mathrm a}
+\newcommand{\rep}{\mathrm r}
+\newcommand{\fl}{\mathrm f}
+\newcommand{\rk}{\mathrm{RK}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\cvec}{\bm c}
+\newcommand{\Amat}{\mathsf A}
+\newcommand{\Gclass}{\mathscr G}
+\newcommand{\Sflow}{\mathscr S_{\fl}}
+\newcommand{\Smap}{\mathscr S_{\rk}}
+\newcommand{\ThetaRK}{\Theta}
+\newcommand{\XiJ}{\Xi}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spanop}{span}
+
+% When a theorem starts near a page foot, break before its PDF anchor.
+\newcommand{\allowheadingbreak}[1]{%
+  \AddToHook{env/#1/before}{%
+    \par\ifdim\dimexpr\pagegoal-\pagetotal\relax<4\baselineskip\goodbreak\fi}}
+\forcsvlist{\allowheadingbreak}{theorem,proposition,lemma,corollary,definition,remark}

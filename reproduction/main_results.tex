@@ -1,0 +1,1184 @@
+\section{Proof of the small-step displacement law}\label{sec:main-results}
+At fixed fold and method, we compare the two splittings as functions of
+the same parameter \(L\) on \(\mathcal W_r(J)\). We first obtain a
+nonzero flow slope and compute the local RK residual there. Its two
+transported wing values determine the displacement in \cref{thm:displacement}.
+
+\subsection{Fold data and incident graphs}\label{sec:general-data}
+We first specify the uniform bounds used to compare section heights in
+\cref{thm:displacement}. They concern the normalized vector field, the
+RK stages, and the two selected graphs. Here \(y\) is the normalized slow
+state coordinate.
+
+\begin{definition}[Normalized analytic fold class]\label{def:normalized-fold-class}
+Give the variables the weights
+\begin{equation}
+ \label{eq:fold-weights}
+ w(x)=1,
+ \qquad
+ w(y)=w(\eps)=w(\lambda)=2.
+\end{equation}
+Fix conjugation-invariant complex polydiscs
+\(\Omega\Subset\Omega^+\) about \(0\) in \(\C^4_{x,y,\eps,\lambda}\).
+The datum \(J=(A,B,C_\eps,D,E,F_s,S_\eps,R_f,R_g)\) defines
+\begin{equation}
+ \label{eq:normalized-fold-field}
+ \begin{aligned}
+  \dot x={}&f_J(x,y,\eps,\lambda)\\
+   ={}&x^2-y+Ax^3+Bxy+C_\eps x\eps+Dx\lambda+R_f,\\
+  \dot y={}&\eps g_J(x,y,\eps,\lambda)\\
+   ={}&\eps\bigl(x-\lambda+Ex^2+F_sy
+                     +S_\eps\eps+R_g\bigr).
+ \end{aligned}
+\end{equation}
+The remainders are holomorphic on \(\Omega^+\), real under conjugation,
+and contain only monomials of weighted degree at least four in \(R_f\) and
+at least three in \(R_g\).
+A class \(\Gclass\) is a nonempty compact set of data in the product
+of the Euclidean coefficient topology and the supremum norm on the bounded
+holomorphic remainders in \(H^\infty(\Omega^+)\), satisfying
+\begin{equation}
+ \label{eq:normalized-unfolding-bound}
+ \inf_{J\in\Gclass}(D(J)+2)>0.
+\end{equation}
+The estimates may depend on this class and on the two polydiscs.
+\end{definition}
+
+Analyticity supplies a common complex neighborhood for the weighted
+stage derivative estimates in \cref{app:exact-residual}. Compactness of the
+fold class and the tableau family gives common step and parameter bounds,
+as well as uniform error and slope estimates.
+
+\begin{definition}[Compact order-two RK family]\label{def:rk-family}
+Let \(\ThetaRK=\bigsqcup_{j=1}^N\Theta_j\) be a finite disjoint union of
+nonempty compact sets. On each \(\Theta_j\) a real tableau
+\((\Amat_\theta,b_\theta,\cvec_\theta)\) varies continuously, with fixed
+stage number \(s_j\), \(s_*=\max_j s_j<\infty\), and
+\begin{equation}
+ \label{eq:rk-order-two-conditions}
+ \Amat_\theta\one=\cvec_\theta,
+ \qquad
+ b_\theta^T\one=1,
+ \qquad
+ b_\theta^T\cvec_\theta=\frac12
+\end{equation}
+The weights may have either sign. Any fixed real method of classical
+order at least two may be taken as a singleton family.
+\end{definition}
+
+In the fold jet we use the combinations
+\begin{equation}
+ \label{eq:fold-jet-combinations}
+ F_3(J)=A+B,\qquad G_2(J)=E+F_s,
+ \qquad \XiJ(J)=F_3(J)-2G_2(J).
+\end{equation}
+
+Use the RK branch issuing from coincident stages at zero step, forward
+on the attracting wing and with its contained inverse on the repelling wing.
+
+Choose a common \(\delta>0\) with the graphs in the real part of \(\Omega\), and set
+\begin{equation}
+ \label{eq:local-sections}
+ \Sigma_{\rm in}=\{x=-\delta\},
+ \qquad
+ \Sigma_{\rm c}=\{x=0\},
+ \qquad
+ \Sigma_{\rm out}=\{x=\delta\}.
+\end{equation}
+
+The side sections supply the two graphs. Their splitting in
+\cref{def:local-splitting} is read at \(\Sigma_{\rm c}\).
+The coordinates for its evaluation in the fold are
+
+\begin{equation}
+ \label{eq:fold-scaling}
+ r=\sqrt\eps,
+ \qquad
+ x=rX,
+ \qquad
+ y=r^2Y,
+ \qquad
+ \lambda=r^2L,
+ \qquad
+ H=hr,
+ \qquad
+ \zeta=rt.
+\end{equation}
+
+The center of the flow crossing and its closed response window are
+\begin{align}
+ \label{eq:main-L0-definition}
+ L_0(J)&=
+ \frac{-3A-B-4C_\eps+2E-2F_s+8S_\eps}{4(D+2)},\\
+ \label{eq:main-response-window}
+ \mathcal W_r(J)&=\{L:\abs{L-L_0(J)}\le C_Wr\},
+\end{align}
+with \(C_W>0\) uniform.
+
+Fix a compact \(L\)-interval \(\Lambda\) containing all these windows
+for sufficiently small \(r\). On the attracting wing the collar and bridge
+are \(I_{\att}^{\rm col}=[-2\delta,-\delta/2]\) and
+\(I_{\att}^{\rm br}=[-\delta,0]\); on the repelling wing use their
+reflections. They meet on \(I_q^{\rm ov}=I_q^{\rm col}\cap I_q^{\rm br}\).
+Let \(f_J(x,\phi_J(x),0,0)=0\) define the critical graph and write
+\(a_+=\max(a,0)\).
+
+\begin{definition}[Admissible selections]\label{def:admissible-selection}
+For each wing \(q=\att,\rep\), a collar graph \(m_{\bullet,q}\) and a
+bridge graph \(u_{\bullet,q}\), both over \(\Lambda\), agree on the
+overlap and lie in one fixed real neighbourhood in \(\Omega\). Require
+\begin{equation}
+ \label{eq:main-selection-bounds}
+ \begin{aligned}
+  &\max_{0\le i\le4,\ 0\le j\le2}r^{-2}
+    \sup_{I_q^{\rm col}\times\Lambda}
+    \abs{\partial_x^i\partial_L^j(m_{\bullet,q}-\phi_J)}
+    \le B_{\rm sel},\\
+  &\max_{0\le i\le4,\ 0\le j\le2}r^{(i-2)_+}
+    \sup_{I_q^{\rm br}\times\Lambda}
+    \abs{\partial_x^i\partial_L^j u_{\bullet,q}}
+    \le B_{\rm sel}.
+ \end{aligned}
+\end{equation}
+Write \(\widehat m_{\bullet,q}\) for the pasted graph and
+\(y_{\bullet,q}(r^2L)=u_{\bullet,q}(0;L)\) for its section height.
+At \((\eps,\lambda)=(r^2,r^2L)\), flow tangency and drift require
+\begin{equation}\label{app-geom:flow-graph-equation}
+ r^2g_J=\partial_x\widehat m_{\fl,q}\, f_J,\qquad
+ c_dr^2\le f_J\le C_dr^2 .
+\end{equation}
+For the map write \(\Phi^\pm\) for the forward and contained inverse
+branches, \(z_q(x)=(x,\widehat m_{\rk,q}(x,L))\) and
+\(T_q^\pm(x)=\pi_x\Phi^\pm(z_q(x))\). Whenever source and target lie in
+the pasted domain require
+\begin{equation}\label{app-geom:map-graph-equations}
+ \Phi^\pm(z_q(x))=z_q(T_q^\pm(x)).
+\end{equation}
+All stages stay in the fixed common stage neighbourhood, and the forward
+displacement satisfies
+\begin{equation}\label{app-geom:map-drift}
+ c_dhr^2\le T_q^+(x)-x\le C_dhr^2 .
+\end{equation}
+The intervals, \(\Lambda\), the neighbourhoods and \(B_{\rm sel},c_d,C_d>0\)
+are uniform. A selection comprises both wings. Write \(\mathfrak S_{\fl}(J,r)\)
+and \(\mathfrak S_{\rk}(J,\theta,r,h)\) for the two classes. An independent
+choice selects one member of each for every corresponding parameter tuple,
+with no continuity in \(J,r,h,\theta\).
+\end{definition}
+
+Thus the height written \(m_{\bullet,q}^{\sigma_\bullet}(0;\lambda)\)
+in \eqref{eq:local-splitting} is \(u_{\bullet,q}(0;L)=
+\widehat m_{\bullet,q}(0;L)\) at \(\lambda=r^2L\).
+A matched rule compares the incident graphs themselves. It needs one more
+spatial derivative of the flow for evaluating the last RK cell.
+\begin{definition}[Enhanced admissible flow selections]
+ \label{def:enhanced-selection}
+An admissible flow selection is enhanced if, uniformly on both sides, its
+collar and bridge graphs satisfy the bounds in
+\eqref{eq:main-selection-bounds} also for \(i=5\), with a common constant
+\(B_{\rm sel}^+\).  In addition, each one-sided bridge has an exact-tangency
+continuation across \(x=0\) over a fixed inner interval
+\(-\ell_{\rm ev}\le \varsigma x/r\le0\), where
+\(\varsigma=-1\) on the attracting side and \(\varsigma=1\) on the
+repelling side. The same weighted \(C_x^5C_L^2\) bridge bound holds on this
+extension.  The extension is used only to evaluate the same selected flow
+graph across a final cell and does not identify the attracting and repelling
+graphs.
+\end{definition}
+Write \(V_{\bullet,q}=(m_{\bullet,q}-\phi_J)/r^2\) on the collar.
+\begin{definition}[Second-order fold matching]\label{def:fold-matched}
+For every \(J,\theta,0<r\le r_0,\ 0<h\le h_0\), the rule \(\mathfrak p\)
+chooses an enhanced flow selection \(\sigma_f^{\mathfrak p}(J,r)\),
+independent of \(h,\theta\), and an admissible map selection
+\(\sigma_m^{\mathfrak p}(J,\theta,r,h)\). On each wing it supplies an
+\(h\)-independent \(U_{q,2}(J,\theta,r)\in C_x^3C_L^1(I_q^{\rm col}\times\Lambda)\)
+such that
+\begin{equation}
+ \label{eq:fold-matched-condition}
+ \norm{
+  V_{\rk,q}-V_{\fl,q}-H^2U_{q,2}
+ }_{C_x^3C_L^1(I_q^{\rm col}\times\Lambda)}
+ \le C_{\mathfrak p}hH^2,
+ \qquad
+ \norm{U_{q,2}}_{C_x^3C_L^1(I_q^{\rm col}\times\Lambda)}
+ \le C_{\mathfrak p}.
+\end{equation}
+The enhanced and matching bounds are uniform in \(J,\theta,r,h,q\).
+In unscaled normalized height this says
+\(m_{\rk,q}-m_{\fl,q}=h^2r^4 U_{q,2}+O_{C_x^3C_L^1}(h^3r^4)\)
+with the same uniform coefficient bound.
+\end{definition}
+
+\subsection{From the incident graphs to a one-step defect}\label{sec:fold-geometry}
+The attracting and repelling graphs use opposite time directions. We record the stages used
+on each wing before comparing their section heights.
+For \(F_J=(f_J,\eps g_J)\), the stages and output are
+\begin{equation}
+ \label{eq:normalized-rk-map}
+ \begin{aligned}
+  Z_i&=z+h\sum_{m=1}^{s_j}a_{im}(\theta)
+                  F_J(Z_m;\eps,\lambda),\\
+  \Phi_{J,h,\theta,\eps,\lambda}(z)
+   &=z+h\sum_{i=1}^{s_j}b_i(\theta)
+                  F_J(Z_i;\eps,\lambda),
+  \qquad \theta\in\Theta_j.
+ \end{aligned}
+\end{equation}
+The implicit branch issues from \(Z_i=z\) at \(h=0\). At the output \(z_1\)
+the same stages satisfy \(Z_i=z_1-h\sum_m(b_m-a_{im})F_J(Z_m)\), so
+\begin{equation}
+ \label{eq:rk-adjoint}
+ \Amat_\theta^\dagger=\one b_\theta^T-\Amat_\theta,
+ \qquad
+ b_\theta^\dagger=b_\theta,
+ \qquad
+ \cvec_\theta^\dagger=\one-\cvec_\theta,
+\end{equation}
+\begin{equation}
+ \label{eq:rk-contained-inverse}
+ \Phi_{J,h,\theta,\eps,\lambda}^{-1}
+ =\Phi_{J,-h,\theta^\dagger,\eps,\lambda}
+\end{equation}
+on contained branches. Both tableau families are compact. Over their union
+write \(B_A=\sup_{\vartheta,i}\sum_j|a_{ij}^{\vartheta}|\),
+\(B_b=\sup_\vartheta\sum_i|b_i^\vartheta|\), so \(\|c_\vartheta\|_\infty\le B_A\).
+
+The leading flow slope is set by
+\begin{equation}
+ \label{eq:flow-slope-coefficient}
+ a(J)=(D+2)\sqrt{\frac{\pi}{2}},
+\end{equation}
+with \(\inf_J a(J)>0\). The flow splitting has positive slope on a fixed
+neighbourhood of \(L_0(J)\) and opposite signs at the endpoints of the
+smaller window \(\mathcal W_r(J)\) of radius \(C_Wr\).
+
+\begin{proposition}[Section geometry]\label{prop:fold-geometry}
+For the two compact classes of \cref{thm:displacement} there are
+\(r_0,h_0,C,c>0\), an integer \(M\) and nonempty uniformly admissible
+classes. For every \(J,\theta,\ 0<r\le r_0,\ 0<h\le h_0\), the selected
+graphs reach \(x=0\) with section values in \(C_L^2(\Lambda)\).
+Two selections of the same dynamics (same tableau for the map) satisfy,
+on each wing and uniformly on \(\Lambda\),
+\begin{equation}
+ \label{eq:selection-shielding}
+ \max_{0\le j\le2}
+ \sup_L
+ \left|
+ \partial_L^j
+ \left(
+ y_{\bullet,q}^{\sigma_\bullet}(r^2L)
+ -y_{\bullet,q}^{\widetilde\sigma_\bullet}(r^2L)
+ \right)
+ \right|
+ \le Cr^{-M}\eexp^{-c/r^2}
+\end{equation}
+The center \(L_0(J)\) is continuous and uniformly bounded. Every flow
+selection satisfies in \(C_L^2\)
+\begin{equation}
+ \label{eq:flow-splitting-profile}
+ r^{-3}\Delta_\fl^{\sigma_f}(r^2L)
+ =a(J)\{L-L_0(J)\}
+ +\ord(r)+\ord\!\left(r^{-M}\eexp^{-c/r^2}\right)
+\end{equation}
+and has one simple zero in a common response neighbourhood, with
+\begin{equation}
+ \label{eq:flow-physical-slope}
+ \partial_\lambda\Delta_\fl^{\sigma_f}
+   (\lambda_\fl^{\sigma_f})
+ =a(J)r+\ord(r^2)
+  +\ord\!\left(r^{-M}\eexp^{-c/r^2}\right).
+\end{equation}
+The constants and neighbourhoods are uniform over folds, tableaux and selections.
+\end{proposition}
+\begin{proof}
+We extend the dynamics beyond each collar, using the forward branch on
+the attracting wing and the backward branch on the repelling wing.
+We restrict each invariant graph to the region where the extended
+dynamics agree with the original branch. With \(L\) frozen, the reduced normal
+equilibria of the oriented field attract at a uniform positive rate
+on the collar \cite[Theorem~1 and Remark~0]{Nipp1992Smooth}.
+For the separately completed map the strip is invariant and the base
+map is invertible. On its invariant slope cone let \(N\) bound normal
+transfer and \(1/\beta\) the inverse base derivative. The inequalities
+\(N/\beta^j\le1-ch\) for \(1\le j\le7\) in \cref{lem:collar-jets}
+(\(\omega=r^2,\ m=7\)) give smooth reference graphs at fixed
+step \cite[H1, Theorems~3 and~5]{NippStoffer1992}.
+In \cref{lem:collar-jets,app-geom:construction} we bound the jets uniformly
+as the step tends to zero and continue the reference graphs to the section.
+Write \(X=\varsigma z\), with \(z=|x|/r\), \(\varsigma=-1\) on the
+attracting side and \(+1\) on the repelling side. In the divided height
+\((y-\phi_J)/r^2\), let \(\Gamma_J^0\) be the normal equilibrium on the
+zero-radius collar, continued to the fold by \eqref{app-geom:reference-graph}.
+For two flow selections on one wing let \(e_i=(y_i-\phi_J)/r^2-\Gamma_J^0\)
+and let \(A(e)\) be the horizontal speed divided by \(r^2\).
+Write \(c_J=\partial_y f_J\) on the critical graph at zero parameters,
+\(\kappa_J=-c_J\phi_J'/x\) and \(Q_J=g_J(x,\phi_J;0,0)/\phi_J'\), with
+their continuous values at zero and positive lower bounds
+\(\kappa_-,Q_-\) from \eqref{app-geom:coercivity}.
+Since \(A_e=\partial_y f_J<0\), the drift bounds \(c_d\le A\le C_d\)
+hold between the two heights. There \(A-eA_e=Q_J+O(r^2)\ge Q_-/2\)
+by the \(C_e^1\) expansion in \cref{app-geom:shielding}.
+The coefficient of \(z(e_1-e_2)\) in the spatial difference equation is
+\(\kappa_J\int_0^1[(A-eA_e)/A^2](e_2+t(e_1-e_2))\,\dd t
+\ge\kappa_-Q_-/(2C_d^2)\).
+Integrating \eqref{app-geom:flow-secant} inward therefore contracts
+the height difference from \(z\asymp r^{-1}\) to zero by
+\(Ce^{-c/r^2}\). For two map graphs multiply the inward normal factors
+in \eqref{app-tr:segment-product}.
+The first two \(L\)-derivatives along arbitrary map preimages can
+cost \(r^{-m}e^{C/r}\). Reducing the Gaussian exponent absorbs this
+loss in \eqref{eq:selection-shielding} (\cref{app-geom:shielding}).
+For the reference flow the centered height is
+\(w=Y-\phi_J(rX)/r^2-\Gamma_J^0(rX,L)\).
+The subtracted section height is common to both wings. By
+\eqref{app-geom:scaled-flow-equation}, \(w/r\) has leading normal
+coefficient \(4z\) and forcing \(\varsigma(D+2)(L_0-L)\).
+Integrating inward gives the remaining section height in \(r^3\)-units,
+\(\varsigma(D+2)(L-L_0)\int_0^\infty e^{-2z^2}\dd z
++O_{C_L^2}(r+r^{-M}e^{-c/r^2})\) by \cref{app-geom:flow-profile}.
+Subtract the wings and use \(\partial_\lambda=r^{-2}\partial_L\).
+The slope is positive on a fixed neighbourhood of \(L_0\); the
+endpoint values have opposite signs already at \(L_0\pm C_Wr\)
+for \(C_W\) larger than the uniform profile error constant divided
+by \(\inf a\). This gives the simple root in the closed window.
+\end{proof}
+
+The scaling \(\mathcal S_r(X,Y)=(rX,r^2Y)\) conjugates the numerical map exactly:
+\begin{equation}
+ \label{eq:inner-map}
+ \widehat\Phi_{J,r,H,\theta,L}
+ =\mathcal S_r^{-1}\circ
+   \Phi_{J,h,\theta,r^2,r^2L}\circ\mathcal S_r.
+\end{equation}
+
+The two cubic defects of the method are as follows, with \(\cvec_\theta^{\circ2}\)
+denoting the entrywise square of \(\cvec_\theta\):
+
+\begin{equation}
+ \label{eq:rk-defect-coordinates}
+ \alpha_\theta
+ =\frac12b_\theta^T\cvec_\theta^{\circ2}-\frac16,
+ \qquad
+ \beta_\theta
+ =b_\theta^T\Amat_\theta\cvec_\theta-\frac16.
+\end{equation}
+
+In the canonical inner fold
+\begin{equation}
+ \label{eq:canonical-fold-orbit}
+ Y=X^2-\frac12,
+ \qquad
+ \frac{\dd X}{\dd\zeta}=\frac12.
+\end{equation}
+Write \(Y=Y_{\rm f}(X)\) for the actual flow graph. On the canonical
+parabola the unshifted cubic normal defect is \((\beta-\alpha)X\).
+A height translation by \(q_\theta H^2\) adds \(2q_\theta X\) to
+that coefficient. We therefore compare to the shifted graph
+\(e=Y_{\rm f}+q_\theta H^2\), with
+\begin{equation}
+ \label{eq:rk-comparator-data}
+ \begin{aligned}
+  \delta_\theta&=\alpha_\theta-\beta_\theta,
+  &q_\theta&=\frac{\delta_\theta}{2},\\
+  d_\theta&=\cvec_\theta^{\circ2}
+       -2\Amat_\theta\cvec_\theta-2\delta_\theta\one,
+  &\gamma_\theta&=-b_\theta^T\Amat_\theta d_\theta.
+ \end{aligned}
+\end{equation}
+Here \(q_\theta\) is a height translation coefficient,
+\(d_\theta\) a stage vector, and \(b_\theta^Td_\theta=0\). On inner data \(\mathcal D_r=(\mathcal V,Y_{\rm f})\),
+where \(\mathcal V\) is the inner vector field, take the inward step
+\(\widehat H=-\varsigma H\) with tableau \(\vartheta=\theta\) on the attracting
+wing and \(\vartheta=\theta^\dagger\) on the repelling wing. Put
+\(e=Y_{\rm f}+q_\vartheta H^2\). If the step
+sends \((X,e(X))\) to \((X_+,Y_+)\), its residual is
+\(\mathfrak E_\vartheta(\widehat H;\mathcal D_r)(X)=Y_+-e(X_+)\).
+The adjoint satisfies
+\begin{equation}
+ \label{eq:adjoint-defects}
+ \alpha^\dagger=\alpha,\qquad
+ \beta^\dagger=\beta,\qquad
+ d^\dagger=d,\qquad
+ \gamma^\dagger=-\gamma.
+\end{equation}
+The shifted canonical graph has first residual
+\begin{equation}
+ \label{eq:canonical-hermite-mode}
+ \widehat H^4\gamma\mathscr H_2(X),
+ \qquad
+ \mathscr H_2(X)=X^2-\frac14.
+\end{equation}
+The first fold-dependent coefficient for the two cubic defects is
+\begin{equation}
+ \label{eq:Q10}
+ \boxed{
+ Q_{10}(X;\alpha,\beta)
+ =-\frac38\beta F_3
+  +\left(\frac12\alpha+\frac14\beta\right)G_2
+  +2(\beta-\alpha)G_2X^2.}
+\end{equation}
+
+\begin{proposition}[Residual on the selected flow graph]\label{prop:exact-residual}
+Let \(\mathcal D_r\) be the actual field and an enhanced flow graph with
+the fixed bound of \cref{def:enhanced-selection}. For every \(J,\theta\),
+\(L\in\mathcal W_r(J)\) and both inward branches, the residual satisfies
+\begin{equation}
+ \label{eq:exact-residual}
+ \boxed{\begin{aligned}
+ \mathfrak E_\vartheta(\widehat H;\mathcal D_r)(X)
+ =\widehat H^3\bigl[&rQ_{10}(X)
+ +\widehat H\gamma_\vartheta\mathscr H_2(X)\\
+ &+\ord\!\left(
+ r^2P(X)+r\abs{\widehat H}P(X)+\widehat H^2P(X)
+ \right)\bigr].
+ \end{aligned}}
+\end{equation}
+Here \(P\) is a fixed polynomial majorant on a common real weighted stage
+tube, with radii proportional to \(1+|X|\) and \((1+|X|)^2\).
+The chains have \(0\le\varsigma X\le\delta/r\), with
+\(-\ell_{\rm ev}\le\varsigma X<0\) for last-cell evaluations.
+The quotient by \(\widehat H^3\) is given by the integral Hadamard quotient
+of the actual \(C^5\) stages, including its extension to zero. It admits
+one \(L\)-derivative. At fixed \(X,\widehat H\) the derivative of the
+remainder inside the brackets is \(O(rP(X))\) on \(\mathcal W_r(J)\)
+by \cref{app-res:datum-jet,sec:divided-proof}.
+All value bounds are uniform over the specified data and graphs.
+\end{proposition}
+\begin{proof}
+Write \(\sigma\) for a signed step, \(|\sigma|\le H\). For an invariant
+flow graph the exact flow from \((X,Y_{\rm f}(X))\) lands on the graph at its
+new abscissa. The RK map has the same constant, linear and quadratic
+terms as the flow by \eqref{eq:rk-order-two-conditions}. Translating the
+input height by \(q_\vartheta\sigma^2\) and subtracting this translation
+at the output cancels the direct height change. The first contribution
+of the translation to the step is \(q_\vartheta\sigma^3\partial_Y\mathcal V\).
+Expanding the stages one order further, the two cubic elementary
+differentials have map-minus-flow coefficient
+\begin{equation}
+ \label{app-res:third-defect-operator}
+ \mathcal M_3(\mathcal V)
+ =\alpha\,\mathcal V''(\mathcal V,\mathcal V)
+  +\beta\,\mathcal V'\mathcal V'\mathcal V.
+\end{equation}
+For a graph \(Y(X)\) take the scalar product with \((-Y',1)\):
+the change in the output abscissa contributes \(-Y'\) times its defect.
+For the canonical field \(\mathcal V_0=(X^2-Y,X)\) on the shifted
+parabola \eqref{eq:canonical-fold-orbit}, the quadratic
+term of the fast stage rate is \(d_i/4\). Its weighted mean is zero.
+Writing \(v_0=b^T\Amat d/4=-\gamma/4\), the next output-minus-graph term
+is \(\sigma^4v_0(1-4X^2)\), as in \eqref{eq:canonical-hermite-mode}.
+
+For the term linear in \(r\), tangency gives the first graph jet
+\(Y_r=X^2-1/2+r(F_3X^3+2\vartheta_0 X)\), with \(L=L_0\) in the
+first coefficient since \(|L-L_0|\le C_Wr\). Here
+\(\vartheta_0=(C_\eps-B/2+DL_0)/2+(3F_3-2G_2)/8\).
+The first field jet is \(\mathcal V_0+r\mathcal V_1\) with
+\[
+ \mathcal V_1=(AX^3+BXY+(C_\eps+DL_0)X,\,-L_0+EX^2+F_sY+S_\eps).
+\]
+Insert this jet into \(\mathcal M_3(\mathcal V)+q_\vartheta\partial_Y\mathcal V\),
+evaluate at \(Y_r\),
+and differentiate its scalar product with \((-Y_r',1)\) at \(r=0\).
+In \eqref{app-res:Q10-two-contractions} the definitions \(F_3=A+B\)
+and \(G_2=E+F_s\) cancel the fourth and sixth powers of \(X\).
+For the remaining coefficients \eqref{eq:main-L0-definition} gives
+\(\vartheta_0=-L_0-F_s/2+S_\eps\), yielding \eqref{eq:Q10}.
+On the response window \(\Gamma_J^0(0,L)=-1/2\) and
+\((\Gamma_J^0)_x(0,L)=2\vartheta_0+D(L-L_0)\).
+The centered equation has forcing \(O(r^2(1+z))\) by
+\eqref{app-geom:flow-coefficient-limit}. Its inward Gaussian integral
+and the critical-graph jet give \(Y-Y_r=O(r^2P)\) for each enhanced
+flow selection. \Cref{app-res:datum-jet} gives this estimate through
+five spatial derivatives and \(O(rP)\) after one \(L\)-derivative.
+
+For uniformity use the triple zero just proved at each of the two
+invariant data, the canonical pair and the actual field and graph.
+Taylor's integral formula at either datum is
+\begin{equation}
+ \label{app-res:hadamard-division}
+ \frac{\mathfrak E_\vartheta(\sigma;\mathcal D)(X)}{\sigma^3}
+ =\frac12\int_0^1(1-s)^2
+   \partial_\sigma^3\mathfrak E_\vartheta(s\sigma;\mathcal D)(X)\dd s.
+\end{equation}
+For transport we use its full inward quotient
+\(\mathcal Q_\varsigma(r,H,z,L)=
+\mathfrak E_{\vartheta_\varsigma}(-\varsigma H;\mathcal D_{r,\varsigma,L})
+(\varsigma z)/(-\varsigma H)^3\), with its zero-step value given by
+\eqref{app-res:hadamard-division}. Here \(\mathcal D_{r,\varsigma,L}\)
+is the field together with the enhanced flow graph on that wing.
+On the weighted tube \(|\sigma|(1+|X|)\le h(r+\delta)\) on the inward
+chain, and the stage Jacobian has uniformly bounded inverse.
+Differentiating the integrand twice in the field and graph data, or once
+in the data and once in step, uses at most five spatial derivatives and
+costs a polynomial majorant \(P(X)\) (\cref{sec:divided-proof}).
+Subtracting the canonical field--graph integrand from the actual one
+at zero step gives
+\(rQ_{10}+O(r^2P)\). Moving this difference to step \(\sigma\) costs
+\(O(r|\sigma|P)\), and the canonical quotient has remainder
+\(O(\sigma^2P)\) after its linear term. The enhanced graph bound and
+its exact extension cover evaluations on the last cell.
+Freezing \(L=L_0\) in the first jet costs \(O(r|L-L_0|P)\) on
+\(\mathcal W_r(J)\), hence \(O(r^2P)\) in value and \(O(rP)\) in one
+\(L\)-derivative. The differentiated datum bounds in \cref{app-res:datum-jet}
+give the same loss for the integral remainder. The homogeneous graph
+comparison \eqref{app-res:enhanced-selection-comparison} covers every
+enhanced choice.
+\end{proof}
+
+\subsection{Transport to the section}\label{sec:gaussian-root}
+To transport the signed residual of \cref{prop:exact-residual}, we
+compare the two output heights at the same abscissa on each inward step.
+In \(Y\)-units write \(w\) for the numerical graph and set
+\begin{equation}
+ \label{app-tr:shifted-comparator}
+ e=Y_{\rm f}+q_\theta H^2
+\end{equation}
+
+where \(Y_{\rm f}\) is the enhanced flow graph. In the oriented coordinate
+\(z=\varsigma X\), the full cells of \cref{app-geom:construction} run
+inward along \(w\) on a chain
+\begin{equation}
+ \label{app-tr:stopped-chain}
+ 0=z_0<z_1<\cdots<z_N,
+ \qquad \frac{c_*}{r}\le z_N\le\frac{C_*}{r}.
+\end{equation}
+
+Cell \(k\) takes \(z_{k+1}\) on \(w\) and \(\xi_{k+1}\) on \(e\)
+to the same \(z_k\). In the next identity \(t,\zeta,\xi\) are these
+three spatial abscissae \(z_k,z_{k+1},\xi_{k+1}\), respectively.
+
+\begin{lemma}[Common-target cell identity]
+ \label{app-tr:common-target}
+Let
+\[
+ \Phi(z,v)=\bigl(T(z,v),V(z,v)\bigr),
+ \qquad T(z,v)=z-H\mathcal P(z,v),
+\]
+be \(C^1\) on a convex neighbourhood.  Let \(w\) be an invariant graph
+and let \(e\) be a comparison graph.  Suppose that the projected graph
+maps are strictly monotone and that \(\zeta\) on \(w\) and \(\xi\) on
+\(e\) have the same target \(t\):
+\begin{equation}
+ \label{app-tr:aligned-target}
+ T(\zeta,w(\zeta))=T(\xi,e(\xi))=t.
+\end{equation}
+For \(G\in\{\mathcal P,V\}\), denote by \(\overline G_z\) and
+\(\overline G_v\) the secant averages of its two partial derivatives on
+the segment joining \((\xi,e(\xi))\) to \((\zeta,w(\zeta))\). Let
+\(\overline e'\) denote the average of \(e'\) between the sources.
+Assume that
+\[
+ 1-H\overline{\mathcal P}_z\ne0,\qquad
+ 1-H\overline{\mathcal P}_z-H\overline{\mathcal P}_v\,\overline e'\ne0 .
+\]
+Then the following quotients are defined:
+\begin{equation}
+ \label{app-tr:exact-multiplier}
+ a=\frac{\overline{\mathcal P}_v}
+         {1-H\overline{\mathcal P}_z},
+ \qquad
+ \overline e'=
+ \int_0^1e'\bigl(\xi+s(\zeta-\xi)\bigr)\,\dd s,
+ \qquad
+ M=\frac{\overline V_v+Ha\overline V_z}
+         {1-Ha\overline e'}.
+\end{equation}
+If the output-minus-graph residual of \(e\) is
+\begin{equation}
+ \label{app-tr:cell-residual-definition}
+ \rho=V(\xi,e(\xi))-e(t),
+\end{equation}
+then, for \(d=w-e\),
+\begin{equation}
+ \label{app-tr:exact-cell-recurrence}
+ d(t)=M d(\zeta)+\rho.
+\end{equation}
+Iteration along a contained chain \(0=z_0<\cdots<z_N\) gives
+\eqref{eq:finite-green}.
+\end{lemma}
+
+\begin{proof}
+Put \(\Delta z=\zeta-\xi\) and \(\Delta v=w(\zeta)-e(\xi)\).
+Subtracting the two horizontal outputs in \eqref{app-tr:aligned-target}
+gives
+\[
+ (1-H\overline{\mathcal P}_z)\Delta z
+   =H\overline{\mathcal P}_v\Delta v .
+\]
+Hence \(\Delta z=Ha\Delta v\). Since
+\(\Delta v=d(\zeta)+\overline e'\Delta z\), we have
+\((1-Ha\overline e')\Delta v=d(\zeta)\).
+By invariance \(w(t)=V(\zeta,w(\zeta))\). Subtracting \(e(t)\) and using
+\eqref{app-tr:cell-residual-definition} gives
+\[
+ d(t)=\overline V_z\Delta z+\overline V_v\Delta v+\rho
+     =(\overline V_v+Ha\overline V_z)\Delta v+\rho .
+\]
+Substitution gives \eqref{app-tr:exact-cell-recurrence}.
+\end{proof}
+
+Number the cells outward from the section \(z_0=0\), and write \(\rho_k\)
+for \eqref{app-tr:cell-residual-definition} on cell \(k\). Then
+\begin{equation}
+ \label{eq:finite-green}
+ d(z_0)=P_Nd(z_N)+\sum_{j=0}^{N-1}P_j\rho_j,
+ \qquad
+ P_0=1,\qquad P_j=\prod_{k<j}M_k.
+\end{equation}
+
+On the stopped fold cells the projected maps are increasing. To check
+the entire secant one may write the inner height as
+\(Y=\phi_J(\varsigma rz)/r^2+\Gamma_J^0(\varsigma rz,L)+W\), where
+\(\Gamma_J^0\) is the reduced divided height of \eqref{app-geom:reference-graph}.
+The bridge construction bounds \(W,W_z\) on the straightened graph.
+In either height coordinate the secant satisfies
+\begin{equation}\label{eq:fold-secant-margins}
+ |H\overline{\mathcal P}_z|\le\tfrac14,\qquad
+ |H\overline{\mathcal P}_v\,\overline e'|\le\tfrac14
+\end{equation}
+so \(1-H\overline{\mathcal P}_z\ge3/4\) and
+\(1-Ha\overline e'\ge2/3\). \Cref{sec:fold-secant-validity} checks the
+entire secant segment in both height coordinates, including the
+last-cell extension. As \(L\) varies the preimages can require one more
+cell to reach the collar. In its open overlap, adding that cell in
+\eqref{eq:finite-green} preserves the section value and its derivative.
+On each fixed-count interval the derivative at a moving node is
+\(\mathsf D_Ld(z_j,L)=\partial_Ld+(\partial_zd)\partial_Lz_j\);
+the section node \(z_0=0\) is fixed.
+Fix \(0<\delta_*<\delta\) small. For inner cells
+\(z_{k+1}\le\delta_*/r\), \cref{app-tr:gaussian-quadrature} gives
+\begin{equation}
+ \label{eq:mesh-and-multiplier}
+ \begin{aligned}
+ z_{k+1}-z_k&=\frac H2+\ord(HrP(z_{k+1})),\\
+ M_k&=1-2Hz_{k+1}+\ord(HrP(z_{k+1})+H^2P(z_{k+1})).
+ \end{aligned}
+\end{equation}
+The logarithmic decrement per unit \(z\) is \(-4z\) to leading order.
+Thus the weight is \(e^{-2z^2}\). On the full chain \(M_k\ge1/2\),
+\(0<P_j\le Ce^{-cz_j^2}\) and the spacing is comparable to \(H\), giving
+for every fixed degree \(m\) and \(0<h\le h_0\le1\)
+\begin{equation}
+ \label{eq:weighted-sum}
+ H\sum_jP_j(1+z_j)^m\le C_m.
+\end{equation}
+For the limiting half-Gaussian weight, write
+\begin{equation}
+ \label{eq:gaussian-expectation}
+ \mathbb E[Q]
+ =\sqrt{\frac8\pi}
+  \int_0^\infty\eexp^{-2X^2}Q(X)\dd X.
+\end{equation}
+Its second moment is \(1/4\). Thus
+\begin{equation}
+ \label{eq:hermite-zero-moment}
+ \int_0^\infty \eexp^{-2X^2}\mathscr H_2(X)\dd X=0.
+\end{equation}
+Indeed \eqref{eq:Q10} reads
+\(Q_{10}=-3\beta\XiJ/8+2(\beta-\alpha)G_2\mathscr H_2\).
+The same zero mean removes the Hermite term from both the canonical
+quartic defect and the fold-dependent cubic defect. Hence
+\begin{equation}
+ \label{eq:Q10-projection}
+ \boxed{
+ \mathbb E[Q_{10}]
+ =-\frac38\beta\{F_3-2G_2\}
+ =-\frac38\beta\XiJ(J).}
+\end{equation}
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=0.92\textwidth]{fold_response_geometry.pdf}
+ \caption{(a) Attracting and repelling branches \(Y=X^2\), canonical orbit \(Y=X^2-1/2\), and section \(X=0\). (b) The weighted coefficient of \(\alpha\) in \(Q_{10}\) is \(G_2\psi_\alpha\). The plotted factor \(\psi_\alpha=(1/2-2X^2)e^{-2X^2}\) has zero signed area.}
+ \label{fig:fold-response}
+\end{figure}
+
+With \(I_Q=\int_0^\infty e^{-2X^2}Q_{10}(X)\dd X\), the actual quadrature
+in \cref{app-tr:gaussian-quadrature} has error \(O(r+H)\) up to Gaussian
+tails. This includes replacing the polynomial at the comparison source
+\(\xi_{j+1}\) by its value at the common target \(z_j\): their separation
+is \(O(H)\), so the weighted error is \(O(H)\) by \eqref{eq:weighted-sum}.
+On side \(\varsigma\) the signed cubic factor is
+\((-\varsigma H)^3=-\varsigma H^3\). The quotients on the two wings
+share \(rQ_{10}\) and the same zero Gaussian moment for the Hermite
+term (\cref{fig:fold-response}); their exact values can differ.
+With mesh \(H/2\) this gives
+\begin{equation}
+ \label{eq:one-side-response}
+ d_\varsigma(0,L)
+ =-2\varsigma rH^2
+   \int_0^\infty\eexp^{-2X^2}Q_{10}(X)\dd X
+ +\ord(r^2H^2+rH^3)+\mathcal E_{\varsigma,\rm end}.
+\end{equation}
+Here \(\mathcal E_{\varsigma,\rm end}=P_Nd_\varsigma(z_N,L)\).
+The shifts \(q_\theta H^2\) cancel in the splitting.
+Since \(y=r^2Y\), repelling minus attracting gives
+\(\Delta_{\rk}-\Delta_\fl=r^2(d_+-d_-)=-4r^3H^2 I_Q+\text{remainder}\).
+In particular \(4I_Q=S_\theta\), with
+\begin{equation}
+ \label{eq:section-response-coefficient}
+ S_\theta(J)
+ =-\frac34\beta_\theta\sqrt{\frac\pi2}\,\XiJ(J)
+ =a(J)K_\theta(J).
+\end{equation}
+
+On the entire window \(\mathcal W_r(J)\) this gives
+\begin{equation}
+ \label{eq:all-selection-section-response}
+ -\left(
+ \Delta_{\rk,\theta}^{\sigma_m}(r^2L)
+ -\Delta_\fl^{\sigma_f}(r^2L)
+ \right)
+ =S_\theta(J)r^3H^2
+ +\mathcal R_{\sigma_f,\sigma_m}(L),
+\end{equation}
+where \(\mathcal R_{\sigma_f,\sigma_m}\) is the finite-step splitting
+remainder. Since \(H\le h_0r\), the bulk error is \(O(r^4H^2)\) in the splitting.
+For independent selections first compare reference graphs using the
+enhanced flow reference and its evaluation extension in
+\cref{app-geom:construction}. Their terminal difference \(d(z_N)\) in
+\(Y=y/r^2\) units is \(O(r^{-M})\), so its weighted
+contribution satisfies \eqref{app-tr:arbitrary-terminal}.
+Equation \eqref{eq:selection-shielding} covers a change of either selection. Hence
+\begin{equation}
+ \label{eq:all-selection-response-remainder}
+ \norm{\mathcal R_{\sigma_f,\sigma_m}}_{C^0}
+ \le C\left(
+ r^4H^2+r^{-M}\eexp^{-c/r^2}
+ \right).
+\end{equation}
+For a matched pair use its own enhanced flow graph. At the same terminal
+abscissa, \(d/H^2=U_{\varsigma,2}-q_\theta+O_{C_x^3C_L^1}(h)\) on the
+collar. By \eqref{app-tr:matched-terminal-shielding} its incident term
+costs at most \(C_{\mathfrak p}H^2r^{-M}e^{-c/r^2}\).
+The same section identity consequently has remainder
+\begin{equation}
+ \label{eq:matched-response-remainder}
+ \norm{\mathcal R_{\mathfrak p}}_{C^0}
+ \le C_{\mathfrak p}H^2\left(
+ r^4+r^{-M}\eexp^{-c/r^2}
+ \right).
+\end{equation}
+
+\subsection{From section heights to the two parameter laws}\label{sec:root-transfer}
+We now locate the numerical root and distinguish the two terminal regimes.
+\begin{proof}[Proof of \cref{thm:displacement}]
+\textup{(i)} Use the inner splitting functions
+\begin{equation}
+ \label{eq:root-functions-new}
+ f(L)=\Delta_\fl^{\sigma_f}(r^2L),
+ \qquad
+ m(L)=\Delta_{\rk,\theta}^{\sigma_m}(r^2L),
+\end{equation}
+with flow zero \(u_f\). By \cref{prop:fold-geometry},
+\begin{equation}
+ \label{eq:inner-flow-slope}
+ n:=f'(u_f)=a(J)r^3+\ord(r^4)+\text{exponentially small terms}.
+\end{equation}
+The map and flow slopes differ by the derivative of the corrected error
+\begin{equation}
+ \label{eq:corrected-splitting}
+ F(L)=m(L)-f(L)+nK_\theta(J)H^2.
+\end{equation}
+\begin{equation}
+ \label{eq:corrected-splitting-bounds}
+ \norm F_{C^0}
+ \le C\left(r^4H^2+r^{-M}\eexp^{-c/r^2}\right),
+ \qquad
+ \norm{F''}_{C^0}\le C.
+\end{equation}
+The second bound uses two derivatives of the actual section graphs.
+Let \(A\) be the first bound in \eqref{eq:corrected-splitting-bounds}
+on \(\mathcal W_r(J)\) and fix a uniform \(B\ge\max(1,\|F''\|_\infty)\).
+At each point the closed window extends at least \(C_Wr\) to one side.
+Taylor's formula on that side with \(t=2\sqrt{A/B}=o(r)\) gives
+\[
+ |F'|\le2A/t+Bt/2,\qquad
+ |F'|/n\le C\{h+r^{-M}e^{-c/(2r^2)}\}.
+\]
+Since \(f'/n=1+O(r)\), we have \(m'\ge n/2>0\) on the whole window
+after reducing \(r_0,h_0\). At its two endpoints \(f\) has opposite
+signs with \(|f|\ge cr^4\), whereas
+\(|m-f|=O(r^5+r^{-M}e^{-c/r^2})=o(r^4)\).
+Thus \(m\) has exactly one zero \(u_m\) there. At \(u_m\),
+\(\partial_\lambda\Delta_{\rk}=m'(u_m)/r^2\ge cr\).
+
+At \(u_m\), \(f(u_m)=nK_\theta H^2-F(u_m)\). Its secant from \(u_f\)
+is \(n(1+O(r))\), so
+\begin{equation}
+ \label{eq:inner-root-law}
+ L_{\rk,\theta}^{\sigma_m}-L_\fl^{\sigma_f}
+ =K_\theta(J)H^2
+ +\ord\!\left(rH^2+r^{-M}\eexp^{-c/r^2}\right).
+\end{equation}
+Multiplication by \(r^2\) gives \eqref{eq:all-selection-law}, since
+\(r^2H^2=h^2r^4\) and \(r^3H^2=h^2r^5\).
+Nonemptiness and the flow slope follow from \cref{prop:fold-geometry}.
+For independent selections the absolute remainder in \eqref{eq:all-selection-law}
+is negligible on the leading scale as \(r\downarrow0\) whenever
+\begin{equation}
+ \label{eq:selection-resolution}
+ \mathfrak e_{\rm sel}(r,h)
+ :=h^{-2}r^{-M-4}\eexp^{-c/r^2}\longrightarrow0.
+\end{equation}
+On each such path (\cref{fig:selection-scales}),
+uniformly over \(J,\theta,\sigma_f,\sigma_m\),
+\begin{equation}
+ \label{eq:all-selection-relative-law}
+ \frac{\lambda_{\rk,\theta}^{\sigma_m}
+       -\lambda_{\fl}^{\sigma_f}}{h^2\eps^2}
+ \longrightarrow K_\theta(J).
+\end{equation}
+Independent choices can preclude a common fixed-\(r\) law. In
+\cref{prop:pairing-necessary}, a small
+perturbation of the attracting inlet survives to the section while the
+repelling height is unchanged. The two flow thresholds
+\(\lambda_\fl^0(r)\) and \(\lambda_\fl^1(r)\) are consequently distinct.
+
+Fix a compact order-two family, a method \(\theta\) in it and any
+admissible family of map continuations. At each \(h\) use its map
+root in both quotients. Then
+\begin{equation}\label{eq:independent-quotient-gap}
+ \frac{\lambda_{\rk,\theta}(r,h)-\lambda_\fl^0(r)}{h^2}
+ -\frac{\lambda_{\rk,\theta}(r,h)-\lambda_\fl^1(r)}{h^2}
+ =\frac{\lambda_\fl^1(r)-\lambda_\fl^0(r)}{h^2}.
+\end{equation}
+At this fixed \(r\) the flow-root separation is nonzero, so the
+difference grows in magnitude as \(h^{-2}\). At most one quotient
+can have a finite limit.
+
+
+\textup{(ii)} For existence use the periodic completion of
+\cref{prop:matched-existence}. The field agrees with the original on a
+buffer containing the support of the step correction. The correction
+equals the original RK-minus-flow difference on a smaller buffer
+containing the overlap. For the completed graphs \(S_{\fl,q},S_{\rk,q}\)
+in divided height, the aligned defect is \(O_{C^4}(h^3r^2)\) and the
+inverse of \(I-\mathscr W\) for the secant graph operator has norm
+\(\le1/(\kappa_0h)\) by \cref{lem:completion-resolvent}.
+The same lemma compares the discrete resolvent with its limit.
+Consequently \((S_{\rk,q}-S_{\fl,q})/H^2=U_{q,2}+O_{C^4}(h)\),
+where \(H^2=h^2r^2\) and the \(C^7\) coefficient \(U_{q,2}\) is independent of \(h\).
+Equation \eqref{eq:completion-matching-expansion} gives the required
+\(C_x^3C_L^1\) collar bound, and \cref{app-geom:construction} supplies
+the enhanced bridge extension.
+
+For \emph{any} matched rule the preceding root argument applies with
+\eqref{eq:matched-response-remainder}. The final error in
+\eqref{eq:inner-root-law} is now \(O(H^2r^{-M}e^{-c/r^2})\) in place of
+the absolute exponential term. Since \(H\le h_0r\) and \(r^{-M}e^{-c/r^2}=O(r)\),
+the root error in \(L\) is \(O(rH^2)\). Multiplying by \(r^2\) for
+\(\lambda=r^2L\) gives \(O(h^2r^5)\).
+This proves \eqref{eq:matched-uniform-law}
+and \eqref{eq:matched-uniform-limit}.
+
+To find the quadratic coefficient at fixed \(r>0\), we retain the matched
+inlet term in the transport formula as the step tends to zero.
+Let \(p_\varsigma(z)>0\) be the inward speed of the
+selected flow, \(G(z)\) its normal transport from \(z\) to the section with \(G(0)=1\),
+and \(Q_0(z,L)=\mathcal Q_\varsigma(r,0,z,L)\) the full divided residual
+on that wing at zero step. Write
+\(\gamma_0(z,L)=U_{\varsigma,2}(\varsigma rz,L)-q_\theta\).
+With its own collar endpoint \(Z=z_N(L)\) on each wing, the one-wing
+limit of \cref{app-tr:moving-terminal} gives
+\[
+ \frac{d_\varsigma(0,L)}{H^2}=\chi_\varsigma+O_{C_L^1,r,\mathfrak p}(h),
+ \qquad
+ \chi_\varsigma=G(Z)\gamma_0(Z,L)-
+ \varsigma\int_0^Z G(z)Q_0(z,L)\,\frac{\dd z}{p_\varsigma(z)} .
+\]
+The same cell identity on the collar gives
+\((G\gamma_0)_z=\varsigma GQ_0/p_\varsigma\) by
+\eqref{app-tr:continuous-compatibility}. Thus the moving-end contribution
+\(Z'[(G\gamma_0)_z-\varsigma GQ_0/p_\varsigma]\) vanishes identically.
+Adjacent stopping choices agree on the open overlap with their derivatives.
+In unscaled normalized height \(y=r^2Y\), this gives the \(C_\lambda^1\) limit
+\[
+ \mathscr R_\theta^{\mathfrak p}(J,r,\lambda)
+ =-\lim_{h\downarrow0}
+   \frac{\Delta_{\rk,\theta}^{\mathfrak p}(\lambda)
+         -\Delta_{\fl}^{\mathfrak p}(\lambda)}{h^2}
+ =-r^4(\chi_+-\chi_-),\qquad \lambda=r^2L .
+\]
+Since \(\partial_\lambda=r^{-2}\partial_L\),
+\begin{equation}
+ \Delta_{\rk,\theta}^{\mathfrak p}(\lambda)
+ =\Delta_{\fl}^{\mathfrak p}(\lambda)
+  -h^2\mathscr R_\theta^{\mathfrak p}(J,r,\lambda)
+  +\mathcal E_{r,h}(\lambda),
+ \qquad
+ \norm{\mathcal E_{r,h}}_{C^1_\lambda}\le C_{r,\mathfrak p}h^3 .
+\label{eq:matched-fixed-r-response}
+\end{equation}
+on the unscaled response interval, uniformly in \(J,\theta\) at fixed
+\(r\). Divide the signed identity \eqref{eq:all-selection-section-response}
+and its bound \eqref{eq:matched-response-remainder} by \(h^2\).
+Since \(H^2/h^2=r^2\), taking \(h\downarrow0\) gives, uniformly
+in \(J,\theta\) and \(L\in\mathcal W_r(J)\) as \(r\downarrow0\),
+\begin{equation}
+ \mathscr R_\theta^{\mathfrak p}(J,r,r^2L)
+ =S_\theta(J)r^5
+  +\ord\!\left(r^6+r^{-M}\eexp^{-c/r^2}\right).
+\label{eq:matched-response-coefficient}
+\end{equation}
+By \eqref{eq:matched-uniform-law} the root shift is \(O_{r,\mathfrak p}(h^2)\).
+For \(s=\lambda_{\rk}-\lambda_\fl\), expansion at the simple flow root gives
+\[
+ 0=s\,\partial_\lambda\Delta_\fl(\lambda_\fl)
+     -h^2\mathscr R_\theta^{\mathfrak p}(J,r,\lambda_\fl)
+     +O_{r,\mathfrak p}(s^2+h^2|s|+h^3)
+\]
+by \eqref{eq:matched-fixed-r-response}. Division by the flow slope gives
+\eqref{eq:matched-fixed-r-law} on
+\(0<h\le h_*(r)\), with
+\[
+ \kappa_\theta^{\mathfrak p}(J,r)=
+ \frac{\mathscr R_\theta^{\mathfrak p}(J,r,\lambda_\fl^{\mathfrak p})}
+      {\partial_\lambda\Delta_\fl^{\mathfrak p}(\lambda_\fl^{\mathfrak p})}.
+\]
+Dividing \eqref{eq:matched-uniform-law} by \(h^2\) and letting \(h\downarrow0\)
+at fixed \(r\) now gives
+\(\lvert\kappa_\theta^{\mathfrak p}(J,r)-K_\theta(J)r^4\rvert
+\le C_{\mathfrak p}r^5\), uniformly in \(J,\theta\) and \(0<r\le r_0\).
+\end{proof}
+
+\begin{figure}[!htb]
+ \centering
+ \setlength{\unitlength}{1pt}
+ \begin{picture}(314,104)
+  \put(25,15){\vector(1,0){269}}
+  \put(25,15){\vector(0,1){83}}
+  \put(20,96){\makebox(0,0)[r]{\small \(-\log h\)}}
+  \put(294,4){\makebox(0,0)[r]{\small \(-\log r\)}}
+  \put(48,23){\line(5,1){175}}
+  \put(230,58){\makebox(0,0)[l]{\small \(h=r^p\)}}
+  \qbezier(48,42)(172,47)(209,94)
+  \put(212,90){\makebox(0,0)[l]{\small \(\mathfrak e_{\rm sel}=1\)}}
+  \put(157,42){\vector(0,1){19}}
+  \put(161,52){\makebox(0,0)[l]{\small gap}}
+ \end{picture}
+ \caption{At \(s=-\log r\), the curve \(\mathfrak e_{\rm sel}=1\)
+ has height \((ce^{2s}-(M+4)s)/2\) and the line \(h=r^p\) has height
+ \(ps\). A vertical gap tending to \(+\infty\) below the curve gives
+ \(\mathfrak e_{\rm sel}\to0\).}
+ \label{fig:selection-scales}
+\end{figure}
+
+\subsection{Displacement in physical units}
+
+To express the root shift measured in \(\lambda\) in the original
+parameter \(\mu\), we carry the same section and each RK stage through
+the affine change of variables.
+
+Translate the physical fold to the origin. In fast time \(s\) the field is
+
+\begin{equation}
+ \label{eq:physical-germ}
+ \frac{\dd u}{\dd s}=f(u,v,\eta,\mu),
+ \qquad
+ \frac{\dd v}{\dd s}=\eta g(u,v,\eta,\mu).
+\end{equation}
+
+Here \(f,g\) are real analytic, \(\eta>0\), and all physical jets below
+are evaluated at the origin. Assume
+
+\begin{equation}
+ \label{eq:physical-fold-conditions}
+ f=f_u=g=0,
+ \qquad
+ f_vf_{uu}g_u\ne0,
+ \qquad
+ f_vg_u<0.
+\end{equation}
+
+For the parameter unfolding put
+
+\begin{equation}
+ \label{eq:physical-hatted-jets}
+ \widehat f_{u\mu}
+ =f_{u\mu}-\frac{f_{uv}f_\mu}{f_v},
+ \qquad
+ \widehat g_\mu
+ =g_\mu-\frac{g_vf_\mu}{f_v},
+\end{equation}
+
+\begin{equation}
+ \label{eq:physical-unfolding-determinant}
+ \mathcal T
+ =f_{uu}\widehat g_\mu-g_u\widehat f_{u\mu}.
+\end{equation}
+
+For \(\mathcal T\ne0\) the physical section has abscissa
+\(u=-(\widehat f_{u\mu}/f_{uu})\mu\), the linearization of the fold
+abscissa as \(\mu\) varies. Its normalized image is \(x=0\)
+and its physical response window is \(\{a_\lambda r^2L:L\in\mathcal W_r(J)\}\).
+A fixed physical section is available under the signed condition in
+\cref{rem:fixed-physical-section}.
+
+\begin{proposition}[Physical section and affine covariance]\label{prop:affine-normalization}
+Under \eqref{eq:physical-fold-conditions} and \(\mathcal T\ne0\), fix any
+\(\tau>0\). With the scales and shear \eqref{eq:affine-scales}--\eqref{eq:affine-fold-shear},
+the transformation
+\begin{equation}
+ \label{eq:affine-normalization-map}
+ \begin{aligned}
+  u&=a_x x+\ell\lambda,\\
+  v&=a_y y-\frac{f_\eta}{f_v}a_\eps\eps
+           -\frac{f_\mu}{f_v}a_\lambda\lambda,\\
+  \eta&=a_\eps\eps,
+  &\mu&=a_\lambda\lambda,
+  &s&=\tau t
+ \end{aligned}
+\end{equation}
+has \(a_\eps>0\) and gives \eqref{eq:normalized-fold-field} with \(D=0\),
+coefficients \eqref{eq:affine-normalized-coefficients} and the stated remainder orders.
+Write \(\Psi^{\phys}\) and \(\Phi\) for the exact RK maps of the same
+tableau in the physical and normalized systems, respectively. With
+\(\mathcal A_{\eps,\lambda}\) the state transformation, they satisfy
+\begin{equation}
+ \label{eq:physical-normalized-variables}
+ h=\frac{k}{\tau},
+ \qquad
+ \eps=\frac{\eta}{a_\eps},
+ \qquad
+ \lambda=\frac{\mu}{a_\lambda},
+\end{equation}
+\begin{equation}
+ \label{eq:rk-affine-conjugacy}
+ \Psi^{\phys}_{k,\theta,\eta,\mu}
+ =\mathcal A_{\eps,\lambda}
+  \circ\Phi_{J,h,\theta,\eps,\lambda}
+  \circ\mathcal A_{\eps,\lambda}^{-1}.
+\end{equation}
+The corresponding physical section and repelling-minus-attracting
+height difference are
+\begin{equation}
+ \label{eq:physical-fold-following-section}
+ \Sigma_{\rm c}^{\phys}(\mu)
+ =\left\{u=\frac{\ell}{a_\lambda}\mu\right\}
+ =\left\{u=-\frac{\widehat f_{u\mu}}{f_{uu}}\mu\right\}.
+\end{equation}
+\begin{equation}
+ \label{eq:physical-normalized-splitting}
+ \Delta_\bullet^{\phys}(\mu)
+ =a_y\Delta_\bullet\left(\frac{\mu}{a_\lambda}\right),
+ \qquad \bullet\in\{\fl,\rk\},
+\end{equation}
+so \(\mu_\bullet=a_\lambda\lambda_\bullet\) for the transported selections.
+\end{proposition}
+Indeed write the state map as \(\mathcal A(Z)=PZ+b_0\).
+Multiplying each normalized stage by \(P\) and adding \(b_0\) gives its
+physical stage with step \(k=\tau h\). At \(x=0\) the same vertical
+translation \(b_{0,2}\) cancels between the two heights.
+\Cref{app:affine-normalization} gives the stage conjugacy, coefficient
+conversion and uniformity over compact physical families.
+\par\penalty-500
+\begin{remark}[Fixed physical section]\label{rem:fixed-physical-section}
+For \(\widehat g_\mu\ne0\), one may instead take \(\ell=0\), so \(x=0\) is
+the fixed section \(u=0\). Use
+\begin{equation}
+ \label{eq:fixed-section-parameter-scale}
+ a_\lambda=-\frac{2g_u}{\tau f_{uu}\widehat g_\mu}.
+\end{equation}
+\begin{equation}
+ \label{eq:fixed-section-D}
+ D=-\frac{2g_u\widehat f_{u\mu}}
+          {f_{uu}\widehat g_\mu},
+ \qquad
+ D+2=\frac{2\mathcal T}{f_{uu}\widehat g_\mu}.
+\end{equation}
+This gauge satisfies \eqref{eq:normalized-unfolding-bound} when the last
+ratio has a uniform positive lower bound. It gives the same physical jet
+coefficient and physical laws in \cref{cor:physical-threshold}.
+\end{remark}
+
+For the physical germ \eqref{eq:physical-germ}, set
+\begin{equation}
+ \label{eq:physical-jet-functional}
+ \mathcal X(f,g)
+ =\frac{f_{uuu}}{3f_{uu}^{\,2}}
+  -\frac{f_{uv}}{f_{uu}f_v}
+  -\frac{g_{uu}}{f_{uu}g_u}
+  +\frac{g_v}{f_vg_u},
+\end{equation}
+where all derivatives are evaluated at the singular canard point. The
+physical cutoffs correspond to \(\eta_0=a_\eps r_0^2,\ k_0=\tau h_0\).
+For the matched law choose a rule first, then its cutoffs and constants
+as in \cref{thm:displacement}\textup{(ii)}.
+
+\begin{corollary}[Threshold law in physical coordinates]
+ \label{cor:physical-threshold}
+Fix a compact order-two Runge--Kutta family \(\ThetaRK\).  Suppose that the
+physical germ \eqref{eq:physical-germ} satisfies
+\eqref{eq:physical-fold-conditions} and \(\mathcal T\ne0\).  For each
+\(\theta\in\ThetaRK\), form the exact Runge--Kutta map in the physical
+variables with step \(k\).  On the fold-following section
+\eqref{eq:physical-fold-following-section}, the leading coefficient is
+\begin{equation}
+ \label{eq:physical-jet-coefficient}
+ \boxed{
+ K_\theta^{\phys}
+ =\frac{3\beta_\theta f_v^{\,2}g_u^{\,3}}{2\mathcal T}
+   \mathcal X(f,g).}
+\end{equation}
+There are \(\eta_0,k_0,C,c>0\) and an integer \(M\), uniform in
+\(\theta\in\ThetaRK\) and in the selections below, such that for
+\(0<\eta\le\eta_0\) and \(0<k\le k_0\) the corresponding flow and map
+threshold roots exist uniquely in the physical window \(\{a_\lambda r^2L:L\in\mathcal W_r(J)\}\).  For independently chosen actual
+continuations obtained as affine images of admissible normalized selections,
+they satisfy
+\begin{equation}
+ \label{eq:physical-all-selection-law}
+ \mu_{\rk,\theta}^{\sigma_m}-\mu_{\fl}^{\sigma_f}
+ =K_\theta^{\phys}k^2\eta^2
+  +\ord(k^2\eta^{5/2})
+  +\ord\!\left(\eta^{-M/2}\eexp^{-c/\eta}\right).
+\end{equation}
+After division by \(k^2\eta^2\), the remainder tends to zero on every
+positive power-law scale
+\(k=\eta^q\), \(q>0\), including \(k\ll\eta\).
+
+If the physical continuations are the affine images of a uniformly
+second-order fold-matched rule \(\mathfrak p\), then
+\begin{equation}
+ \label{eq:physical-matched-law}
+ \left|
+ \mu_{\rk,\theta}^{\mathfrak p}-\mu_{\fl}^{\mathfrak p}
+ -K_\theta^{\phys}k^2\eta^2
+ \right|
+ \le C_{\mathfrak p}k^2\eta^{5/2},
+\end{equation}
+after changing the constants to physical units.  For each fixed sufficiently
+small \(\eta>0\),
+\begin{equation}
+ \label{eq:physical-fixed-eta-law}
+ \mu_{\rk,\theta}^{\mathfrak p}-\mu_{\fl}^{\mathfrak p}
+ =k^2\kappa_{\theta,\phys}^{\mathfrak p}(\eta)
+  +\ord_{\eta,\mathfrak p}(k^3),
+ \qquad k\downarrow0,
+\end{equation}
+with
+\(
+ \kappa_{\theta,\phys}^{\mathfrak p}(\eta)
+ =K_\theta^{\phys}\eta^2
+  +\ord(\eta^{5/2})
+\).
+\end{corollary}
+
+\begin{proof}
+By \cref{prop:affine-normalization} the stage map is conjugate, the
+splitting gains a factor \(a_y\) and its parameter root a factor
+\(a_\lambda\). In the fold-following gauge, or in the fixed-section
+gauge under \cref{rem:fixed-physical-section}, the two substitutions are
+\[
+ \XiJ(J)=\frac{2}{\tau}\mathcal X(f,g),\qquad
+ \frac{a_\lambda}{D+2}=-\frac{g_u}{\tau\mathcal T}.
+\]
+Using \(h=k/\tau,\ r^2=\eta/a_\eps,\ a_\eps=-1/(\tau^2f_vg_u)\)
+in \(a_\lambda K_\theta h^2r^4\) cancels \(\tau\) and gives
+\eqref{eq:physical-jet-coefficient}. The same affine map takes each
+admissible pair to its physical heights and preserves the matched collar
+bound up to fixed scale factors. The normalized estimates \eqref{eq:all-selection-law},
+\eqref{eq:matched-uniform-law} and \eqref{eq:matched-fixed-r-law} therefore give \eqref{eq:physical-all-selection-law} and
+\eqref{eq:physical-matched-law}, with \eqref{eq:physical-fixed-eta-law}
+at fixed \(\eta\).
+\end{proof}

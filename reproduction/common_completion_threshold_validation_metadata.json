@@ -1,0 +1,150 @@
+{
+  "completion": {
+    "analytic_margins": {
+      "lower_strip_inward_margin": 0.0776925,
+      "minimum_base_speed_on_strip": 0.2,
+      "normal_derivative_gap": 0.12109375,
+      "parameter_allowance_epsilon_abs_L": 0.00512,
+      "upper_strip_inward_margin": 0.03159875
+    },
+    "base_field": "dot(xi)=epsilon*A, A=-V",
+    "circle": "xi in R/(2Z)",
+    "completed_map": "P_tilde=F_tilde+zeta*(P_original_conjugated-F_local)",
+    "defect_cutoff": "zeta=1 on I, support in [-0.54,-0.10] subset {chi=1}",
+    "exterior_normal_field": "B_out=-0.5*(V+0.6)",
+    "field_cutoff": "chi=1 on [-0.55,-0.09], support in [-0.625,-0.0625]",
+    "local_interval": "I=[-1/2,-1/8]",
+    "local_normal_field": "B_eta=xi-eta*epsilon*L+(2*xi-eta*xi^2)*V",
+    "normal_strip": "V in [-1.2,-0.2]",
+    "side_coordinate": "u=eta*xi; eta=+1 attracting, eta=-1 repelling"
+  },
+  "diagnostic_extrema": {
+    "maximum_absolute_joint_residual": 4.336808689942017e-11,
+    "maximum_checked_output_abs_u": 0.2497998840555884,
+    "maximum_checked_stage_abs_u": 0.24994997324103374,
+    "maximum_contained_inverse_roundtrip": 2.220446049250313e-16,
+    "maximum_global_flow_invariance": 2.456069906231484e-06,
+    "maximum_global_flow_tangency": 5.04244288812572e-06,
+    "maximum_global_map_invariance": 2.6178149645783577e-06,
+    "maximum_graph_final_update": 1.903177615503182e-11,
+    "maximum_local_field_completion_mismatch": 0.0,
+    "maximum_local_flow_invariance": 4.085953797527964e-12,
+    "maximum_local_flow_tangency": 2.9792014124771504e-12,
+    "maximum_local_map_completion_mismatch": 0.0,
+    "maximum_local_map_invariance": 8.240546023330353e-10,
+    "maximum_matched_graph_quotient": 0.02611717220663618,
+    "maximum_periodic_spline_derivative_seam": 0.0,
+    "maximum_periodic_spline_value_seam": 0.0,
+    "maximum_physical_stage_residual": 1.1723955140041654e-15,
+    "maximum_section_landing_residual": 6.661338147750939e-16,
+    "minimum_base_derivative": 0.9205957624147914,
+    "minimum_base_spacing": 0.0017980385984663894,
+    "minimum_completed_base_speed": 0.00032,
+    "minimum_completed_normal_gap": 0.16758803557007987,
+    "minimum_flow_strip_inward_margin": 0.051245878635187966,
+    "minimum_map_strip_inward_margin": 0.006361054563555124,
+    "minimum_normal_strip_margin": 0.19087632400983462,
+    "minimum_scaled_flow_splitting_slope_L": 2.5069006093225705,
+    "minimum_scaled_map_splitting_slope_L": 2.506900611903839,
+    "minimum_section_source_overlap_margin": 0.0005675670401071031,
+    "minimum_strip_base_map_derivative": 0.9901225923239587
+  },
+  "figure_note": "In Panel B the rho=1/24 and rho=1/8 absolute-shift curves overlap at plotting resolution.",
+  "grids": {
+    "nodes": 1024,
+    "panel_a_h": 0.4,
+    "panel_a_r": [
+      0.08,
+      0.07,
+      0.06,
+      0.052,
+      0.046,
+      0.04
+    ],
+    "panel_a_rho": [
+      0.041666666666666664,
+      0.08333333333333333,
+      0.125
+    ],
+    "panel_b_h": [
+      0.5,
+      0.4,
+      0.32,
+      0.25,
+      0.2,
+      0.16,
+      0.125
+    ],
+    "panel_b_r": 0.06,
+    "panel_b_rho": [
+      0.041666666666666664,
+      0.125
+    ]
+  },
+  "independent_case_count": 33,
+  "matched_cauchy": {
+    "L_fixed": 0.12533971143800443,
+    "att_U_cauchy_max_norm": 6.4824422835799145e-06,
+    "att_U_h020_max_norm": 0.0259054335024273,
+    "att_U_h040_max_norm": 0.02589895106014372,
+    "epsilon": 0.0036,
+    "h_coarse": 0.4,
+    "h_fine": 0.2,
+    "nodes": 1024.0,
+    "r": 0.06,
+    "rep_U_cauchy_max_norm": 2.5247541326108014e-06,
+    "rep_U_h020_max_norm": 0.026000297059637474,
+    "rep_U_h040_max_norm": 0.025997772305504863,
+    "rho": 0.041666666666666664
+  },
+  "plotted_row_count": 32,
+  "provenance": {
+    "diagnostics_csv_sha256": "73ecc77bbeee1c41949a2ee7a819cd4f7b7f9c7416137a1b64e843525b7879bb",
+    "driver_sha256": "0d3b947286950f427a736f7f4bc14291b290abc9be7312724744798cab82c4e3",
+    "figure_pdf_sha256": "092d88a91d1f7ba64ec5971f4c4a40e02573c5e82170028a1ebca76be991b43a",
+    "primary_csv_sha256": "44fa550647c8ad95d3e4267cd8c225f3995cd64c317b4a88f9f83a416ed2856d",
+    "representative_graphs_npz_sha256": "f6cfada51e3277327c89717ef8994444df4134bae0439349ec8245bc26f8aeea",
+    "solver_sha256": "03778a750d6ed0b63960f763958ef487d64e41cd41625e2ae1b86ec8e6f32f31"
+  },
+  "quick_run": false,
+  "refinement": {
+    "absolute_Q_difference": 1.2910817380473727e-11,
+    "coarse_Q": 0.0052188381019414925,
+    "coarse_nodes": 512,
+    "fine_Q": 0.00521883811485231,
+    "fine_nodes": 1024
+  },
+  "representative_graphs": {
+    "arrays": [
+      "circle_coordinate",
+      "flow_att_V",
+      "flow_rep_V",
+      "map_att_V",
+      "map_rep_V",
+      "u_att",
+      "u_rep",
+      "xi_representative"
+    ],
+    "case_id": "panel_a_r0p06_h0p4_rho0p041666667_N1024",
+    "matched_cauchy_arrays": [
+      "matched_U_h020_att",
+      "matched_U_h020_rep",
+      "matched_U_h040_att",
+      "matched_U_h040_minus_h020_att",
+      "matched_U_h040_minus_h020_rep",
+      "matched_U_h040_rep",
+      "matched_local_xi"
+    ]
+  },
+  "semantics": "Numerical approximations to local invariant-graph thresholds selected by one fixed smooth periodic common collar completion; not global van der Pol thresholds and not interval certified.",
+  "software": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.2",
+    "python": "3.14.4",
+    "scipy": "1.18.0"
+  },
+  "status": "COMPUTED_COMMON_COMPLETION_INVARIANT_GRAPH_THRESHOLDS",
+  "theory_reference_only": "beta_rho=1/12-rho; theoretical normalized a shift=-beta_rho/8",
+  "threshold_parameterization": "L_rk=L_flow+h^2*epsilon*Q; (a_rk-a_flow)/(h^2*epsilon^2)=-Q",
+  "workers": 4
+}

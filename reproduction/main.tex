@@ -1,0 +1,55 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,hmargin=25mm,vmargin=23mm]{geometry}
+
+\input{macros}
+
+\hypersetup{
+ pdftitle={Local Maximal-Canard Thresholds under Runge--Kutta Discretization: Shifts and Their Zeros},
+ pdfauthor={Haibo Lu}
+}
+
+\date{3 December 2026}
+
+
+\title[Local maximal-canard thresholds under Runge--Kutta discretization]{Local Maximal-Canard Thresholds under Runge--Kutta Discretization: Shifts and Their Zeros}
+
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology, Shanghai, China}
+\email{luhaibo1985@gmail.com}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-2717-5968}{0009-0000-2717-5968}.}
+
+\keywords{maximal canard, fast--slow system, Runge--Kutta method, invariant manifold, B-series, geometric numerical integration}
+
+\begin{document}
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\maketitle
+
+\input{introduction}
+\input{physical_setting}
+\input{main_results}
+\input{finite_thresholds}
+\input{applications}
+
+\clearpage
+\section*{Proof appendices}
+\setcounter{section}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\input{appendix_affine}
+\input{appendix_geometry}
+\input{appendix_residual}
+\input{appendix_transport_root}
+\input{appendix_matched}
+\input{appendix_finite}
+
+
+\section*{Declaration of generative AI use}
+During the preparation of this manuscript, the author used OpenAI Codex (GPT-6.2) to assist with drafting, language editing, and code development. The author reviewed and edited the resulting material and takes full responsibility for the content of the manuscript.
+
+\renewcommand{\bibfont}{\small}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

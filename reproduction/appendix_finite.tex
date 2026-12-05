@@ -1,0 +1,515 @@
+\section{Certificate on the physical fold section}\label{app:finite}
+For the Rosenzweig--MacArthur fold all decimal bounds are rational. The inlet, fixed-section
+transfer and enclosures verify the hypotheses of \cref{lem:marked-fold}
+for the counts in \cref{thm:finite-envelope,cor:marked-diagram}.
+References of the form \texttt{module.function} identify routines in
+\path{finite-certificate/}; \path{CERTIFICATE.md} gives their domains.
+
+\subsection{Input graphs and tableau}\label{supp:finite-input}
+At each fixed triple \((q,d,t)\) use the tableau and periodic inlets of
+\cref{sec:finite-data}. Writing \(P_a=aP,\ \phi_a=f/a\), substitution
+of \(U=u-jW\xi,\ V=\phi_a+\eta v\) gives the inward field
+\[
+ (\eta P_a v/W,\ j[(P_a-m)(\phi_a+\eta v)+\phi_a'P_a v]).
+\]
+The step correction uses \(\psi\) evaluated at the source, and the
+repelling inverse uses the negative step with tableau \(\one w^T-A\).
+For the corner comparison write \(A^\circ=A|_{d=q=1,t=0}\) in
+\eqref{eq:finite-tableau}. Thus \(A\one=c,\ w^Tc=1/2,\
+w^TAc=1/6+\delta\). With entrywise powers and products put
+\[
+ B_4=w^TA^2c-w^TAc+1/8,\quad
+ U_4=w^T(c^{\odot3}+Ac^{\odot2}-c^{\odot2}-2c\odot Ac)/6+1/24 .
+\]
+Direct multiplication gives \((9B_4+57U_4)/32=g_0q\) and
+\(w^T[(c-\one/2)\odot Ac]=1/16-\theta_T/4\).
+The bushy defect is \(1/48\). On the larger auxiliary box
+\(q,d\in[1/2,3/2]\), \(|t|\le7/4\), every entry differs from \(A^\circ\)
+by at most \(2^{-28}\), as checked at its eight corners.
+
+\subsection{Enclosures for the trial and the two section readings}\label{supp:finite-transfer}
+For \eqref{eq:finite-trial-recursion} the coefficients are exact
+rationals at the reference tableau and are enclosed by outward intervals
+on the family. With \(r_{\max}=(101/100)(3/2048)\), the certified attack
+coefficients satisfy
+\[
+ c_1(h)=3/8,\qquad
+ \sum_{n=2}^{44} r_{\max}^{n-1}\sum_{j\ge0}\bigl|[h^j]c_n(h)\bigr|
+ <\frac18\cdot\frac7{10}\cdot\frac3{2048}.
+\]
+Here \([h^j]\) denotes the coefficient of \(h^j\).
+An independent Laurent expansion of the flow graph in
+\(1/U\) agrees through radius degree 44 with the zero-step trial.
+The residual of that expansion and the spatial integrating factors
+bound \(M-S(\cdot,r,0)\) on the inner core. For the flow comparison put
+\(\widehat p\) equal to the Laurent trial attack in \(p\)-units.
+In the spatial equation for \(\omega=U(aV-f)/(\eta f)\) the attack
+source is \(-U(U+\eta\omega)/(f\omega)<0\). At
+\(p=\widehat p\pm10^{-52}\) the signed forcing against the Laurent
+trial has magnitude \(>.3\,10^{-52}\). The inlet error reaching
+\(|U-u|=.54W\) from phase \(-.565\) has homogeneous part \(<10^{-105}\).
+Over the final length \(\eta\) the inward kernel is at least \(1/2\).
+With the two integration directions and \(Y=X^2-uf\omega/(B^2GU)\)
+as in \cref{sec:finite-transfer-body}, this gives
+\(J_{\fl}((\widehat p-10^{-52})/c_p)>0>
+J_{\fl}((\widehat p+10^{-52})/c_p)\). The same
+negative source in the variational equation dominates the incoming
+parameter derivative after the collar contraction
+(\texttt{flow\_bounds.collar}, \texttt{terminal.true\_flow\_bounds}).
+This gives one root on the capture window. On complex \(X\)-disks
+of radius \(.05\) about real \(|X|\le10.2\), the height error is
+\(<10^{-46}\). Cauchy's estimate on the concentric \(.03\) disks gives
+slope error \(<10^{-44}\), and the stage displacement in \(X\) is \(<.0011\).
+In \(L=p/c_p\) units, \(|L_f-L_m(0)|\le 2\,10^{-52}\). Substitution of these corrections
+and the trial tail bounds the unit residual on \(|h|\le1\) by
+\[
+ 256(36r_{\max})^{45}
+ +100(10^{-46}+2r_{\max}10^{-52})+2\,10^{-44}<10^{-41}.
+\]
+This is the disk bound used before the positive-weight comparison in
+\cref{sec:finite-transfer-body}.
+
+\hypertarget{rk-inlet-enclosures}{On the circle} \(\dot\xi=\eta A,\ \dot v=C\). The horizontal faces
+are inward. On \(|v_\xi|\le500\),
+\(C_v-v_\xi\eta A_v<-.01\) and
+\(\eta|A_\xi+A_vv_\xi|<.004\). These bounds follow on the two
+\(\chi\)-transitions and intervening plateau by \texttt{entrance.flow\_circle},
+and directly for the affine exterior. Where \(\psi\ne0\), the forward
+and inverse stages and the derivative of \(\psi\) in the mixed step give
+the bounds in \cref{sec:finite-transfer-body}
+(\texttt{entrance.active\_switch}, \texttt{entrance.margins}).
+For the inward step in \cref{sec:finite-transfer-body},
+\texttt{stages.physical\_step} evaluates \(D\) with the positive
+stage determinant in \texttt{stages.inverse}.
+On the original plateau, \(jD<-.09,\ |R_1|<25\) from phase
+\(-.48\) to \(-.40\). Over at least \(.029/\eta\) units of inward
+time this puts \(|\omega-9/40|<.001\). On that tube, for
+\(|U-u|\le.21\), the separate inward cover gives
+\(.60|U-u|\le-jD\le1.7|U-u|\) and \(-.19<A_1<-.08\).
+The signed attack source is \(k\eta(R_{1,p}-\omega'_U A_{1,p})>.03k\eta\),
+where \(\omega'_U\) is the output graph slope:
+\(R_{1,p}>.05,\ |A_{1,p}|<3\,10^{-6},\ |\omega'_U|\le4000\).
+At \(\xi=-.29\) the remaining adverse contribution to the fixed-\(U\)
+derivative \(j\partial_p\omega\) is bounded by
+\(4000e^{-.055(.012)/\eta}<.001\eta/64\)
+(\texttt{entrance.inward}, \texttt{entrance.margins}, \texttt{incidence.real\_entrance}).
+
+The sign test in \eqref{eq:finite-value-bracket} uses a residual derivative
+at fixed source, the entrance error \(E_0\) and the attenuation \(I\).
+\begin{itemize}
+\item On \(|X|\le10.2,\ |h|\le1\), \texttt{section.stage\_margins}
+at fixed stage input gives
+\(\lvert1+\bar g_\Lambda-S'(X')\bar f_\Lambda\rvert<.1\),
+\(\lvert\bar f_\Lambda\rvert<.0021\). Replacing \(S'\) by \(S_c'\)
+costs at most \(.0021\,10^{-44}\). The real sources have
+\(.45<X^2-Y<.55,\ |\Lambda|<1/80\), including the corrected trial
+at either test attack.
+\item For \(0<k\le1/4\), the local RK and flow mean rates in phase
+(after division by \(\eta\)) and in height have modulus below 10 on
+\(|k|\le1/3\).
+Order two gives a double zero of their difference. Its bound on the
+real interval is \(1000k^2\) (\texttt{incidence.raw\_disks}).
+Only this local difference is multiplied by the real cutoff.
+At \(L_f\) the circle slope and the fixed-target contraction \(1-.009k\)
+give a height difference below \(120000k^2\), hence below \(3\,10^5k^2\)
+in \(\omega\) near \(-.28\). Up to the core entrance the normal factor
+is at most one and each fixed-target error is below \(2000k^3\).
+Here \(-A_1>.08\), so fewer than \(3\,10^6/k\) steps suffice.
+The change to \(Y\) costs a factor below 3, the trial height changes by
+at most \(100k^2\), and the terminal attack column is below \(10^8\).
+Since \(|L_m(h)-L_m(0)|<k^2\) by the coefficient sum and its missing
+linear term, the budget divided by \(k^2\) is
+\[
+ 3(3\,10^5+3\,10^6\cdot2000)+100+(1+10^{-38})10^8<10^{11}.
+\]
+Above \(k=1/4\), \(.45<X^2-Y<.55\) and
+\(|S-(X^2-1/2)|<.013\) give the direct entrance bound.
+\item On the full real core the inward speed is between \(.38\) and
+\(.64\), and \(\log\widehat m_i\le(-2|X_i|+1.2)\ell_i\).
+Indeed the uncorrected vertical derivative differs from
+\(1+2jX_i\ell_i\) by \(<1.1\ell_i\); the correction costs
+\(1.06\,10^{-44}\ell_i\). Summing with the two speed bounds gives,
+from \(s=|X_0|\) to \(v=|X_{i+1}|\),
+\[
+ P_{i+1}\le \exp[-(s^2-v^2)/.64+1.2(s-v)/.38].
+\]
+For \(s\ge10,\ 1\le v\le2\) the maximum is bounded at \(s=10\)
+by the two endpoints in \(v\). Both values are \(<10^{-53}\);
+the sum of \(\ell_i\) over \(1\le |X_{i+1}|\le2\) exceeds \(1/.64-2r_{\max}>1\)
+(\texttt{family\_bounds.corrected\_section}).
+\end{itemize}
+On the inlet the multipliers \(m_i/d_i^2,\ m_i/d_i,\ m_i\) for two,
+one and zero spatial inputs contract, giving joint \(C^2\) dependence
+by successive differentiation. The completed flow has a contracting one-turn height map.
+For \(k>0\), \(d_i>0\) gives smooth preimages of the fixed section.
+By the overlap argument in \cref{sec:finite-transfer-body}, adjacent stopping
+choices give the same terminal function through two derivatives in
+\(k,\eta,d,q\) and in \(t\) when varied. Closed faces use derivatives from the admitted side.
+The attack divisor is \(-J_L>0\). The value bound
+\eqref{eq:physical-attack-bracket} holds on the full window
+\eqref{eq:finite-box}. On \(0<k\le1/4\) the terminal derivatives
+in \eqref{eq:finite-terminal-column} give
+\[
+ |R_{\log k}|<3.5\,10^{-41},\qquad
+ \big|(\partial_{\log y}R)|_{k\ {\rm fixed}}\big|<7\,10^{-41}.
+\]
+On \(1\le z\le5/2\) the Hessians in \eqref{eq:finite-terminal-hessian}
+give \(|R_{\log k,\log k}|<1.5\,10^{-32}\).
+On \(1.49\le z\le2.01\) the two directions of
+\eqref{eq:finite-mixed-slope} for \(m=d,q\) give
+\(|D_\pm^2R|<1.5\,10^{-32}\) and \(|R_m|<7\,10^{-43}\).
+For the mixed Hessians take \(k\mapsto ke^\xi,\ m\mapsto m\pm a_m\xi\)
+on \(|\xi|\le1/4\); the two real derivatives at \(\xi=0\) give
+\eqref{eq:finite-mixed-slope}. For fixed \(X,n\), each \(p=[h^j]S_n(X,h)\) or \(p=[h^j]c_n(h)\)
+has polynomial degree at most \(j\)
+on each affine tableau line. Scale the auxiliary interval to \([-1,1]\).
+The maximum principle for \(w^{-j}p((w+w^{-1})/2)\) on \(|w|\ge1\)
+gives \(\sup_{E_2}|p|\le2^j\sup_{[-1,1]}|p|\) on the ellipse
+with semiaxes \(5/4,3/4\). The radius-\(1/4\) disks about its foci
+lie in that ellipse by the sum-of-distances definition; convexity covers
+the same disks about the interval. This is the parameter disk bound.
+Here \(k_l=1.49e/y_+>1/40\), \(k\le k_r=2.01e/y_-<1/6\),
+\(2uk_r\exp(1/4)<.15\) absorbs the ellipse cost \(2^j\) in the
+trial series in \(h=uk\). The separate bound
+\(k_r\exp(1/4)<1/3\) keeps the local rational stage rates on their
+analytic step disks. The inlet switch is differentiated on
+the real parameter interval.
+
+Substitution in \eqref{eq:finite-mixed-slope} gives the error used for \(F_{zq},F_{zd}\) in
+\cref{app:finite-signs}, including the lower-face mark at \(z=2\).
+For the additional \(t\)-column the same identity uses \(a_t=1\) at
+\(k_b=1/8,\ y=y_-\), on the localized lower-face match in
+\(|q-1|\le1/200000,\ |d-4/3|\le .002\), with the full admitted \(t\) range.
+
+\subsection{Signed enclosures and the open endpoint}\label{app:finite-signs}
+With \(F,N,C,E\) as in \cref{sec:finite-transfer-body}, the remaining
+trial terms of \(E\) are \(b_{ij}y^{i+1-j}z^{j-2}\) from the
+\(r^{2i}h^j\) column of \(L_m\), with \(2i+1\le43\) and
+\(2\le j\le2i+1\). Add \(R/N\).
+To compute the \(h^2\) column in \eqref{eq:finite-trial-recursion},
+let \(M_0,\Lambda_0\) be the formal zero-step graph and attack in the
+inner coordinates. Write \(H_2,C_2\) for their corrections per
+\((rh)^2\) in \(S,rL_m\). For the inner field \(\mathcal V\) evaluated on
+\((X,M_0(X))\) at \(\Lambda_0\), put
+\(\ell=\mathcal V^X,\ g=\partial_Y(\mathcal V^Y/\mathcal V^X)\),
+\(p_0=M_0''\ell^2\) and
+\(a_\Lambda=-\partial_\Lambda\mathcal V^Y
+ =(1-rX/(2(1-rX)))(1-r^2M_0)\).
+The fast component is independent of \(\Lambda\). Varying flow tangency
+in the graph and attack therefore gives the left side of
+\[
+ \ell(H_2'-gH_2)+a_\Lambda C_2
+ =\alpha\ell(p_0'-gp_0)+\delta p_0(\ell'+\ell g),
+ \qquad \alpha=1/48 .
+\]
+Primes on scalar functions here denote \(X\)-derivatives. The right side is the projection
+of the two cubic RK defects onto \((-M_0',1)\). Indeed
+\(D\mathcal V\,\mathcal V=\ell\ell'(1,M_0')+(0,p_0)\).
+Applying \(D\mathcal V\) gives the chain projection
+\(p_0(\ell'+\ell g)\). Differentiating along the orbit and subtracting
+this chain term gives the bushy projection \(\ell(p_0'-gp_0)\).
+For \(\widehat H_2=H_2-(\alpha-\delta)p_0\) the equation reduces to
+\[
+ \ell(\widehat H_2'-g\widehat H_2)+a_\Lambda C_2
+       =\delta(\ell p_0)' .
+\]
+The left operator is tableau-independent. At \(r=0\) one has
+\((\ell,g,a_\Lambda)=(1/2,4X,1)\), so at each radius degree the
+coefficient is determined by the unique polynomial division
+\eqref{eq:finite-trial-recursion}. Comparing with the reference tableau
+at \(\delta^\circ\) thus gives \(C_2=d C_2^\circ\), since
+\(\delta=d\delta^\circ\). Multiplication by \(r^2\) gives
+\([h^2]c_n=d[h^2]c_n^\circ\) for every \(n\le44\).
+Separately, \([r^5h^4](rL_m)=[h^4]c_5(h)=0\) by exact polynomial
+evaluation. The low columns through
+radius degree \(n=9\) and the remaining trial bounds are evaluated on
+the auxiliary tableau box. The following enclosures include the actual-root remainder.
+\begin{enumerate}
+\item\label{band:outer} For \(k\le1/4\), \(|E|<.1\), and
+\(\lvert\partial_{\log k}E\rvert<.2\) if \(z\ge1/4\). On
+\(1/4\le k\le5/2\), \(\lvert E/z^2+(2/3225)k^2\rvert<.05\).
+These give the signs on the outer bands of the step domain. On the large
+step band \(z\ge4\) and \(4q_{\max}/z-3d_{\min}/z^2-1\) decreases.
+\item\label{band:core} On \(1\le z\le5/2\),
+\[
+ \begin{gathered}
+ |E|<.004,\qquad |E_z|<.00061,\qquad |E_{zz}|<.03,\\
+ |E_q|<.00032,\qquad |E_d|<.000055,\qquad
+ |(\partial_{\log y}E)_k|<.002 .
+ \end{gathered}
+\]
+At a stationary zero
+\(|Z-2q|\le .00061/2\) and \(3g=4q^2-(Z-2q)^2+E\).
+\item\label{band:peak} In the fixed-\(z\) direction \(D=(\partial_{\log y})_k-(\partial_{\log k})_y\)
+one has \(DN=-N\).
+Differentiate the signed finite sum by multiplying each coefficient by
+\(i+1-j\). The separate physical-root remainder contributes
+\(D(R/N)=\{(\partial_{\log y}R)_k-(\partial_{\log k}R)_y+R\}/N\).
+Localize \(Z,g\) by the preceding inequalities as follows. For each of eight gain intervals \([q_l,q_h]\), take
+\(z\in[2q_l-.005,2q_h+.005]\) and
+\(d\in[(4q_l^2-.005^2-.004)/3,(4q_h^2+.004)/3]\).
+Sum on twelve slow intervals, retaining the whole \(t\) span.
+For the mixed moment columns polarize the two tilted second derivatives.
+Their normalized error is bounded by
+\[
+ \frac{1.5\,10^{-32}+14\,10^{-43}}{1.49\,C k_l^2 y_-e^2}<.000045 .
+\]
+This includes the derivative of \(k^{-2}\) in \(1/N\).
+With \(S=F_{zq}-F_{zd}F_q/F_d\), the resulting signed bounds are
+\begin{equation}\label{eq:finite-margins}
+ -.0003<DF<-.000005,\qquad 3.99<S<4.01,\qquad -13<F_dS<-11 .
+\end{equation}
+The first is at a stationary zero. The two moment bounds and \(F_q>5\)
+hold throughout \(1.49\le z\le2.01\) on the full slow and moment boxes, including the marked reading \(z=2\).
+\item\label{band:marked} On the mark \(z=4y\), the log-slow slope at fixed step is
+\(z(4q-2z)+(\partial_{\log y}E)_k\). The core bound suffices for
+\(q\le.9997\) or \(z\ge2.001\) on the core. Above it the log-slow error
+bound is \(.2\) at this step. In the remaining strip a zero implies
+\(|d-4/3|<.003\) by the value equation. A signed sum on this narrower
+box gives slope \(<-.000005\). On the lower face the step slopes
+at \(z=2\) satisfy \(F_z<-10^{-6}\) for \(q=.9999\) and
+\(F_z>10^{-6}\) for \(q=q_{\max}\), throughout
+\(4/3-.003\le d\le4/3+.003\) for every admitted \(t\). On the additional strip \(|q-1|\le1/200000\),
+\(.00012<F_{zt}-F_{zd}F_t/F_d<.00017\) on the marked chain, with
+negative step slope at \(t=3/4\), positive at \(t=11/8\), and
+\(F_t>0\) at contact.
+\end{enumerate}
+
+Finally the exact right trace on this lift is
+\begin{equation}\label{eq:finite-trace}
+ \lim_{k\downarrow0}\frac{\Delta a}{k^2}=B_\eta+\delta^\circ dT_\eta<0,
+ \quad
+ \begin{gathered}
+  2^{-66}\eta^2e^{-.133/\eta}<B_\eta<2^{128}e^{-.131/\eta},\\
+  T_\eta>\eta^2/32,\qquad
+  \sup_y B_\eta/T_\eta<2^{-96000}|\delta^\circ|.
+ \end{gathered}
+\end{equation}
+Here \(B_\eta\) is the intercept of the affine response in \(\delta\)
+at fixed bushy defect \(1/48\), and \(T_\eta\) its slope. The right
+trace on the admitted box evaluates this expression at \(\delta=\delta^\circ d\). To see which input enters
+this formula, freeze \(\eta\) and use the affine height \(aV\). Write
+\(aV=\mathcal M(U)=B^2(1-r^2M(X))\) at the flow attack. Let
+\(\ell=\dot U\) on that graph, \(p_c=\mathcal M''\ell^2\),
+\(K\) the positive spatial normal transfer to \(u\), and \(D_a>0\) the
+magnitude of the attack derivative in this same height:
+\[
+ D_a=-\partial_a[a(V_{\fl,\rep}-V_{\fl,\att})](u,a_f)
+     =-B^2r^2\,\partial_a J_{\fl}(L(a))\big|_{a_f}.
+\]
+The left inlet \(U_l=u-.54W\) belongs to the repelling wing, the right
+inlet \(U_r=u+.54W\) to the attracting wing. Let \(W_l,W_r\) be the
+respective \(k^2\) coefficients of \(a(V_{\rk}-V_{\fl})\) at fixed
+\(U,a=a_f\). Let \(v_0(\xi)\) be the selected periodic flow height.
+From \((\xi,v_0(\xi))\) write \((\xi_m,v_m)\) and \((\xi_f,v_f)\)
+for the outputs of the switched map and the completed flow in
+\cref{sec:finite-data}. At the common output abscissa \(\xi_m\) the
+signed defect is
+\[
+ v_m-v_0(\xi_m)
+  =(v_m-v_f)-v_0'(\xi_f)(\xi_m-\xi_f)+O_\eta(k^6)
+  =k^3 b_3(\xi)+O_\eta(k^4).
+\]
+Indeed \(v_f=v_0(\xi_f)\) and both output differences are \(O_\eta(k^3)\).
+Off the source switch \(b_3=0\). On its support the flow is physical.
+In the affine coordinates \((U,v_*)=(U,aV)\) let
+\(\mathcal M_j(U)=f(U)+a\eta v_0(\xi)\) on this arc,
+\(n_j=(-\mathcal M_j',1)\), and \(f_*\) be the forward physical field.
+Alignment at \(U=u-jW\xi_m\) converts the circle-height difference to
+\(a\eta\) times that difference. The adjoint has the same cubic tree
+coefficients by \eqref{app-res:adjoint-algebra}. Its signed step on the
+repelling wing is \(-k\), so on either wing
+\[
+ b_3(\xi)=\frac{j\psi(\xi)}{a\eta}\,
+ n_j\!\left(\tfrac1{48}D^2 f_*[f_*,f_*]+\delta(D f_*)^2 f_*\right)
+\]
+at the common input. The factor \(\psi\) is evaluated there.
+The periodic coefficient \(w_2\) solves
+\[
+ \eta A\,w_2'=(C_v-v_0'\eta A_v)w_2+b_3 .
+\]
+Thus \(W_l,W_r\) are \(a\eta w_2(-.54)\) on their respective wings.
+The periodic operator is the same for every tableau, so its solution
+is the sum of the two unit-tree responses with coefficients \(1/48,\delta\).
+The homogeneous time rate is \(<-.01\). Substitution of \(v_0+k^2w_2\)
+cancels the cubic defect, so the contraction \(1-.009k\) gives a
+graph error \(O_\eta(k^3)\). On a continued physical arc at fixed
+\(\eta\) there are \(O_\eta(k^{-1})\) cells with bounded partial
+products. The same residual estimate gives the same order there.
+These estimates hold in a neighbourhood of \(a_f\), with continuous
+quadratic coefficient. Substituting the map root in the resulting
+splitting expansion and using its \(O_\eta(k^2)\) distance from the
+simple flow root gives the physical attack coefficient after division by \(D_a\).
+
+In \((U,v_*)\), \(v_*=aV\), let
+\(G_s=\eta(aP-m)v_*/[P(f-v_*)]\) and
+\(\gamma=\partial_{v_*}G_s\) along \(\mathcal M\), so
+\(K(U)=\exp(\int_U^u\gamma)\). If \(n=(-\mathcal M',1)\) and
+\(f_*\) is the physical vector field in these coordinates,
+\(n\,Df_* f_*=p_c\). Differentiating along the graph gives the bushy
+and chain projections per unit \(U\),
+\[
+ \frac{nD^2 f_*[f_*,f_*]}{\ell}=p_c'-\gamma p_c,\qquad
+ \frac{n(D f_*)^2 f_*}{\ell}=(\gamma+\ell'/\ell)p_c .
+\]
+For example \(D f_* f_*=\ell\ell'(1,\mathcal M')+(0,p_c)\);
+applying \(D f_*\) gives the second identity, and differentiating
+\(D f_* f_*\) along the orbit gives the first. The inward inverse
+has the same two cubic defects in signed time. Both physical arcs
+therefore use the spatial source \(\psi\) times these projections with
+coefficients \(1/48,\delta\). Since \(K'=-\gamma K\), integrating the
+\((1/48-\delta)\psi(Kp_c)'\) part by parts cancels the common
+section term. The switch vanishes at both outer endpoints. With
+\(K_{l,r}=K(U_{l,r})\) we obtain
+\[
+ \begin{aligned}
+ D_a(B_\eta+\delta T_\eta)={}&K_lW_l-K_rW_r\\
+ &+\int_{U_l}^{U_r}K\big[\delta\psi(\mathcal M'''\ell^2+3\mathcal M''\ell\ell')
+                    +(\delta-1/48)p_c\,\psi_U\big]\,dU .
+ \end{aligned}
+\]
+Here \(\psi=1\) on the continued portions. At the start of each rise the
+incoming coefficient already includes the previous fall and all earlier
+turns. For each unit tree the cubic physical normal source on the switch
+has magnitude \(<2^{27}\): the field and its first two derivatives in
+\((U,aV)\) have norms \(<32\) there and \(|\mathcal M'|<256\).
+Conversion to circle height divides by \(a\eta\), and integration of
+the periodic normal equation costs at most \(2^{16}\); conversion back
+multiplies by \(a\eta\). This gives the bound \(2^{72}\) used below.
+On \(J_c=[U_-,U_+]\), \(U_\pm=u\pm.50W\), one has
+\(-\partial_a G_s=U/\omega+\eta\). Variation of constants on the two
+wings gives, with all derivatives at \(a_f\),
+\[
+ D_a=\int_{J_c}K(U)(U/\omega+\eta)\,\dd U
+ -K(U_-)\partial_a(aV_{\fl,\rep})(U_-)
+ +K(U_+)\partial_a(aV_{\fl,\att})(U_+).
+\]
+To bound the same kernel on both arcs put \(v=-\xi=|U-u|/W\),
+\(U=u+jWv\). Since \(f=B^2-(U-u)^2\),
+\[
+ \gamma=\frac{G U(U-u)+\eta pU^2}{\eta f\omega^2},\qquad
+ A_j(v)=\frac4G\int_0^{Wv}\frac{(u+js)s}{B^2-s^2}\,\dd s .
+\]
+Replacing \(\omega\) by \(G/2=.225\) in the first term of \(\gamma\)
+gives \(-A_j(v)/\eta\) in \(\log K\).
+On \(0\le v\le.54\), \texttt{flow\_bounds.collar} bounds the inward
+spatial secant between the selected \(\omega\) and its Laurent trial \(\widehat\omega\)
+by \(20-3|U-u|/\eta\) from above. The integral of its positive part
+is at most \(200\eta/3\). At the joined attack the forcing error is
+\(<8\,10^{-52}\). Indeed \(|p-\widehat p|\le10^{-52}\), the attack
+source has modulus \(<7\), and the Laurent residual in \texttt{flow.residual}
+is \(<10^{-62}\) before multiplication by \(U^2/(\eta f\widehat\omega)\)
+to recover the spatial residual. The homogeneous inlet error
+at \(v=.54\) is \(<10^{-105}\) by \cref{supp:finite-transfer}.
+Indeed, from \(v=.57\) to \(.565\) the inward contraction on
+\(.02\le\omega\le1.2\) bounds the error by
+\(2e^{-.16(.005W)/\eta}+8\,10^{-52}\eta/.16<.001\) at \(.565\).
+Within \(.22\le\omega\le.23\) the rate is at most \(-.8/\eta\) down to
+\(v=.54\), so the inhomogeneous contribution is at most \(8\,10^{-52}\eta/.8\).
+Thus the real error
+on \(0\le v\le.54\) is less than
+\(e^{200\eta/3}[10^{-105}+8\,10^{-52}(\eta/.8+.54W)]<4\,10^{-52}\).
+This keeps the selected graph inside the secant test's tube \(.19\le\omega\le.26\).
+On complex disks of radius \(2^{-25}\) about these real points, the
+spatial Lipschitz bound \(2^{23}\) gives error \(<10^{-50}\)
+(\texttt{flow\_bounds.collar}). The Laurent coefficient sum
+at \(\bar\eta=2^{-15}\) now gives
+\(|\omega-.225|/\eta<3\,10^{-5}/\bar\eta+10^{-50}/2^{-20}<1\):
+each nonconstant slow term contains a factor \(\eta\)
+(\texttt{terminal.true\_flow\_bounds}). Here \(U<.606,\ f>.317,\ |p|<.33\).
+With \(s_*=.206>.54W\), the integral of the absolute error is bounded by
+\[
+ \left|\log K(U)+A_j(v)/\eta\right|
+ \le \frac{G(.606)(.226+.225)s_*^2}{2(.317)(.224)^2(.225)^2}
+      +\frac{.33(.606)^2s_*}{(.317)(.224)^2}<8 .
+\]
+The rational series and tail in \texttt{terminal.action} bound \(A_j\)
+at the endpoints below. Each incident derivative at \(U_\pm\) has
+modulus \(<2^{42}\) and its transfer is \(<e^{8-.12/\eta}\).
+On \(|U-u|\le\sqrt{\eta}/4\), \(A_j/\eta\le4(.606)/(32G(.317))<1\).
+Consequently \(\mathcal I=\int_{J_c}K\,\dd U>
+\frac12\sqrt\eta\,e^{-9}>2^{-15}\sqrt\eta\).
+Here \(.9<U/\omega+\eta<2.7\) on \(J_c\) since
+\(.21\le U\le.59\) and \(|\omega-9/40|<\eta\).
+Including both endpoint terms gives \(.8<D_a/\mathcal I<2.9\)
+and \(2^{-27}<D_a<2^{12}\).
+
+Both switch rises are contained in \([U_l,U_r]\), where
+\(.19<U<.61\) and \(|1/U|<11/2\). On this interval write
+\(Z_f=f/U=(1-b)-U+b/U\). The Laurent sums in \texttt{terminal.true\_flow\_bounds}
+and the Cauchy errors \(i!\,2^{25i}10^{-50}\) give
+\[
+ |\omega-.225|<.00003,\qquad |\omega'|<.00021,\qquad |\omega''|<.003 .
+\]
+Since \(|Z_f|<2,\ |Z_f'|<7,\ |Z_f''|<59\), we have
+\(|(Z_f\omega)''|<14\). Now
+\(\mathcal M=f+\eta Z_f\omega,\ \ell=-\eta(1-U)\omega\).
+Thus \(3/2<-\mathcal M''<5/2\) and, on the entire interval,
+\[
+  2^{-7}< -p_c/\eta^2=(-\mathcal M'')(1-U)^2\omega^2<2 .
+\]
+For the intercept \(\delta=0\) only the two inlet values and the
+switch derivatives remain. On the repelling rise \(\psi_U\ge0\).
+Between \(\xi=-.512\) and \(-.511\) the switch increases by more
+than \(2^{-23}\) (its rescaled arguments are \(14/15,29/30\)), and
+\(K>e^{-8-.1328/\eta}\). This part of \(D_aB_\eta\) exceeds
+\(2^{-36}\eta^2e^{-8-.1328/\eta}\). On the attracting rise
+\(K<e^{8-.259/\eta}\), and at both inlets \(K_{l,r}<e^{8-.144/\eta}\).
+There \(|W_{l,r}|<2^{72}\). Each rise has total variation one, so the
+two inlet terms and the opposing rise together cost at most
+\((2^{73}+2\eta^2)e^{8-.144/\eta}\), less than half the retained
+contribution by \texttt{flow\_bounds.endpoints}. For the upper bound
+the entire repelling rise has \(A_{-1}(v)\ge A_{-1}(.51)>.1315\).
+Division by \(2^{-27}<D_a<2^{12}\) gives both intercept bounds in
+\eqref{eq:finite-trace}.
+
+For the unit chain response the bulk integrand
+\((\mathcal M'''\ell^2+3\mathcal M''\ell\ell')/\eta^2\) lies in \((.11,.25)\).
+The cover in \texttt{terminal.physical\_sources} uses these same Laurent
+derivative bounds on \([U_l,U_r]\). On \(J_c\), \(\psi=1\), and the
+bulk and attack integrals have the same positive weight \(K\).
+The bulk quotient exceeds \(\eta^2/32\) by more than
+\(\eta^2/200\), since \(.11/2.9-1/32>1/200\).
+Beyond \(|U-u|=.50W\) both wings have \(K<e^{8-.12/\eta}\).
+The two unit-chain inlet coefficients cost at most \(2\cdot2^{72}\)
+before this weight. The remaining bulk has total length \(<1\) and
+\(0\le\psi\le1\). Each switch derivative contributes at most
+\(\sup|p_c|\int|\psi_U|\,dU<2\eta^2\). Thus the absolute loss in
+\(D_aT_\eta\) outside \(J_c\) is at most
+\[
+ e^8(2^{73}+.25\eta^2+4\eta^2)e^{-.12/\eta}
+ <2^{86}e^{-.12/\eta}.
+\]
+Throughout the slow box \texttt{terminal.weights} checks
+\(2^{1800}e^{-.12/\eta}<2^{-3000}\). Even after division by
+\(D_a>2^{-27}\) the loss is below \(\eta^2/200\), since \(\eta\ge2^{-20}\).
+On the slow interval of \eqref{eq:finite-box}, set \(\eta_\pm=2^{-19}y_\pm\).
+The resulting upper bound \(32\cdot2^{128}e^{-.131/\eta_+}/\eta_-^2\)
+for \(B_\eta/T_\eta\) is \(<2^{-96000}|\delta^\circ|\) by \texttt{directions.trace}.
+
+\paragraph{Interval verification.}\hypertarget{rk-switch-mesh}{}
+The verifier uses exact rationals and Arb real balls (python-flint 0.9.0,
+FLINT 3.6.0) at 256-bit working precision. Each operation encloses the
+real result, including the implicit-stage iteration and the exponential
+bounds. Strict signs require separated bounds. The 4,416 source boxes
+are the two wings times 46 equal phase intervals in
+\([-.546,-.086]\), six height intervals in \([.04,.40]\), and eight
+step intervals in \([0,5/2]\). Each subinterval includes its two rational
+endpoints. The entire slow interval and scaled attacks
+\((a-27/20)/\eta\in[.2835,.2861]\) are enclosed in each box. At
+\(k=0\) this calculation uses the divided stage rates. The physical step
+scan uses \(k>0\) and the separate right trace \eqref{eq:finite-trace}.
+The verifier generates the order-44 trial from the tableau, propagates
+the bounds in \cref{supp:finite-transfer}, then tests the signed sums in
+\cref{app:finite-signs}. At a stationary zero it uses eight gain intervals
+and twelve slow intervals with the full centered-moment range.
+\paragraph{Replay.}
+In the extracted sources, \texttt{make audit} checks the residual and
+Gaussian contraction. Run \texttt{make finite-audit} for the exact
+coordinate identities and interval propagation from the selected physical
+inlet. In the companion source archive, the SHA-256 of
+\path{certificate.sha256} is
+\texttt{7b780c31477a4c3890972cb99a426b3d}\allowbreak{}\texttt{e30501126f0f5010edf28b4bc58f8f6e}.
+\path{CERTIFICATE.md} maps the individual tests to their domains and
+conclusions. The separate \texttt{make figure-audit} reproduces the
+numerical graphs in \cref{fig:vdp-invariant-graph-thresholds}.

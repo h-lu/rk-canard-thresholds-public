@@ -1,0 +1,512 @@
+\section{Exact Runge--Kutta residuals on the fold chain}
+\label{app:exact-residual}
+
+The shifted canonical orbit gives the quartic step coefficient.
+The first variations of both the field and its invariant graph give
+the mixed coefficient \(r\sigma^3 Q_{10}\) in \cref{prop:exact-residual}.
+
+\subsection{Stage branches and the adjoint inverse}
+
+For an inner vector field \(\mathcal V\) and a tableau \(\vartheta\), let
+\(\Psi_\sigma^{\mathcal V,\vartheta}\) be defined by the stage system
+\begin{equation}
+ \label{app-res:actual-stage-system}
+ Z_i=Z+\sigma\sum_j a_{ij}^{\vartheta}\mathcal V(Z_j),
+ \qquad
+ \Psi_\sigma^{\mathcal V,\vartheta}(Z)
+ =Z+\sigma\sum_i b_i^{\vartheta}\mathcal V(Z_i).
+\end{equation}
+For an implicit method this always denotes the analytic branch continuing
+from \(Z_1=\cdots=Z_s=Z\) at \(\sigma=0\). The uniform estimates below
+use the rescaled analytic fields of \cref{def:normalized-fold-class},
+their canonical limit and the interpolants in \cref{sec:divided-proof}.
+The stage vector \(d_\theta\) is given in \eqref{eq:rk-comparator-data}.
+For division we need up to five step derivatives and the mixed orders
+\((4,1),(3,1),(3,2)\) in step and datum in
+\eqref{app-res:ambient-derivative-bounds}. At fixed radius and wing
+write \(Q(\sigma,X,L)=\mathfrak E_\vartheta(\sigma;\mathcal D_{r,\varsigma,L})(X)/\sigma^3\)
+for the full residual quotient of the inner field and its selected
+flow graph, extended at zero by
+\eqref{app-res:hadamard-division}. We use
+\(Q_X,Q_{XX},Q_{XL},Q_\sigma,Q_{\sigma X},Q_{\sigma L}\).
+
+\begin{lemma}[Uniform branches and tableau identities]
+ \label{app-res:adjoint-lemma}
+After reducing \(r_0,h_0\), the branch in
+\eqref{app-res:actual-stage-system} exists uniquely on every fold-chain
+neighbourhood used below, for
+\(\vartheta\in\{\theta,\theta^\dagger\}\) and \(\abs\sigma\le H\).
+Its stages, output and the derivatives used below have uniform polynomial
+bounds in \(1+\abs X\).  On contained input--output pairs,
+\begin{equation}
+ \label{app-res:actual-adjoint-inverse}
+ \bigl(\Psi_\sigma^{\mathcal V,\theta}\bigr)^{-1}
+ =\Psi_{-\sigma}^{\mathcal V,\theta^\dagger}.
+\end{equation}
+Moreover,
+\begin{equation}
+ \label{app-res:adjoint-algebra}
+ \begin{gathered}
+ (\alpha,\beta,\delta,q,d)_{\theta^\dagger}=(\alpha,\beta,\delta,q,d)_\theta,\\
+ \gamma_{\theta^\dagger}=-\gamma_\theta,\qquad b_\theta^Td_\theta=0 .
+ \end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put \(\langle X\rangle=1+\abs X\).  Around the canonical parabola use a
+tube with horizontal and vertical radii proportional to
+\(\langle X\rangle\) and \(\langle X\rangle^2\), and measure increments by
+\[
+ \norm{(u,v)}_X=\frac{\abs u}{\langle X\rangle}
+                +\frac{\abs v}{\langle X\rangle^2}.
+\]
+Weighted analyticity gives
+\(\norm{\mathcal V}_X+\norm{D\mathcal V}_{X\to X}
+\le C\langle X\rangle\) on a slightly larger tube.  Along the chain,
+\begin{equation}
+ \label{app-res:stage-small-quantity}
+ \abs\sigma\langle X\rangle
+ \le H(1+\delta/r)=h(r+\delta).
+\end{equation}
+The stage fixed-point map \(T\) therefore has \(\|DT\|\le1/2\) after
+reducing \(h_0\). The stage equations have Jacobian \(I-DT\), whose
+inverse has norm at most two. Implicit differentiation gives the polynomial
+bounds. Applying the endpoint identity \eqref{eq:rk-contained-inverse}
+to these unique stages gives \eqref{app-res:actual-adjoint-inverse}.
+
+The order-two identities give
+\[
+ b^T(\one-\cvec)=\frac12,
+ \qquad \Amat(\one-\cvec)=\cvec-\Amat\cvec.
+\]
+They imply invariance of \(\alpha\) and \(\beta\), and hence of \(\delta\)
+and \(q\).  Direct substitution gives
+\[
+ (\cvec^\dagger)^{\circ2}-2\Amat^\dagger\cvec^\dagger-2\delta\one
+ =\cvec^{\circ2}-2\Amat\cvec-2\delta\one=d.
+\]
+Also
+\[
+ b^Td=b^T\cvec^{\circ2}-2b^T\Amat\cvec-2(\alpha-\beta)=0,
+\]
+and therefore
+\(\gamma_{\theta^\dagger}
+=-b^T(\one b^T-\Amat)d=b^T\Amat d=-\gamma_\theta\).
+\end{proof}
+
+\subsection{The canonical shifted parabola}
+
+For either inward tableau \(\vartheta\) we step from the translated graph
+\(Y_0+q_\vartheta\sigma^2\) and subtract that same graph at the output
+abscissa. The canonical field and unshifted graph are
+\begin{equation}
+ \label{app-res:canonical-datum}
+ \mathcal V_0(X,Y)=(X^2-Y,X),
+ \qquad Y_0(X)=X^2-\frac12.
+\end{equation}
+In this calculation \(\delta\) is the tableau defect difference. Write
+\[
+ \delta=\alpha-\beta,
+ \quad q=\frac\delta2,
+ \quad d=\cvec^{\circ2}-2\Amat\cvec-2\delta\one,
+ \quad u=\frac d4.
+\]
+
+\begin{lemma}[Canonical residual from the stage equations]
+ \label{app-res:canonical-residual}
+Start \eqref{app-res:actual-stage-system} at
+\((X,Y_0(X)+q\sigma^2)\), and define
+\begin{equation}
+ \label{app-res:canonical-residual-definition}
+ \begin{aligned}
+ \mathfrak E_\vartheta(\sigma;\mathcal D_0)(X)
+ ={}&\pi_Y\Psi_\sigma^{\mathcal V_0,\vartheta}
+       (X,Y_0(X)+q\sigma^2)\\
+ &-Y_0\!\left(\pi_X\Psi_\sigma^{\mathcal V_0,\vartheta}
+       (X,Y_0(X)+q\sigma^2)\right)-q\sigma^2.
+ \end{aligned}
+\end{equation}
+Then, for \(\vartheta\in\{\theta,\theta^\dagger\}\),
+\begin{equation}
+ \label{app-res:canonical-hermite-exact}
+ \mathfrak E_\vartheta(\sigma;\mathcal D_0)(X)
+ =\sigma^4\gamma_\vartheta\left(X^2-\frac14\right)
+  +\ord\!\left(\abs\sigma^5P(X)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(\vartheta=\theta\), expansion of the fixed analytic stage branch gives
+\begin{align}
+ X_i&=X+\frac\sigma2c_i+\sigma^3(\Amat u)_i
+          +\ord(\sigma^4P(X)),
+ \label{app-res:canonical-X-stages}\\
+ X_i^2-Y_i&=\frac12+\sigma^2u_i
+        +2X\sigma^3(\Amat u)_i+\ord(\sigma^4P(X)).
+ \label{app-res:canonical-fast-stages}
+\end{align}
+Indeed, the quadratic coefficient in \eqref{app-res:canonical-fast-stages} is
+\[
+ \frac14\{c_i^2-2(\Amat\cvec)_i-4q\}=\frac14d_i=u_i.
+\]
+Since \(b^Tu=0\), put \(V=b^T\Amat u=-\gamma/4\).  The exact output then
+satisfies
+\begin{align*}
+ X_+&=X+\frac\sigma2+2X\sigma^4V+\ord(\sigma^5P(X)),\\
+ Y_+&=X^2-\frac12+q\sigma^2+\sigma X+\frac{\sigma^2}{4}
+          +\sigma^4V+\ord(\sigma^5P(X)).
+\end{align*}
+Subtracting \(X_+^2-1/2+q\sigma^2\) gives
+\(\sigma^4V(1-4X^2)=\sigma^4\gamma(X^2-1/4)\).
+The adjoint case is identical, with
+\(\gamma_{\theta^\dagger}=-\gamma_\theta\).  Uniformity of the remainder
+follows from \cref{app-res:adjoint-lemma}.
+\end{proof}
+
+
+
+\subsection{The first weighted fold jet}
+
+Let \(\mathcal D_{r,\varsigma,L}=(\mathcal V_{r,L},Y_{r,\varsigma,L})\)
+be the inner field and any admissible flow graph with the enhanced
+weighted \(C_x^5C_L^2\) bounds of \cref{def:enhanced-selection}, on the side
+\(\varsigma=-1\) (attracting) or \(\varsigma=1\) (repelling).  This class
+includes the constructed references.  Use the response window
+\(\mathcal W_r(J)\) from \eqref{eq:main-response-window}, with \(C_W\)
+chosen as in the proof of \cref{prop:fold-geometry}, so that \(L_0\pm C_Wr\)
+strictly bracket every selected flow root.
+
+The field jets below are taken on the weighted two-dimensional tube of
+\cref{app-res:adjoint-lemma}. Graph jets are taken on the one-dimensional
+wing interval, with the extension of \cref{def:enhanced-selection} across zero.
+\begin{lemma}[Uniform local datum jet]
+ \label{app-res:datum-jet}
+On \(-\ell_{\rm ev}\le\varsigma X\le\delta/r\), including the evaluation
+extensions,
+\begin{align}
+ \mathcal V_{r,L}&=\mathcal V_0+r\mathcal V_1+\ord(r^2P(X)),
+ \label{app-res:field-first-jet}\\
+ \mathcal V_1(X,Y)
+ &=\left(AX^3+BXY+C_\eps X+DXL_0,
+ -L_0+EX^2+F_sY+S_\eps\right),
+ \label{app-res:field-jet-formula}\\
+ Y_{r,\varsigma,L}(X)
+ &=X^2-\frac12+r\{F_3X^3+2\vartheta_0X\}
+   +\ord(r^2P(X)),
+ \label{app-res:graph-first-jet}
+\end{align}
+through the five state derivatives needed below, uniformly on
+\(\mathcal W_r(J)\), where
+\begin{equation}
+ \label{app-res:compatibility-coefficients}
+ \mu_0=C_\eps-\frac B2+DL_0,
+ \qquad
+ \vartheta_0=\frac{\mu_0}{2}+\frac{3F_3-2G_2}{8}.
+\end{equation}
+After one \(L\)-derivative, the remainder bounds may lose one power of
+\(r\); this is the only derivative loss used later.
+\end{lemma}
+
+\begin{proof}
+The exact fold conjugacy gives
+\[
+ \begin{aligned}
+  X'&=X^2-Y+r(AX^3+BXY+C_\eps X+DXL)+\ord(r^2P),\\
+  Y'&=X+r(-L+EX^2+F_sY+S_\eps)+\ord(r^2P).
+ \end{aligned}
+\]
+Since \(L-L_0=O(r)\) on \(\mathcal W_r(J)\), freezing \(L\) at \(L_0\)
+changes only the value remainder in \eqref{app-res:field-first-jet}.
+Substitute \(Y=X^2-1/2+rY_1+\cdots\) into the flow tangency equation.  At
+\(L=L_0\), equating the terms linear in \(r\) gives
+\[
+ \tfrac12Y_1'-2XY_1=
+ G_2 X^2-L_0-F_s/2+S_\eps-2X(F_3X^3+\mu_0 X).
+\]
+The polynomial solution is
+\(Y_1=F_3X^3+2\vartheta_0X\). Comparing the quadratic terms gives
+\(3F_3/2-4\vartheta_0=G_2-2\mu_0\), as in
+\eqref{app-res:compatibility-coefficients}. The constant terms give
+\(\vartheta_0=-L_0-F_s/2+S_\eps\), which is \eqref{eq:main-L0-definition}.
+
+For the actual reference graph write
+\[
+ Y(X)=\phi_J(rX)/r^2+\Gamma_J^0(rX,L)+w(z,L),\qquad z=\varsigma X .
+\]
+Taylor expansion of the first two terms gives the polynomial just
+computed: \((\Gamma_J^0)_x(0,L)=2\vartheta_0+D(L-L_0)\) by
+\eqref{app-geom:critical-jet-expansions}. The value remainder is
+\(O(r^2P(X))\) on \(\mathcal W_r(J)\), and its \(L\)-derivative is
+\(O(rP(X))\), also through five spatial derivatives.
+
+It remains to estimate \(w=rU_\varsigma\) in
+\eqref{app-geom:scaled-flow-equation}. On this window
+\eqref{app-geom:flow-coefficient-limit} gives
+\(\mathcal G=O(r(1+z))\) and \(\partial_L\mathcal G=O(1+r(1+z))\).
+For \(0\le z\le\delta/(2r)\), integrate
+\(w_z=z\mathcal H w+\varsigma r\mathcal G\) from \(\delta/r\).
+The kernel \eqref{app-geom:gaussian-propagator} absorbs the algebraic
+inlet bound and integrates a polynomial against a Gaussian, hence
+\(w=O(r^2P(z))\). For \(w_L\) the additional forcing is
+\(z\mathcal H_Lw+\varsigma r\mathcal G_L=O(rP(z))\);
+integration from \(\delta/(2r)\) gives \(w_L=O(rP(z))\) up to
+\(\delta/(4r)\). On the remaining outer interval the algebraic jet
+bounds of \cref{app-geom:construction} suffice since \(r^{-1}\le4z/\delta\).
+On the bounded extension beyond zero the same orders follow by
+integration from zero, using smooth coefficients and
+\(\mathcal G(0,L)=O(r)\).
+For spatial derivatives use \eqref{app-geom:scalar-fold-equation}:
+\(\mathcal H=\kappa_J/\mathcal A_J\) and
+\(\mathcal G=\mathcal F_J/\mathcal A_J\) are smooth functions of
+\((\varsigma rz,w,L,r^2)\) with denominator bounded away from zero.
+Every spatial differentiation of these coefficients introduces \(r\)
+or a spatial derivative of \(w\). Induction in the equation for \(w\)
+and its \(L\)-derivative thus gives the two orders through five spatial
+derivatives.
+
+For another enhanced graph, the homogeneous secant
+equation and its differentiated triangular systems give, for the required
+jets,
+\begin{equation}
+ \label{app-res:enhanced-selection-comparison}
+ \left|
+ \partial_X^i\partial_L^j
+ (Y_{r,\varsigma,L}^{\sigma}
+  -Y_{r,\varsigma,L}^{\rm ref})
+ \right|
+ \le Cr^{-M}P(X)
+ \exp\!\left[-c\left\{(\delta/r)^2-X^2\right\}\right].
+\end{equation}
+For \(|X|\le\delta/(2r)\) the exponential is flat in \(r\);
+on \(\delta/(2r)<|X|\le\delta/r\), \(r^{-M}\) is bounded by
+\(C r^2(1+|X|)^{M+2}\). This gives an enlarged \(r^2P(X)\).  Thus every enhanced selection has the
+same first weighted jet with the stated remainder. The collar-to-node
+factor in \eqref{app-res:enhanced-selection-comparison} times the
+node-to-section factor \(Ce^{-c'X^2}\) from \eqref{app-tr:segment-product}
+bounds the selection-dependent part of the weighted sum by
+\(Cr^{-M'}\exp(-c''/r^2)\).
+The differentiated scalar equation gives the same jet bounds on the
+bounded evaluation extension as in \cref{app-geom:construction}.
+\end{proof}
+
+\subsection{The actual divided residual}\label{sec:divided-proof}
+We evaluate the normal component of \eqref{app-res:third-defect-operator}
+on the first fold jet, including the height translation, then bound the
+remainder on the selected graph.
+
+\begin{lemma}[First fold-dependent coefficient]
+ \label{app-res:Q10-coefficient}
+In the coefficient calculation write \(Y_r=Y_0+rY_1\) for the
+first graph jet in \eqref{app-res:graph-first-jet} and
+\(\ell_r=(-Y_r',1)\). The coefficient of
+\(r\sigma^3\) in output minus shifted graph is
+\begin{equation}
+ \label{app-res:Q10-contraction}
+ Q_{10}(X)
+ =\left.\partial_r\right|_{r=0}
+ \left[
+  \ell_r\left\{
+   \mathcal M_3(\mathcal V_0+r\mathcal V_1)
+   +\frac{\alpha-\beta}{2}
+       \partial_Y(\mathcal V_0+r\mathcal V_1)
+  \right\}
+ \right]_{Y=Y_r(X)}.
+\end{equation}
+It equals the polynomial in \eqref{eq:Q10}.
+\end{lemma}
+
+\begin{proof}
+The first term in braces is \eqref{app-res:third-defect-operator}.  Moving
+the input graph by \(q\sigma^2\) changes the cubic step coefficient by
+\(q\partial_Y\mathcal V\), with \(q=(\alpha-\beta)/2\).  Contraction with
+\(\ell_r\) converts the state defect into output minus graph.  Its
+zeroth-order value vanishes by the choice of \(q\), consistently with
+\cref{app-res:canonical-residual}.
+
+Insert \(Y_1=F_3X^3+2\vartheta_0X\) with
+\(\vartheta_0=\mu_0/2+(3F_3-2G_2)/8,\ \mu_0=C_\eps-B/2+DL_0\)
+from \eqref{app-res:compatibility-coefficients}. Before imposing
+\(F_3=A+B,\ G_2=E+F_s\),  write
+the derivative in \eqref{app-res:Q10-contraction} as
+\(\alpha C_\alpha(X)+\beta C_\beta(X)\).  Direct differentiation of the
+two components of \(\mathcal V_0+r\mathcal V_1\), followed by contraction
+with \((-Y_r',1)\), gives
+\begin{align}
+ C_\alpha(X)={}&
+ 4(F_3-A-B)X^4+\{3(F_3-A-B)-2G_2\}X^2
+ +\frac{E+F_s}{2},
+ \label{app-res:Q10-alpha-before-compatibility}\\
+ C_\beta(X)={}&
+ 8(F_3-A-B)X^6
+ +\{-2A-2B+4E+2F_3+4F_s-4G_2\}X^4
+ \notag\\
+ &+\left\{
+ \frac32A+\frac52B-2C_\eps-2DL_0+E-3F_3-F_s
+ \right. \notag\\
+ &\hspace{22mm}\left.{}+2G_2-4L_0+4S_\eps\right\}X^2
+ \notag\\
+ &-\frac B4+\frac{C_\eps}{2}+\frac{DL_0}{2}
+   +\frac{F_s}{2}+L_0-S_\eps.
+ \label{app-res:Q10-beta-before-compatibility}
+\end{align}
+The identities \(F_3=A+B\) and \(G_2=E+F_s\) remove the fourth- and
+sixth-degree terms.  Solving \eqref{eq:main-L0-definition} for
+\(S_\eps\) in the remaining constant and quadratic terms gives
+\begin{equation}
+ C_\alpha(X)=\frac{G_2}{2}-2G_2X^2,
+ \qquad
+ C_\beta(X)=-\frac{3F_3}{8}+\frac{G_2}{4}+2G_2X^2.
+ \label{app-res:Q10-two-contractions}
+\end{equation}
+Their linear combination \(\alpha C_\alpha+\beta C_\beta\) is \eqref{eq:Q10}.
+
+\end{proof}
+
+\subsubsection{Uniform division}
+
+For a local datum \(\mathcal D=(\mathcal V,Y)\), define the residual
+directly from its stages by
+\begin{equation}
+ \label{app-res:general-residual-definition}
+ \begin{aligned}
+ \mathfrak E_\vartheta(\sigma;\mathcal D)(X)
+ ={}&\pi_Y\Psi_\sigma^{\mathcal V,\vartheta}
+       (X,Y(X)+q\sigma^2)\\
+ &-Y\!\left(\pi_X\Psi_\sigma^{\mathcal V,\vartheta}
+       (X,Y(X)+q\sigma^2)\right)-q\sigma^2.
+ \end{aligned}
+\end{equation}
+
+We prove \cref{prop:exact-residual} for every intermediate signed step
+\(|\sigma|\le H\), on either oriented side. The quotient is the full
+residual \eqref{app-res:general-residual-definition} divided by
+\(\sigma^3\), extended to zero by \eqref{app-res:hadamard-division}.
+\begin{proof}
+At each \(X\) put \(s=1+|X|\). Use the stage tube \(\mathcal T_X\) of
+\cref{app-res:adjoint-lemma} and the graph interval
+\(I_X=[X-as,X+as]\), with a fixed small \(a>0\), for both data.
+At the outer bridge endpoint the selected graph continues on its
+collar to \(\varsigma X=2\delta/r\); there the collar bounds are
+polynomial in \(s\) since \(r^{-1}\le C s\).
+At zero use the exact continuation to \(\varsigma X=-\ell_{\rm ev}\)
+from \cref{def:enhanced-selection}. Even at that endpoint the horizontal
+flow rate is \(1/2+O(r)\) by \cref{app-res:datum-jet} on bounded \(X\).
+The spatial flow equation therefore continues the same graph a further
+uniform short distance. On this bounded interval the equation for \(w\)
+in \cref{app-res:datum-jet} has forcing \(O(r^2)\), and its
+\(L\)-derivative has forcing \(O(r)\). Integration from the endpoint
+and spatial differentiation preserve those jet orders. The two endpoint
+margins permit a common \(a\).
+For the field--graph pairs
+\[
+ \mathcal D_t=\mathcal D_0
+  +t(\mathcal D_{r,\varsigma,L}-\mathcal D_0),
+ \qquad 0\le t\le1,
+\]
+the interpolated graph inputs lie in the inner tube by \cref{app-res:datum-jet}.
+Their shifted inputs, stages and outputs stay strictly inside the larger
+tube. Their horizontal displacement is at most \(C|\sigma|s^2<as\)
+by \eqref{app-res:stage-small-quantity} after reducing \(h_0\).
+Thus every graph evaluation lies in \(I_X\). In
+unscaled normalized variables, all these tubes lie in one fixed set
+\(\Omega\Subset\Omega^+\).  Thus the stage margins remain uniform as
+\(\abs X\) grows to \(O(r^{-1})\).
+
+For a field and graph variation \((B,b)\) use the product norm, with
+\((\xi,v)\) the tube coordinates and \(D_s=\operatorname{diag}(s,s^2)\),
+\[
+ \max_{i+j\le5}s^{i+2j}
+ \|D_s^{-1}\partial_\xi^i\partial_v^j B\|_{\infty,\mathcal T_X}
+ +\max_{0\le i\le5}s^{i-2}\|b^{(i)}\|_{\infty,I_X}.
+\]
+These are the ordinary \(C^5\) norms in coordinates scaled by \(s,s^2\).
+On \(I_X\) the spatial weights are comparable to \(s\), so the jets of
+\cref{app-res:datum-jet} retain polynomial majorants in this norm.
+The bounded inverse stage Jacobian and the chain rule at the graph
+output give five step derivatives and the mixed bounds
+\begin{equation}
+ \label{app-res:ambient-derivative-bounds}
+ \begin{aligned}
+  \norm{D_{\mathcal D}\partial_\sigma^4\mathfrak E}&\le P(X),\\
+  \norm{D_{\mathcal D}\partial_\sigma^3\mathfrak E}
+  +\norm{D_{\mathcal D}^2\partial_\sigma^3\mathfrak E}&\le P(X).
+ \end{aligned}
+\end{equation}
+Only derivatives of \(\mathcal V\) and \(Y\) through order five occur.
+
+Both endpoint data \(\mathcal D_0\) and
+\(\mathcal D_{r,\varsigma,L}\) pair a vector field with one of its
+flow-invariant graphs.  At either endpoint, consistency and the two
+classical order conditions give
+\begin{equation}
+ \label{app-res:triple-zero}
+ \partial_\sigma^j\mathfrak E_\vartheta(0;\mathcal D)(X)=0,
+ \qquad j=0,1,2.
+\end{equation}
+Applying \eqref{app-res:hadamard-division} at those two endpoints
+expresses the difference of their quotients as an integral. We use
+the interpolating data \(\mathcal D_t\) to estimate the difference
+of the integrands.
+
+Define the centred quotient
+\[
+ \widetilde{\mathcal Q}(r,\sigma,X)
+ =\frac{\mathfrak E_\vartheta
+       (\sigma;\mathcal D_{r,\varsigma,L})(X)
+       -\mathfrak E_\vartheta(\sigma;\mathcal D_0)(X)}{\sigma^3}.
+\]
+Integrating \eqref{app-res:ambient-derivative-bounds} first in the datum
+and then in the step gives
+\begin{equation}
+ \label{app-res:centered-step-bound}
+ \widetilde{\mathcal Q}(r,\sigma,X)
+ -\widetilde{\mathcal Q}(r,0,X)
+ =\ord(r\abs\sigma P(X)).
+\end{equation}
+Taylor expansion in the jet direction \(\dot{\mathcal D}=(\mathcal V_1,Y_1)\)
+at the canonical datum gives
+\begin{equation}
+ \label{app-res:centered-data-bound}
+ \widetilde{\mathcal Q}(r,0,X)
+ =\frac r{3!}D_{\mathcal D}\partial_\sigma^3\mathfrak E_\vartheta
+       (0;\mathcal D_0)(X)[\dot{\mathcal D}]+\ord(r^2P(X)).
+\end{equation}
+The displayed coefficient is \(Q_{10}\) by
+\cref{app-res:Q10-coefficient}.  Finally,
+\cref{app-res:canonical-residual} gives
+\begin{equation}
+ \label{app-res:canonical-divided}
+ \frac{\mathfrak E_\vartheta(\sigma;\mathcal D_0)(X)}{\sigma^3}
+ =\sigma\gamma_\vartheta\left(X^2-\frac14\right)
+  +\ord(\sigma^2P(X)).
+\end{equation}
+Adding \cref{app-res:centered-step-bound,app-res:centered-data-bound,app-res:canonical-divided}
+gives \eqref{eq:exact-residual} before orientation. At fixed \(X,\sigma\),
+\(\partial_L\mathcal D_{r,\varsigma,L}=O(rP(X))\) by \cref{app-res:datum-jet}.
+The first datum derivative of the integrand in \eqref{app-res:hadamard-division}
+is bounded by \eqref{app-res:ambient-derivative-bounds}. Since the two
+leading polynomials are independent of \(L\), the derivative of the
+divided remainder is \(O(rP(X))\) throughout the response window.
+
+At fixed \(r\) write \(Q(\sigma,X,L)=
+\mathfrak E_\vartheta(\sigma;\mathcal D_{r,\varsigma,L})(X)/\sigma^3\)
+in signed coordinates. Differentiation under
+\eqref{app-res:hadamard-division} bounds \(Q_X\), \(Q_{XX}\), \(Q_{XL}\), \(Q_{\sigma}\),
+\(Q_{\sigma X}\), and \(Q_{\sigma L}\) on the compact evaluation domain. The integrand
+already uses three step derivatives; each further step or base derivative
+uses at most one additional state derivative. Thus at most five spatial
+derivatives and one explicit parameter derivative of the graph occur,
+covered by the enhanced bounds. Along moving sources \(z,\xi\) with
+\(\xi-z=O_{C_L^1,r}(H)\) and \(z'=O_r(1)\), the mean-value formula first
+in step and then in space gives
+\(\mathcal Q_\varsigma(r,H,\xi,L)-\mathcal Q_\varsigma(r,0,z,L)
+=O_{C_L^1,r}(H)\) in the outward abscissa.
+\end{proof}
+
+For \(\vartheta=\vartheta_\varsigma,\ \widehat H=-\varsigma H\) in
+\eqref{app-geom:oriented-branches}, \eqref{app-res:adjoint-algebra} gives
+\(\widehat H\gamma_\vartheta=H\gamma_\theta\). Thus the bracket of
+\eqref{eq:exact-residual} has the same two displayed leading terms on
+both wings in \(z\); each actual graph has its own remainder and the
+signed prefactor is \(-\varsigma H^3\).

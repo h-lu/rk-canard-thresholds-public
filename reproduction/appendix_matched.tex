@@ -1,0 +1,506 @@
+\section{Construction of fold-matched invariant continuations}
+\label{app:matched}
+
+A change in incident flow data gives distinct thresholds in
+\cref{prop:pairing-necessary}. A common collar completion supplies the
+\(H^2\)-scaled datum for \cref{prop:matched-existence} and part \textup{(ii)} of \cref{thm:displacement}.
+
+\subsection{Independently chosen thresholds at fixed radius}
+\label{app:matched-no-go}
+
+A perturbation smaller than every power of the fold radius can still
+separate two thresholds when the radius is held fixed.
+\begin{proposition}[Independent selections can give distinct flow thresholds at fixed radius]
+\label{prop:pairing-necessary}
+The collection of normalized analytic fold data contains a datum \(J_0\)
+with the following property.  For every sufficiently small fixed \(r>0\),
+there are two
+admissible flow continuations whose local threshold roots satisfy
+
+\[
+ \lambda_{\fl}^{0}(r)\ne \lambda_{\fl}^{1}(r).
+\]
+
+Fix a compact order-two Runge--Kutta family, one of its
+methods \(\theta\), and any admissible family of actual-map continuations.
+Then the two quotients
+
+\begin{equation}
+ \frac{\lambda_{\rk,\theta}(r,h)-\lambda_{\fl}^{i}(r)}{h^2},
+ \qquad i=0,1,
+ \label{eq:unpaired-step-first}
+\end{equation}
+
+cannot both have finite limits as \(h\downarrow0\).  Consequently no
+fixed-\(r\), relative \(h^2\) law can hold uniformly over independently
+chosen flow and map continuations.
+\end{proposition}
+
+\begin{proof}
+For \(\dot x=x^2-y,\ \dot y=r^2(x-r^2L)\), take the reference
+attracting graph \(m_0\) on \([x_o,0]\), \(x_o=-2\delta\).
+Choose a larger uniform selection bound and slightly smaller collar
+so its drift, tube and jet inequalities have strict margins. Set
+\(q_0=x^2-m_0\), with \(c_dr^2\le q_0\le C_dr^2\). For fixed
+small \(\zeta\ne0\) prescribe \(m_\zeta(x_o,L)=m_0(x_o,L)+\zeta\rho(r)\),
+\(\rho(r)=e^{-1/r^4}\). Use the scalar flow equation on the whole
+attracting side and keep the repelling side fixed.
+For \(d=m_\zeta-m_0\), as long as \(|d|\le c_dr^2/2\), its exact secant is
+\begin{equation}\label{eq:no-go-difference-formula}
+ d(x,L)=\zeta\rho(r)\exp\!\int_{x_o}^x A_\zeta(s,L)\,\dd s,\qquad
+ A_\zeta=\frac{r^2(x-r^2L)}{(q_0-d)q_0}.
+\end{equation}
+The positive part of \(A_\zeta\) is supported on \(x>r^2 L\),
+of length \(O(r^2)\) within \([x_o,0]\). There \(|x-r^2L|=O(r^2)\)
+and the denominator is bounded below by \(c_d^2r^4/2\).
+Thus \(\int (A_\zeta)_+\le C\). This bounds \(|d|\) by \(C|\zeta|\rho(r)\),
+closes the bootstrap and continues the perturbed graph to zero.
+
+For the derivatives write \(d_x=F(x,L,d)=A_\zeta d\), viewing
+\(q_\zeta=q_0-d\) as a function of the independent input \(d\).
+The coefficient in the equation for \(d_L\) or \(d_{LL}\) is
+\(F_d=r^2(x-r^2L)/(q_0-d)^2\). Its positive integral on any subinterval
+is bounded by the same positive-part estimate.
+At fixed \(d\), \(F_L\) and \(F_{LL}\) vanish at \(d=0\), and on the
+bootstrap tube their magnitudes are bounded by \(Cr^{-m}|d|\).
+All partials used for \(i\le4,\ j\le2\) cost at most a fixed power of \(r^{-1}\),
+since \(q_0-d\ge c_dr^2/2\) and the reference jets are bounded at the
+orders in \eqref{eq:main-selection-bounds}. The inlet perturbation is
+constant in \(L\). Variation of constants first for \(d_L\), then for
+\(d_{LL}\) with forcing \(F_{LL}+2F_{Ld}d_L+F_{dd}d_L^2\), preserves
+the factor \(\rho(r)\). Successive spatial differentiations of the
+equation now give
+\begin{equation}
+ \sup_{[x_o,0]\times\Lambda}
+ \abs{\partial_x^i\partial_L^j(m_\zeta-m_0)}
+ \le C_{ij}r^{-N_{ij}}\rho(r),
+ \qquad 0\le i\le4,\quad0\le j\le2.
+ \label{eq:no-go-selection-perturbation}
+\end{equation}
+After reducing \(r_0\), the superalgebraic perturbation preserves the
+strict collar, bridge and directed-drift bounds on the full interval.
+
+The section perturbation is nonzero by \eqref{eq:no-go-difference-formula}.
+By \eqref{eq:no-go-selection-perturbation} it is smaller in \(C^1_L\)
+than the endpoint and slope margins of the flow splitting in
+\eqref{eq:flow-splitting-profile}. The perturbed splitting therefore
+has a simple zero in the same window, but not at the original root.
+The quotient comparison \eqref{eq:independent-quotient-gap} completes
+the proof.
+\end{proof}
+
+\subsection{A common completion on the normally hyperbolic collars}
+\label{app:matched-construction}
+
+Use the divided variables \eqref{app-geom:divided-coordinate} and the
+oriented branches \eqref{app-geom:oriented-branches}. Regard each collar
+as a proper arc of a circle \(\mathbb T_q\). Fix a bounded open
+interval \(\mathcal I_L^+\) with \(\Lambda\Subset\mathcal I_L^+\) in the
+coefficient domain. At each fixed \(\nu\), the strong and weak spaces
+on \(\mathbb T_q\times\overline{\mathcal I_L^+}\) are respectively
+\(\mathcal X_q^+=C^7_{(x,L)}\) and \(\mathcal X_q=C^4_{(x,L)}\), in total
+derivative order. These control \(C_x^5C_L^2\) and \(C_x^3C_L^1\)
+under translations of the inverse base point.
+
+\begin{proposition}[Existence of fold-matched actual rules]
+\label{prop:matched-existence}
+For every compact normalized fold class \(\Gclass\) and every compact
+order-two Runge--Kutta family \(\ThetaRK\), there are constants
+\(r_0,h_0>0\) and a fixed common-completion convention. Its invariant
+graphs restricted to the unscaled normalized collars and continued on
+the fold bridges form a uniformly second-order fold-matched rule
+\(\mathfrak p\). Its flow graphs are
+invariant under the actual flow, and its map graphs are invariant under the
+actual Runge--Kutta map and its contained local inverse.  The collar buffers,
+cutoffs, and extension operators are fixed uniformly over \(\Gclass\) and
+\(\ThetaRK\) and are independent of \(r,h\) and of the individual tableau.
+The completed vector field still depends on \(J\) and \(r\), while the
+completed numerical dynamics depends on \(h\) and \(\theta\) through the
+actual Runge--Kutta map being extended.
+\end{proposition}
+
+To prove this existence assertion we specify the common extension and estimate its graph transform.
+\begin{definition}[Common collar completion]\label{def:common-completion}
+Embed each collar as a proper arc of a circle \(\mathbb T_q\).
+On a fixed strip choose buffers \(\mathcal U_0\Subset\mathcal U_1\)
+and base cutoffs with \(\chi_0=1\) on \(\mathcal U_0\),
+\(\operatorname{supp}\chi_0\Subset\{\chi_1=1\}\), and
+\(\chi_1=1\) on the field buffer \(\mathcal U_1\).
+Extend the oriented field periodically, agreeing on \(\mathcal U_1\),
+with sign-preserving exterior speed, inward strip boundaries and
+bounded mixed derivatives through order 17 in \((x,L,v,\nu)\) up to
+\(\nu=0\). Extend the original RK-minus-flow step linearly, agreeing on
+\(\mathcal U_0\) and anchoring its normal component on the completed flow
+graph. All cutoffs, buffers and extension operators are fixed for the fold
+and tableau classes independently of \(J,r,h,\theta\).
+\end{definition}
+
+For the completion in \cref{prop:matched-existence}, take the compact
+collar and a short continuation past its inner end inside \(\mathcal U_0\).
+The collar is a fixed positive distance from the fold. Normal hyperbolicity
+therefore persists on a uniform enlargement for the compact fold class.
+Take the closure of the overlap inside that enlargement and
+\(\operatorname{supp}\chi_0\Subset\mathcal U_1\).
+With this fixed buffer the \(O(h\nu)\) base motions of the stages and
+of the time step stay inside the field agreement region.
+Use \(\chi_1\) to interpolate the local
+base speed with a smooth exterior speed of the same sign.
+Blend the local normal derivative with \(-3\kappa\)
+where that derivative is \(\le-3\kappa\); integrate from a fixed
+strip level \(v_*\) with a periodic reference value \(\beta_q(w)\):
+\begin{equation}\label{eq:completion-normal-extension}
+ \widetilde B_q(w,v)=\beta_q(w)+\int_{v_*}^{v}
+ \partial_v\widetilde B_q(w,s)\,\dd s,\qquad
+ \partial_v\widetilde B_q\le-2\kappa .
+\end{equation}
+Use the local value on the field buffer. Choose the exterior reference
+value so that \(\widetilde B_q>0\) on the lower strip boundary and
+\(\widetilde B_q<0\) on the upper one. For this construction use the
+same cutoffs, exterior functions and integral on a small signed interval
+in \(\nu\). The local divided coefficients extend analytically through
+zero by \eqref{app-geom:divided-flow}; the strict normal and boundary
+margins persist uniformly there. The resulting field is
+\((\nu\widetilde A_q,\widetilde B_q)\).
+For each fixed input height \(v\) and frozen parameters, the base
+component \(x\mapsto T(x,v)\) of a small time map is a circle
+diffeomorphism: it has degree one and \(T_x=1+O(h\nu)>0\). Lift the
+circle periodically and add the frozen coordinate \(\lambda_*=\nu/\nu_*\)
+to \((x,L)\). Smooth bounded saturations equal to the identity on the
+required intervals extend these parameters to the whole base. Take
+\(\nu=\nu_*s(\lambda_*)\) with the range inside the signed interval,
+\(s\) the identity on \([0,1]\), and \(\nu_*>0\) small. Then all base-increment
+derivatives cost \(O(h\nu_*)\), normal-increment derivatives \(O(h)\),
+and the normal contraction is \(1-\kappa h\). Take
+\(16 C_*\nu_*<\kappa/2\) in \cref{lem:collar-jets}, using the
+17 derivatives of the flow time map. Uniqueness under translation and
+under the commuting flow gives a periodic flow graph \(S_{\fl,q}\)
+independent of \(h,\theta\), with total order 16 in the augmented base.
+Differentiating in \(\nu\) costs only the fixed factor \(1/\nu_*\).
+
+Form the original RK step in the affine \((x,y)\) coordinates before
+conjugation. Write \(D^{\rm loc}=P^{\rm orig}-F^{\rm loc}\) for the
+step difference in divided-height coordinates. A fixed bounded base extension
+with cutoff \(\chi_0\), denoted \(\mathcal E\), extends the base component
+directly. For the normal component use
+\begin{equation}
+ \widetilde D_v(w,v)
+ =\mathcal E\!\left[D_v^{\rm loc}(\,\cdot\,,S_{\fl,q})\right](w)
+  +\int_{S_{\fl,q}(w)}^{v}
+     \mathcal E[\partial_vD_v^{\rm loc}](w,s)\,\dd s.
+ \label{eq:completion-defect-extension}
+\end{equation}
+
+The operator \(\mathcal E\) is fixed. For each \(J,\nu\) the normal extension
+is linear in the defect at the chosen anchor graph \(S_{\fl,q}\). The chosen support lies inside the field buffer, so at
+\(\nu=0\) each sampled equilibrium is fixed by both local steps.
+Adding the extended defect to the completed time map gives
+\begin{equation}\label{eq:completion-original-agreement}
+ \widetilde P=\widetilde F_h+\widetilde D=P^{\rm orig}
+ \quad\text{on }\mathcal U_0 .
+\end{equation}
+The divided stages \eqref{app-geom:divided-stage-system} and
+\eqref{app-geom:stage-phi-division} are smooth across \(\nu=0\) to
+each required order. The normal defect is \(O_{C^1}(h^3)\), its base
+component carries \(h\nu\), and the strip and diffeomorphism margins
+persist for small steps. In state and the smooth parameters
+\((x,L,v,\nu,h)\) the defect extension has 15 bounded derivatives;
+\(\theta\) indexes uniform bounds. Applying \cref{lem:collar-jets} with
+\(m=12,\ \omega=\nu_*\) gives the periodic numerical graph with uniform
+jets in \((x,L,\lambda_*)\) for \(h>0\). At \(h=0\) define
+\(S_{\rk,q}|_{h=0}=S_{\fl,q}\). Derivatives on the separate face
+\(\nu=0\) use its admitted side.
+
+\begin{lemma}[Normalized graph resolvent]
+\label{lem:completion-resolvent}
+There are \(r_0,h_0,C,\kappa_0>0\), uniform in
+\(J\in\Gclass\), \(\theta\in\ThetaRK\), the two sides,
+\(0\le\nu\le r_0^2\), and \(0<h\le h_0\), with the following properties.
+
+Let \(\mathfrak G_{q,h,\theta}\) be the target-aligned graph transform of
+\(\widetilde P_{q,h,\theta}\).  On the completed flow graph,
+
+\begin{equation}
+ \mathfrak G_{q,h,\theta}(S_{\fl,q})-S_{\fl,q}
+ =h^3\nu\{R_{q,3}+hR_{q,4}(h)\},
+\qquad
+ \norm{R_{q,3}}_{\mathcal X_q^+}
+ +\norm{R_{q,4}(h)}_{\mathcal X_q}\le C .
+\label{eq:completion-divided-defect}
+\end{equation}
+
+For \(s_t=S_{\fl,q}+t(S_{\rk,q}-S_{\fl,q})\) take the secant operator
+\(\mathscr W_{q,h}U=\int_0^1D\mathfrak G_{q,h,\theta}(s_t)[U]\,dt\)
+as given explicitly by \eqref{eq:completion-secant-jet}. In a uniformly
+equivalent \(C^4\) norm weighting higher derivatives less, one has
+
+\begin{equation}
+ \norm{\mathscr W_{q,h}}_{\mathcal X_q\to\mathcal X_q}
+ \le1-\kappa_0h .
+\label{eq:completion-secant-gap}
+\end{equation}
+
+Set
+
+\[
+ \mathscr L_{q,r,h}=h^{-1}(I-\mathscr W_{q,h}).
+\]
+
+There is a continuous normal graph operator
+\(\mathscr L_{q,r}:\mathcal X_q^+\to\mathcal X_q\) such that
+
+\begin{equation}
+ \mathscr L_{q,r}U_{q,2}=R_{q,3}
+\label{eq:completion-continuous-resolvent}
+\end{equation}
+
+has a unique bounded solution \(U_{q,2}\in\mathcal X_q^+\), and
+
+\begin{equation}
+ \norm{\mathscr L_{q,r,h}^{-1}}_{\mathcal X_q\to\mathcal X_q}
+ +\norm{U_{q,2}}_{\mathcal X_q^+}\le C,
+ \qquad
+ \norm{(\mathscr L_{q,r,h}-\mathscr L_{q,r})U_{q,2}}_{\mathcal X_q}
+ \le Ch .
+\label{eq:completion-resolvent-bounds}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The stage division just used also applies to the time map by its divided
+differential equation. For the target alignment, interpolate between the
+two completed steps \(P_t=F+t\mathcal D=(T_t,V_t)\), and solve
+\(T_t(\sigma_t,S_{\fl,q}(\sigma_t))=w\). If \(A_t,B_t\) are the
+total base derivatives of \(T_t,V_t\) along the graph, then
+\(A_t=I+O(h\nu)\) and \(\partial_t\sigma_t=-A_t^{-1}\mathcal D^b\).
+The fixed-target normal difference is therefore
+\begin{equation}
+ \mathfrak G_{P}(S_{\fl,q})-
+ \mathfrak G_{F}(S_{\fl,q})
+ =\int_0^1
+ \left\{\mathcal D^n-B_tA_t^{-1}\mathcal D^b\right\}
+ (\sigma_t,S_{\fl,q}(\sigma_t))\,\dd t .
+ \label{eq:completion-target-aligned-factor}
+\end{equation}
+No division by \(h\) or \(\nu\) occurs.  The bounded linear
+extension \eqref{eq:completion-defect-extension} and target alignment
+therefore preserve every common scalar factor of \(\mathcal D\).
+
+Order two makes the time-\(h\) flow and Runge--Kutta branches agree through
+their
+second \(h\)-derivatives. Thus the vector step difference on
+\(S_{\fl,q}\) is divisible by \(h^3\); by
+\eqref{eq:completion-target-aligned-factor} the scalar graph difference
+is \(h^3\mathcal A_q(\nu,h)\). At \(\nu=0\) the base is fixed and the flow
+graph consists of equilibria of the normal equation. On
+\(\operatorname{supp}\chi_0\) these are also local equilibria, so the
+local defect vanishes there. Its anchored extension
+\eqref{eq:completion-defect-extension} therefore vanishes on the entire
+graph. Hence
+\(\mathcal A_q(0,h)=0\).  Hadamard division first in \(\nu\) and then in
+\(h\) gives the explicit representation
+\begin{equation}
+ \begin{aligned}
+ \mathcal A_q(\nu,h)
+ &=\nu\int_0^1\partial_\nu\mathcal A_q(t\nu,h)\,\dd t,\\
+ R_{q,3}
+ &=\int_0^1\partial_\nu\mathcal A_q(t\nu,0)\,\dd t,\\
+ R_{q,4}(h)
+ &=\int_0^1\!\int_0^1
+   \partial_h\partial_\nu\mathcal A_q(t\nu,sh)\,\dd s\,\dd t.
+ \end{aligned}
+ \label{eq:completion-two-hadamard-divisions}
+\end{equation}
+For the strong estimate, differentiating the aligned output through
+seven base derivatives, one \(\nu\)-derivative and three \(h\)-derivatives
+costs total order 11. Even using four \(h\)-derivatives for the integral
+remainder costs only 12. The inverse-base equation has a uniformly
+invertible Jacobian. Composition, its implicit differentiation, and the
+one normal derivative used in the extension are covered by the 16 flow-graph and 15 completed-map derivatives above. In particular both coefficients in
+\eqref{eq:completion-two-hadamard-divisions} are bounded in \(C^7\).
+This proves \eqref{eq:completion-divided-defect}.
+
+For the secant, interpolate the input graphs by
+\(s_t=S_{\fl,q}+t(S_{\rk,q}-S_{\fl,q})\). Let
+\(\sigma_t=(T(\cdot,s_t))^{-1}\) and
+\(m_t=[V_v-(D_w\mathfrak G_P(s_t)\circ T)T_v]\) on that graph
+for \(P=(T,V)=\widetilde P_{q,h,\theta}\). Differentiation at fixed
+output gives the exact operator
+\begin{equation}
+ \mathscr W_{q,h}U=\int_0^1(m_t U)\circ\sigma_t\,\dd t .
+ \label{eq:completion-secant-jet}
+\end{equation}
+The block estimates give \(|m_t|\le1-\kappa' h\) and
+\(\|D\sigma_t\|\le1+Ch\nu\). Higher derivatives of \(\sigma_t\)
+are \(O(h\nu)\), and positive-order derivatives of \(m_t\) are \(O(h)\)
+through the orders used here. Hence on the tensor of total order \(j\)
+the principal term has norm at most
+\((1-\kappa'h)(1+Ch\nu)^j\); all lower-order couplings are \(O(h)\).
+For \(j\le5\) reduce \(\nu_*\) once and weight successively higher
+orders less to absorb those couplings. This gives the contraction
+\eqref{eq:completion-secant-gap} in \(C^4\) and also in \(C^5\).
+Secant subtraction and the \(C^5\) defect bound give
+\[
+ \|S_{\rk,q}-S_{\fl,q}\|_{C^5}\le Ch^2\nu .
+\]
+
+The first variation of the continuous
+graph equation defines
+
+\begin{equation}
+\begin{split}
+ \mathscr L_{q,r}U={}&
+ \nu\widetilde A_q(w,S_{\fl,q})\mathbin{\cdot}D_wU\\
+ &+\{\nu D_wS_{\fl,q}\mathbin{\cdot}
+       \partial_v\widetilde A_q(w,S_{\fl,q})
+       -\partial_v\widetilde B_q(w,S_{\fl,q})\}U .
+\end{split}
+\label{eq:completion-continuous-operator}
+\end{equation}
+
+Put
+\begin{equation}
+ b_q(w)=\nu\widetilde A_q(w,S_{\fl,q}(w)),\qquad
+ c_q(w)=\nu D_wS_{\fl,q}\mathbin{\cdot}
+           \partial_v\widetilde A_q-\partial_v\widetilde B_q.
+ \label{eq:completion-characteristic-coefficients}
+\end{equation}
+After reducing \(r_0\), \(c_q\ge\kappa\).  If \(\varphi_t\) is the
+completed base flow generated by \(b_q\), the bounded periodic solution of
+\(\mathscr L_{q,r}U=R\) is
+\begin{equation}
+ U(w)=\int_0^\infty
+ \exp\left\{-\int_0^t c_q(\varphi_{-s}w)\,\dd s\right\}
+ R(\varphi_{-t}w)\,\dd t.
+ \label{eq:completion-continuous-inverse}
+\end{equation}
+The integral converges at rate \(\eexp^{-\kappa t}\), including when
+\(\nu=0\), where it reduces to pointwise division by
+\(-\partial_v\widetilde B_q\).  It is the only bounded periodic solution:
+the difference of two solutions has normal multiplier at most
+\(\eexp^{-\kappa t}\) around successive periods.  Differentiating
+\eqref{eq:completion-continuous-inverse} through total order seven in
+\(\mathcal X_q^+\) gives bounds of the form
+\(P(t)\eexp^{C\nu t}\).  Reducing \(r_0\) so that
+\(C\nu\le\kappa/2\) makes them integrable against the normal factor
+\(\eexp^{-\kappa t}\).  Hence
+\begin{equation}
+ \norm{\mathscr L_{q,r}^{-1}R}_{\mathcal X_q^+}
+ \le C\norm R_{\mathcal X_q^+},
+ \label{eq:completion-continuous-inverse-bound}
+\end{equation}
+uniformly down to \(\nu=0\).  This proves existence, uniqueness, and the
+strong periodic bound for \(U_{q,2}\).
+
+It remains to compare the discrete difference quotient with
+\eqref{eq:completion-continuous-operator}.  First use the time-\(h\) map of
+the completed flow and linearize its target-aligned graph transform at
+\(S_{\fl,q}\).  It has the scalar transport form
+\begin{equation}
+ \mathscr W^f_{q,h}U(w)=\omega_h(w)U(\sigma_h(w)),
+ \quad
+ \begin{cases}
+  \sigma_h(w)=w-hb_q(w)+h^2a_h(w),\\
+  \omega_h(w)=1-hc_q(w)+h^2c_h(w),
+ \end{cases}
+ \label{eq:completion-flow-linearization}
+\end{equation}
+where \(a_h,c_h\), with the derivatives required in the weak norm, are
+uniformly bounded.  Taylor's formula with integral remainder gives
+\begin{equation}
+ \left\|
+ h^{-1}(I-\mathscr W^f_{q,h})U-\mathscr L_{q,r}U
+ \right\|_{\mathcal X_q}
+ \le Ch\norm U_{\mathcal X_q^+}.
+ \label{eq:completion-flow-strong-weak}
+\end{equation}
+Four base derivatives of the translated Taylor remainder use at most
+six derivatives of \(U\). For the linearized graph operators on
+\(S_{\fl,q}\), the \(O(h^3)\) difference of the two maps also gives
+\(O(h^3)\) differences of their scalar factors and inverse sources in
+\(C^4\), by the inverse equation. Translating \(U\) between these
+sources costs at most \(C h^3\|U\|_{C^5}\).
+In \eqref{eq:completion-secant-jet}, changing \(S_{\fl,q}\) to \(s_t\)
+changes the inverse source by \(O_{C^4}(h\nu\|s_t-S_{\fl,q}\|_{C^4})\).
+It changes \(m_t\circ\sigma_t\) by \(O_{C^4}(h\|s_t-S_{\fl,q}\|_{C^5})\):
+the output slope is multiplied by \(T_v=O(h\nu)\), and the
+state-dependent part of \(V_v\) is \(O(h)\).
+Thus the divided secant correction on a smooth \(U\) costs at most
+\begin{equation}
+ C\|S_{\rk,q}-S_{\fl,q}\|_{C^5}\|U\|_{C^5}
+ \le Ch^2\nu\|U\|_{C^5}.
+ \label{eq:completion-secant-linear-cost}
+\end{equation}
+Combining these two terms with
+\eqref{eq:completion-flow-strong-weak} proves, for
+\(U\in\mathcal X_q^+\),
+
+\begin{equation}
+ \norm{(\mathscr L_{q,r,h}-\mathscr L_{q,r})U}_{\mathcal X_q}
+ \le Ch\norm U_{\mathcal X_q^+}.
+\label{eq:completion-strong-weak}
+\end{equation}
+
+Finally,
+\eqref{eq:completion-secant-gap} gives
+
+\[
+ \norm{\mathscr L_{q,r,h}^{-1}}
+ =h\norm{(I-\mathscr W_{q,h})^{-1}}
+ \le\kappa_0^{-1}.
+\]
+
+Applying \eqref{eq:completion-strong-weak} to \(U_{q,2}\) completes
+\eqref{eq:completion-resolvent-bounds}.
+
+At \(\nu=0\) both graphs coincide by uniqueness. For positive \(h,\nu\)
+the secant equation and \eqref{eq:completion-resolvent-bounds} now give
+\begin{equation}\label{eq:completion-matching-expansion}
+ \|S_{\rk,q}-S_{\fl,q}-h^2\nu U_{q,2}\|_{C_x^3C_L^1}\le Ch^3\nu .
+\end{equation}
+Indeed, applying \(h^{-1}(I-\mathscr W)\) to
+\((S_{\rk,q}-S_{\fl,q})/(h^2\nu)-U_{q,2}\) gives an
+\(O_{\mathcal X_q}(h)\) right-hand side; \(C^4\) controls the matching norm.
+The field and step agree with the physical branches on the buffer, including
+the contained inverse. Seven flow base jets suffice for the bridge
+propagation and one-sided evaluation extension of \cref{app-geom:construction}.
+Together with \eqref{eq:completion-matching-expansion} this gives
+the matched rule of \cref{prop:matched-existence}.
+\end{proof}
+
+\subsection{The selected graphs for the van der Pol figure}\label{app:vdp-completion}
+For \cref{fig:vdp-invariant-graph-thresholds} use the common completion
+of \cref{prop:matched-existence}. On each circle \(\xi\in\R/(2\mathbb Z)\)
+set \(u=\iota_q\xi\), \(\iota_{\att}=1,\ \iota_{\rep}=-1\), and
+\(v=\phi(u)+\eps V\). Dots below denote derivatives in the inward time \(t_{\rm or}=\iota_q t\). On the collar \(I=[-1/2,-1/8]\) and its completion,
+the completed oriented field is
+\begin{equation}
+ \label{eq:vdp-numerical-completion}
+ \begin{aligned}
+  \dot\xi&=\eps\widetilde A, & \widetilde A&=-V,\\
+  \dot V&=\widetilde B_q,
+  & \widetilde B_q
+   &=\chi(\xi)\{\xi-\iota_q\eps L
+        +(2\xi-\iota_q\xi^2)V\}\\
+  &&&\quad-\frac{1-\chi(\xi)}2\left(V+\frac35\right).
+ \end{aligned}
+\end{equation}
+Both cutoffs use \(s(t)=e^{-1/t}/(e^{-1/t}+e^{-1/(1-t)})\) on
+\((0,1)\), extended by zero on the left and one on the right.
+For support \([a,d]\) and plateau \([b,c]\) the periodic weight is
+\(s((\xi-a)/(b-a))s((d-\xi)/(d-c))\) on the fundamental interval.
+For \(\chi\) use \((a,b,c,d)=(-.625,-.55,-.09,-.0625)\).
+On the strip \(-6/5\le V\le-1/5\), its base drift has one sign,
+\(\partial_V\widetilde B_q\le-31/256\), and both normal boundaries point
+inward at the parameters of \cref{fig:vdp-invariant-graph-thresholds}.  If \(\widetilde F_h\) denotes the
+time-\(h\) map of \eqref{eq:vdp-numerical-completion}, we complete the
+numerical map by
+\[
+ \widetilde P_{\rho,h}
+ =\widetilde F_h+\zeta(\xi)
+       \{P_{\rho,h}^{\loc}-F_h^{\loc}\},
+\]
+where \(\zeta\) has support \([-.54,-.10]\), plateau \(I\), and
+\(P_{\rho,h}^{\loc}\) is formed first in the original affine variables.
+The repelling branch uses the contained inverse.  Thus the completed map
+equals the corresponding signed actual Runge--Kutta branch throughout the
+local collar.

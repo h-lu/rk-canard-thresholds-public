@@ -1,0 +1,153 @@
+\section{Examples and interpretation}\label{sec:applications}
+At the right van der Pol fold, \cref{cor:physical-threshold} gives
+the sign of the leading threshold displacement. The coefficient of this
+leading term vanishes for a member of the two-stage family below.
+
+\subsection{The right fold of van der Pol}
+
+Consider the fast-time van der Pol system
+\begin{equation}
+ \label{eq:vdp-physical-system}
+ \dot x=y-\frac{x^3}{3}+x,
+ \qquad
+ \dot y=\eps(a-x).
+\end{equation}
+The affine coordinates
+\begin{equation}
+ \label{eq:vdp-physical-affine-map}
+ u=1-x,
+ \qquad v=y+\frac23,
+ \qquad \mu=1-a
+\end{equation}
+preserve fast time and put the right fold into the already normalized form
+\begin{equation}
+ \label{eq:vdp-normalized-fold}
+ \dot u=u^2-v-\frac13u^3,
+ \qquad
+ \dot v=\eps(u-\mu).
+\end{equation}
+Here \(\mathcal T=-2\), \(\mathcal X=-1/6\), and hence the physical
+coefficient for \(\mu\) is \(\beta_\theta/8\).  Reversing the parameter
+through \(a=1-\mu\) gives the following specialization.
+
+\begin{corollary}[Local van der Pol threshold]
+ \label{cor:vdp}
+For every method in a fixed compact order-two Runge--Kutta family and every
+admissible pair of actual local continuations, the selected right-fold
+thresholds satisfy
+\begin{equation}
+ \label{eq:vdp-threshold-law}
+ a_{\rk,\theta}^{\loc,\sigma_m}
+ -a_{\fl}^{\loc,\sigma_f}
+ =-\frac{\beta_\theta}{8}h^2\eps^2
+  +\ord(h^2\eps^{5/2})
+  +\ord\!\left(\eps^{-M/2}\eexp^{-c/\eps}\right).
+\end{equation}
+The shift divided by \(h^2\eps^2\) tends to \(-\beta_\theta/8\) on every
+positive power-law scale \(h=\eps^q\), \(q>0\).  For a fold-matched rule,
+all conclusions of
+part \textup{(ii)} of \cref{thm:displacement} hold as well; in particular, at each fixed
+sufficiently small \(\eps>0\), the difference between the actual
+numerical threshold and its paired flow threshold is \(O_\eps(h^2)\)
+as \(h\to0\).
+\end{corollary}
+
+For a numerical approximation to one fold-matched observable, consider the
+self-adjoint two-stage order-two family
+\begin{equation}
+ \label{eq:vdp-two-stage-family}
+ \Amat_\rho=
+ \begin{pmatrix}
+  \frac18+2\rho&\frac18-2\rho\\
+  \frac38+2\rho&\frac38-2\rho
+ \end{pmatrix},
+ \qquad
+ b=\frac12\binom11,
+ \qquad
+ \cvec=\binom{1/4}{3/4}.
+\end{equation}
+It has \(\beta_\rho=1/12-\rho\), so
+\begin{equation}
+ \label{eq:vdp-rho-coefficient}
+ \frac{a_{\rk,\rho}^{\loc,\sigma_m}
+       -a_{\fl}^{\loc,\sigma_f}}
+      {h^2\eps^2}
+ \longrightarrow \frac{12\rho-1}{96},
+ \qquad \eps\downarrow0,\quad h=\eps^q,\quad q>0,
+\end{equation}
+uniformly over the admissible selection labels \(\sigma_f,\sigma_m\).
+For \cref{fig:vdp-invariant-graph-thresholds} we use the periodic
+completion specified in \cref{app:vdp-completion}, with the actual branches
+on the physical collars and a contained inverse on the repelling side.
+A periodic cubic-spline graph transform approximates the four graphs.
+From \(0.20\le |u|\le0.25\), continue each to \(u=0\) by its local
+dynamics. Solve the flow splitting for \(L_{\fl}\) and the map splitting
+at \(L_{\fl}+h^2r^2Q\). Thus \(-Q=(a_{\rk}-a_\fl)/(h^2\eps^2)\).
+The companion source archive includes the readings in
+\path{common_completion_threshold_validation_data.csv}
+(SHA-256 begins \texttt{44fa550647c8ad95}) and the separate off-grid
+residual, slope, refinement and inverse-step diagnostics. Panel (a) gives numerical readings at the fixed
+step \(h=0.4\). The coefficient in \cref{cor:vdp} applies on the
+sufficiently small rectangle of part \textup{(ii)} of \cref{thm:displacement}.
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=0.96\textwidth]
+   {common_completion_threshold_validation.pdf}
+ \caption{Van der Pol thresholds from 1024 graph nodes. In (a) the
+ lines give \((12\rho-1)/96\) and the square markers coincide with
+ zero at this resolution. In (b), at \(r=.06\), the absolute displacements
+ divided by \(\eps^2\) for \(\rho=1/24,1/8\) overlap.}
+ \label{fig:vdp-invariant-graph-thresholds}
+\end{figure}
+
+\subsection{Threshold coefficients for standard methods}
+
+In the two third-order defect coordinates the normalized half-Gaussian
+mean of \(Q_{10}\) in \eqref{eq:Q10-projection} is
+\begin{equation}
+ \label{eq:rank-one-response}
+ (\alpha,\beta)
+ \longmapsto -\frac38\beta\,\XiJ(J).
+\end{equation}
+For \(\XiJ(J)\ne0\) its kernel is the bushy axis; for \(\XiJ(J)=0\) it vanishes identically.
+The last column of \cref{tab:standard-method-defects} multiplies
+\(\XiJ/(D+2)\) to give \(K_\theta\). The three explicit RK2 rows have the same chain
+defect and threshold coefficient, although their bushy defects differ.
+
+\begin{table}[!htbp]
+ \centering
+ \small
+ \caption{Order-three defects and the method multiplier in the leading
+ threshold coefficient.}
+ \label{tab:standard-method-defects}
+\begin{tabular}{lccc}
+ \toprule
+ Method&\(\alpha_\theta\)&\(\beta_\theta\)&\(-3\beta_\theta/4\)\\
+ \midrule
+ Explicit midpoint&\(-1/24\)&\(-1/6\)&\(1/8\)\\
+ Heun RK2&\(1/12\)&\(-1/6\)&\(1/8\)\\
+ Ralston RK2&\(0\)&\(-1/6\)&\(1/8\)\\
+ Kutta RK3&\(0\)&\(0\)&\(0\)\\
+ Classical RK4&\(0\)&\(0\)&\(0\)\\
+ Implicit midpoint&\(-1/24\)&\(1/12\)&\(-1/16\)\\
+ Trapezoidal rule&\(1/12\)&\(1/12\)&\(-1/16\)\\
+ Two-stage family, \(\rho=1/12\)&\(-1/96\)&\(0\)&\(0\)\\
+ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Observable-specific cancellation]
+ \label{cor:chain-cancellation}
+For every fold datum in the normalized class, the coefficient of
+\(h^2\eps^2\) vanishes whenever
+\begin{equation}
+ \label{eq:chain-condition}
+ b_\theta^T\Amat_\theta\cvec_\theta=\frac16.
+\end{equation}
+Condition \eqref{eq:chain-condition} is the chain-tree order condition.  It
+does not require the bushy-tree condition and is therefore strictly weaker
+than classical third order.  For a particular system, the same leading
+coefficient also vanishes when \(\XiJ(J)=0\).
+\end{corollary}
+The two-stage member at \(\rho=1/12\) is an order-two witness in \cref{tab:standard-method-defects}.
