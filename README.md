@@ -4,9 +4,11 @@
 
 [**Read the 54-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.0.0/fold-response-law-nonlinearity.pdf) ·
 [**Download the source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
-[**Replay Theorem B**](#replay-theorem-b)
+[**Replay Theorem B**](#replay-theorem-b) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24864706)
 
-The initial public manuscript and artifacts are pinned at [v1.0.0](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0).
+**Main results:** Theorem A identifies the leading shift of the local maximal-canard threshold for the specified Runge–Kutta families. Theorem B gives certified positive-step coincidences in a specified family, with an interval-arithmetic replay.
+
+The GitHub manuscript and artifacts are pinned at [v1.0.0](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0); the Zenodo preprint is listed as version 3.0.0.
 
 ## The question
 
