@@ -1,0 +1,202 @@
+\section{The two local threshold laws}\label{sec:physical-setting}\label{sec:headlines}
+The two bridges run from \(x=-\delta,\delta\), respectively, to the fold
+section \(\Sigma_{\rm c}=\{x=0\}\), with \(\delta>0\). Follow the attracting
+graph forward and the repelling graph by the backward flow or contained
+RK inverse.
+
+\begin{definition}[Section splitting and threshold]\label{def:local-splitting}
+A selection \(\sigma_\bullet\) for \(\bullet=\fl,\rk\) provides an attracting and a repelling invariant graph from their side
+sections to \(\Sigma_{\rm c}\). Write
+\(M_{\bullet,q}^{\sigma_\bullet}=\{(x,m_{\bullet,q}^{\sigma_\bullet}(x;\lambda))\}\)
+for the graph on wing \(q\in\{\att,\rep\}\). Their splitting is
+\begin{equation}
+ \label{eq:local-splitting}
+ \Delta_\bullet^{\sigma_\bullet}(\lambda)
+ =m_{\bullet,\rep}^{\sigma_\bullet}(0;\lambda)
+  -m_{\bullet,\att}^{\sigma_\bullet}(0;\lambda).
+\end{equation}
+Its zero in \(\lambda\) is the selected local maximal-canard threshold.
+Indeed the two heights then give the same point. Flow uniqueness or
+invariance and the contained inverse give its backward attracting and
+forward repelling continuations for as long as they stay in the bridges.
+We display \(\theta\) in \(\Delta_{\rk,\theta}^{\sigma_\rk}\) when needed.
+\end{definition}
+
+In the normalized analytic fold \(J\) of \cref{def:normalized-fold-class}
+write \(\dot x=f_J=x^2-y+\cdots\), \(\dot y=\eps g_J\), with
+\(g_J=x-\lambda+\cdots\). Set \(r=\sqrt\eps,\ \lambda=r^2L,\ H=hr\).
+The window \(\mathcal W_r(J)=\{L:|L-L_0(J)|\le C_Wr\}\) is centered at
+the leading flow threshold \(L_0(J)\) in \eqref{eq:main-L0-definition}.
+In \(f_J\), \(A,B,D\) multiply \(x^3,xy,x\lambda\), and in \(g_J\),
+\(E,F_s\) multiply \(x^2,y\). Put \(\XiJ(J)=A+B-2(E+F_s)\).
+For the RK tableau \((\Amat_\theta,b_\theta,\cvec_\theta)\), its chain
+defect is \(\beta_\theta=b_\theta^T\Amat_\theta\cvec_\theta-1/6\).
+With \(D+2\) uniformly positive, the shift coefficient is
+\begin{equation}
+ \label{eq:threshold-coefficient}
+ \boxed{
+ K_\theta(J)
+ =-\frac{3}{4(D+2)}
+   \left(b_\theta^T\Amat_\theta\cvec_\theta-\frac16\right)
+   \XiJ(J)
+ =-\frac{3\beta_\theta}{4(D+2)}\XiJ(J).}
+\end{equation}
+
+An admissible selection obeys the graph and drift bounds of
+\cref{def:admissible-selection}. The flow and map selections may be chosen
+independently at each parameter tuple. A matched rule fixes the flow
+graphs independently of \(h,\theta\), with an extra spatial derivative
+and a flow continuation across the section. On each incoming collar it requires
+the map-minus-flow height divided by \(h^2r^4\) to have a step-independent
+coefficient with a uniform \(O(h)\) error in \(C_x^3C_L^1\)
+(\cref{def:enhanced-selection,def:fold-matched}).
+
+\begin{theorem}[Small-step threshold displacement]\label{thm:displacement}
+Fix a compact normalized analytic fold class \(\Gclass\) and a compact
+order-two RK family \(\ThetaRK\) as in
+\cref{def:normalized-fold-class,def:rk-family}.
+There are \(r_0,h_0,C,c,C_W>0\), an integer \(M\) and uniform admissibility
+constants for \cref{def:admissible-selection} with the following properties.
+
+\textup{(i) Independent selections.} For every \(J\in\Gclass,\theta\in\ThetaRK\),
+\(0<r\le r_0,\ 0<h\le h_0\), the classes \(\mathfrak S_{\fl}(J,r)\) and
+\(\mathfrak S_{\rk}(J,\theta,r,h)\) are nonempty. Choose \(\sigma_f,\sigma_m\) independently from these classes. Each
+splitting, \(\Delta_\fl^{\sigma_f}(r^2L)\) for the flow and
+\(\Delta_{\rk,\theta}^{\sigma_m}(r^2L)\) for the map, has a unique simple
+zero in \(\mathcal W_r(J)\). In the unscaled normalized parameter
+\(\lambda=r^2L\) the displacement is
+\begin{equation}
+ \label{eq:all-selection-law}
+ \boxed{
+ \lambda_{\rk,\theta}^{\sigma_m}
+ -\lambda_{\fl}^{\sigma_f}
+ =K_\theta(J)h^2r^4
+ +\ord(h^2r^5+h^3r^5)
+ +\ord\!\left(r^{-M}\eexp^{-c/r^2}\right).}
+\end{equation}
+The estimates, window and lower bound \(cr\) on each \(\lambda\)-slope at
+its root are uniform in all displayed variables and both selections.
+There is no lower step constraint relative to \(r\).
+
+\textup{(ii) Matched selections.} The class of uniformly second-order
+fold-matched rules in \cref{def:fold-matched} is nonempty.
+Fix any such \(\mathfrak p\). After reducing \(r_0,h_0\) if necessary,
+for every \(J,\theta,r,h\) in the stated rectangle its two actual splittings
+have unique simple roots in \(\mathcal W_r(J)\), and
+\begin{equation}
+ \label{eq:matched-uniform-law}
+ \left|
+ \lambda_{\rk,\theta}^{\mathfrak p}
+ -\lambda_{\fl}^{\mathfrak p}
+ -K_\theta(J)h^2r^4
+ \right|
+ \le C_{\mathfrak p}h^2r^4
+ \left(r+H+r^{-M}\eexp^{-c/r^2}\right).
+\end{equation}
+Thus the normalized displacement converges uniformly over all small positive steps:
+\begin{equation}
+ \label{eq:matched-uniform-limit}
+ \lim_{r\downarrow0}
+ \sup_{\substack{J\in\Gclass,\ \theta\in\ThetaRK\\0<h\le h_0}}
+ \left|
+ \frac{\lambda_{\rk,\theta}^{\mathfrak p}
+       -\lambda_{\fl}^{\mathfrak p}}{h^2r^4}
+ -K_\theta(J)
+ \right|=0.
+\end{equation}
+For every fixed \(0<r\le r_0\) there are \(h_*(r)>0\), a coefficient
+\(\kappa_\theta^{\mathfrak p}(J,r)\) and a constant \(C_{r,\mathfrak p}\)
+uniform in \(J,\theta\) such that
+\begin{equation}
+ \label{eq:matched-fixed-r-law}
+ \lambda_{\rk,\theta}^{\mathfrak p}
+ -\lambda_{\fl}^{\mathfrak p}
+ =h^2\kappa_\theta^{\mathfrak p}(J,r)
+ +\ord_{r,\mathfrak p}(h^3),
+ \qquad 0<h\le h_*(r),
+\end{equation}
+\begin{equation}
+ \label{eq:matched-kappa}
+ \kappa_\theta^{\mathfrak p}(J,r)
+ =K_\theta(J)r^4
+ +\ord\!\left(r^5+r^{-M}\eexp^{-c/r^2}\right).
+\end{equation}
+\end{theorem}
+
+In part \textup{(i)} the relative law holds whenever
+\(h^{-2}r^{-M-4}e^{-c/r^2}\to0\), in particular for \(h=r^p,\ p>0\).
+
+For the finite-step count fix the Rosenzweig--MacArthur field
+\eqref{eq:attack-field} with \(b=1/5,\ m=9/10\), the three-stage lift
+\eqref{eq:finite-tableau} and the periodic inlet graphs of \cref{sec:finite-data}.
+At \(U=u=2/5\) let \(a_\fl,a_\rk\) be the matching attacks of the
+inward flow and map graphs, respectively. We count zeros of
+\(\Phi=\Delta a=a_\rk-a_\fl\) as the physical step \(k\) increases in
+
+\begin{equation}\label{eq:finite-box}
+ \begin{gathered}
+ 0<k\le5/2,\qquad y=2^{19}\eta\in[y_-,y_+]=[1/2,10201/10000],\\
+ h=uk,\qquad r=(3/2048)\sqrt y,\qquad z=yk/e,\qquad e=1/32 .
+ \end{gathered}
+\end{equation}
+
+The gain \(q\), scaled chain defect \(d\), and centered fourth-moment
+control \(t\) range over
+
+\begin{equation}\label{eq:moment-box}
+ 3/4\le q\le 1+1/75000,\qquad 1/2\le d\le3/2,\qquad
+ 3/4\le t\le11/8 .
+\end{equation}
+
+A step scan fixes the tableau and \(y\). A marked scan fixes the
+tableau and a step \(k_b>0\), and varies \(\eta\).
+
+At a stationary equality \(\Phi=\Phi_k=0\).
+The signed tests in \cref{lem:marked-fold} require \(\Phi_{kk}<0\),
+\(\Phi_\eta<0\) at fixed \(k\), and \(\det D_{d,q}(\Phi,\Phi_k)\ne0\).
+Its increasing step coordinate places the mark at zero and the maximum at
+\(V\). The fold lies \(V^2\) above the marked slow height when both are admitted.
+
+\begin{theorem}[Step equalities over the slow interval]\label{thm:finite-envelope}
+For the field, section, periodic selection and tableau of \cref{sec:finite-data}, take the boxes
+\eqref{eq:finite-box}--\eqref{eq:moment-box}. For each \((q,t,y)\)
+there is exactly one chain level \(g(q,t,y)\)
+with a quadratic step equality at \(z=Z(q,t,y)\).
+For \(d<g\) there are exactly two simple equalities, crossing upward and
+downward in increasing \(k\). For \(d>g\) there are none.
+All equalities lie in \(1/4<z<4\), and
+\[
+ -1/9000<\partial_{\log y}g<-10^{-6},\qquad
+ 1.9<Z_q<2.1 .
+\]
+Increasing \(q\) through an interior contact with \(d\) fixed creates the
+pair. Increasing \(d\) with \(q\) fixed removes it. A frozen tableau with
+\(g(q,t,y_+)<d<g(q,t,y_-)\) loses its pair once in the open slow
+interval. Equality at either bound places the contact on that face.
+
+For each \(t\) and \(19/200\le k_b\le1/8\) exactly one \((d_c,q_c)\)
+gives a stationary equality at \((k_b,y_-)\). The signed hypotheses of
+\cref{lem:marked-fold} hold there in the physical coordinates
+\((k,\eta,d,q)\). Both signs of \(V\) occur. Small changes of other
+order-two tableau coordinates admit local retuning of the two transverse
+controls. The explicit widths \eqref{eq:moment-box} apply to the specified lift.
+
+For this classification and the marked scan of \cref{cor:marked-diagram}, a prescribed cutoff \(0<k\le K\le h_0/u\),
+\(0<h_0\le1\), retains exactly the equalities at or below \(K\), counting
+equality once. A marked scan requires \(k_b\le K\). At a closed face all
+derivatives use the admitted side. The open step endpoint has a strictly
+negative right trace \(\lim_{k\downarrow0}\Delta a/k^2\), given explicitly
+in \cref{eq:finite-trace}.
+\end{theorem}
+
+\smallskip\noindent\textbf{Proof roadmap.}
+For \cref{thm:displacement}, the one-step defect is a height error at
+a common output abscissa. Its transport from the two wings has a
+half-Gaussian weight. Two polynomial terms have zero integral, and dividing
+the surviving section response by the transverse flow slope gives the
+shift of the root. Matching the incident heights changes the terminal
+error in this division. For \cref{thm:finite-envelope} we correct a trial
+graph at the actual flow root. Positive transport weights give opposite
+section signs at two nearby attacks. Differentiating the same two graph
+readings at their common root gives the slope and curvature bounds that
+locate the unique peak. Its height determines the number of step zeros.

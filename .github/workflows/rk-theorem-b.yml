@@ -1,0 +1,40 @@
+name: RK Theorem B (Lean)
+on:
+  push:
+    branches: [theorem-b-lean]
+    paths: ['theorem-b/**', '.github/workflows/rk-theorem-b.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify-theorem-b:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check frozen B source hashes
+        working-directory: theorem-b/formalization
+        run: sha256sum --check --quiet verification-theorem-b.sha256
+      - name: Install pinned Lean and mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: theorem-b/formalization
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Build pinned LeanCert interval dependencies
+        working-directory: theorem-b/formalization
+        run: lake build +LeanCert.Core.IntervalRat.Basic
+      - name: Compile and replay B and audit its frozen statement and axioms
+        working-directory: theorem-b/formalization
+        run: bash check-theorem-b.sh

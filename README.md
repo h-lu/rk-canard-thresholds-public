@@ -108,8 +108,9 @@ make finite-audit
 
 The replay checks **4,416 interval boxes** for the specified physical
 section. It uses Arb through python-flint and does not require rebuilding
-the PDF. This is an interval-arithmetic certificate, not a claim that the
-manuscript has been formalized in Lean.
+the PDF. This is the manuscript’s interval-arithmetic replay. The separate
+[Lean formalization of Theorem B](#theorem-b-in-lean) checks the frozen
+statement and its certificate in Lean.
 
 ## Rebuild the paper and figures
 
@@ -118,3 +119,35 @@ versioned bundle. Its [build and integrity manifest](reproduction/SUBMISSION_MAN
 lists the TeX and Python toolchain, the paper build, and the figure, statement,
 and link audits. The plot inputs, numerical data, and production scripts
 are included. The [root checksums](SHA256SUMS) cover the downloadable PDF and ZIP.
+
+## Theorem B in Lean
+
+[![RK Theorem B — Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml/badge.svg?branch=theorem-b-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml?query=branch%3Atheorem-b-lean)
+
+The [Lean proof](theorem-b/formalization/RKPilot/TheoremB.lean) establishes
+`RKPilot.Physical.theoremB : RKPilot.Physical.Statement`, the
+[frozen finite-step statement](theorem-b/formalization/RKPilot/StatementB.lean)
+for the specified three-stage RK family. This covers the actual matching
+section, the positive-step zero/one/two-root classification, and the
+associated crossing and contact conclusions. The checked theorem depends
+only on `propext`, `Classical.choice` and `Quot.sound`. The scope is the
+paper's stated family and parameter domain, not arbitrary RK methods.
+
+See the [statement correspondence](theorem-b/formalization/TheoremB.md),
+[certificate guide](theorem-b/formalization/TheoremBCertificate.md), and
+[local verification instructions](theorem-b/formalization/verification-theorem-b.md).
+The author's clean replay checked 467 modules. The separate GitHub workflow
+on this branch rebuilds and kernel-replays the Theorem B dependency closure
+and checks the exact frozen statement and axiom whitelist. It does not run
+the Theorem A workflow. The three-checker exported-term replay is documented
+separately and is not part of this CI job.
+
+With the pinned toolchain installed through Elan:
+
+```sh
+cd theorem-b/formalization
+sha256sum --check --quiet verification-theorem-b.sha256
+lake exe cache get
+lake build +LeanCert.Core.IntervalRat.Basic
+bash check-theorem-b.sh
+```
