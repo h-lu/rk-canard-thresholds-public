@@ -6,7 +6,7 @@
 [**Download the source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
 [**Replay Theorem B**](#replay-theorem-b) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24864706)
 
-[![RK Theorem A — Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml/badge.svg?branch=formalization%2Ftheorem-a-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml?query=branch%3Aformalization%2Ftheorem-a-lean) · [Lean verification](#theorem-a-in-lean)
+[![RK Theorem A — Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml/badge.svg?branch=formalization%2Ftheorem-a-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml?query=branch%3Aformalization%2Ftheorem-a-lean) · [Lean verification](#theorem-a-in-lean) · [Verified source tag](https://github.com/h-lu/rk-canard-thresholds-public/tree/theorem-a-lean-verified) · [Passing CI run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692)
 
 **Main results:** Theorem A identifies the leading shift of the local maximal-canard threshold for the specified Runge–Kutta families. Theorem B gives certified positive-step coincidences in a specified family, with an interval-arithmetic replay.
 
@@ -59,6 +59,8 @@ $$
   splitting converts the resulting height error into a parameter shift.
 
 ## Theorem A in Lean
+
+The verified source is pinned at [`theorem-a-lean-verified`](https://github.com/h-lu/rk-canard-thresholds-public/tree/theorem-a-lean-verified). The [passing GitHub Actions run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692) checked frozen source hashes, built the proof and its dependencies, checked the original statement and its axioms, and performed kernel replay of the `TheoremACheck` module. The public CI replay step does not recheck each imported module individually.
 
 The [Lean 4 formalization](formalization/) proves the frozen
 [`RKPilot.SmallStep.Statement`](formalization/RKPilot/StatementA.lean).
