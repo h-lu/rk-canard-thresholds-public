@@ -14,7 +14,7 @@ rev = "9a8e32901dc4606b6cfc5769fc35a6801a5662a6"
 
 [[lean_lib]]
 name = "RKPilot"
-roots = ["RKPilot", "ActualContinuousFlowReadback", "ActualDetuningReadback", "ActualGluedWingReadback", "ActualSectionDetuningReadback", "ActualTransportBoundsReadback", "ActualTransverseSlopeReadback", "InvariantGraphC2", "InvariantGraphHessian"]
+roots = ["RKPilot", "PaperLib", "ActualContinuousFlowReadback", "ActualDetuningReadback", "ActualGluedWingReadback", "ActualSectionDetuningReadback", "ActualTransportBoundsReadback", "ActualTransverseSlopeReadback", "InvariantGraphC2", "InvariantGraphHessian"]
 
 [[lean_lib]]
 name = "TheoremACheck"
