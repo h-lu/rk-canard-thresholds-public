@@ -56,6 +56,33 @@ $$
   it with half-Gaussian weights. The transverse derivative of the section
   splitting converts the resulting height error into a parameter shift.
 
+## Theorem A in Lean
+
+The [Lean 4 formalization](formalization/) proves the frozen
+[`RKPilot.SmallStep.Statement`](formalization/RKPilot/StatementA.lean).
+The [proof entry point](formalization/RKPilot/GeneralTableau/DotMatchedTheoremA.lean)
+establishes the common-window roots, existence of a matched rule, and the
+signed shift laws, including the uniform small-radius limit with independently
+small step and radius and the fixed-radius step expansion. The manuscript
+and its v1.0.0 artifacts are unchanged.
+
+With [Elan](https://github.com/leanprover/elan) installed, run:
+
+```sh
+cd formalization
+sha256sum --check source.sha256
+lake build TheoremACheck
+lake env leanchecker --verbose TheoremACheck
+```
+
+Lean and its dependencies are pinned in `lean-toolchain` and
+`lake-manifest.json`. [TheoremACheck.lean](formalization/TheoremACheck.lean)
+imports the original statement and the proof, checks their exact type match,
+and rejects every axiom other than `propext`, `Classical.choice`, and
+`Quot.sound`. The [GitHub Actions workflow](.github/workflows/rk-theorem-a.yml)
+runs the build and kernel replay. This Lean result is for **Theorem A**;
+Theorem B's interval-arithmetic replay below is a separate check.
+
 ## Theorem B: when do the flow and map thresholds agree exactly?
 
 For a specified **three-stage RK family at a Rosenzweig–MacArthur fold**,

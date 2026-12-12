@@ -1,0 +1,39 @@
+name: RK Theorem A (Lean)
+on:
+  push:
+    branches: [main, 'formalization/**']
+    paths: ['formalization/**', '.github/workflows/rk-theorem-a.yml']
+  pull_request:
+    paths: ['formalization/**', '.github/workflows/rk-theorem-a.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check frozen Lean source hashes
+        working-directory: formalization
+        run: sha256sum --check source.sha256
+      - name: Install pinned Lean toolchain and dependency cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: formalization
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Build proof and check original theorem and axioms
+        working-directory: formalization
+        run: lake build TheoremACheck
+      - name: Replay Lean kernel
+        working-directory: formalization
+        run: lake env leanchecker --verbose TheoremACheck
