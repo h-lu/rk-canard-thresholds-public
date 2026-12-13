@@ -1,91 +1,267 @@
 \section{Introduction}\label{sec:introduction}
 
-A trajectory approaching a fold of a planar fast--slow system usually leaves the neighborhood of the slow manifold when the attracting branch ends. A canard instead follows the repelling slow manifold after passing through the fold. In the classical van der Pol problem such trajectories occur in the narrow parameter range where small periodic orbits grow rapidly into relaxation oscillations \cite[Part~I, pp.~38--39]{BenoitCallotDienerDiener1981}. Dumortier and Roussarie \cite[Chs.~1--4]{DumortierRoussarie1996} analyze this change of amplitude by blowing up the unfolding and constructing foliations by center manifolds. For the flow, the local maximal canard is the common continuation of the attracting and repelling slow manifolds.
+Marc Diener \cite[p.~38]{Diener1984} recalls a van der Pol
+computation in Oran in which a minute parameter change produced
+a large drop in cycle amplitude. The group's search for a canard
+led to a question of precision. How many significant digits of the
+parameter would suffice? The analysis in \emph{Chasse au canard}
+\cite{BenoitCallotDienerDiener1981} helped answer this question,
+according to Francine Diener \cite[p.~19]{Diener1982}.
+Cartier \cite[p.~41]{Cartier1982} illustrates the change in cycle size
+for two parameter values differing only in the last digit shown.
 
-On compact normally hyperbolic portions of the attracting and repelling
-branches, Fenichel's theory gives locally invariant slow manifolds
-\cite{Fenichel1979}. At a planar canard point, Krupa
-and Szmolyan \cite[(3.2)--(3.4), Theorem~3.1 and Sec.~3.6]{KrupaSzmolyan2001}
-assume a transverse slow nullcline whose intersection with the critical
-manifold passes through the fold with nonzero parameter speed. The reduced
-orbit at the reference parameter connects the attracting and repelling branches. For sufficiently small positive slow parameter
-the two continued manifolds meet on a parameter curve, determined by
-their signed separation in a common chart. We use the same geometric
-measurement for each dynamics. On the section \(x=0\) of the normalized
-fold we subtract the attracting height
-from the repelling height, then vary the parameter until the difference
-vanishes. The physical image of the measuring line \(x=0\) follows the linearized fold as the parameter
-varies; \cref{rem:fixed-physical-section} gives the signed condition for
-using a fixed physical abscissa. Write \(\mu_{\mathrm f}\) for the flow root and
-\(\mu_{\mathrm{RK}}\) for the root of the actual Runge--Kutta map.
-How large is \(\mu_{\mathrm{RK}}-\mu_{\mathrm f}\), and at which positive
-steps can it vanish?
+A planar canard follows an attracting slow branch and then a repelling
+one \cite[pp.~313--314]{KrupaSzmolyanCycles2001}. In the supercritical
+Hopf case with a global return studied by Krupa and Szmolyan
+\cite[p.~315, Theorems~3.1 and~3.3(iii)]{KrupaSzmolyanCycles2001},
+the intermediate canard cycles between small and relaxation
+oscillations occur in an exponentially narrow parameter interval.
+Time discretization introduces a further source of error even in
+exact arithmetic.
+How far does it move the parameter at which the two slow manifolds
+connect? Can a positive step leave that parameter unchanged?
 
-\Cref{thm:displacement} gives the leading shift for compact analytic
-fold classes and compact finite-stage RK families of order at least two.
-The cubic RK defect contains two elementary differentials
-\cite[Sec.~III.1]{HairerLubichWanner2006}. We show that only the chain
-coefficient contributes to the leading threshold shift. Here \(h\) is
-the normalized step and \(r\) the square root of the normalized slow
-parameter. In the normalized unfolding parameter \(\lambda\), the quotient
-\((\lambda_{\mathrm{RK}}-\lambda_{\mathrm f})/(h^2r^4)\)
-for independently chosen graphs tends to \(K_\theta(J)\) on \(h=r^p,\ p>0\), as
-\(r\downarrow0\). Here \(J\) is the normalized fold datum and \(\theta\) indexes
-the tableau. For matched graphs the inlet height difference divided
-by \(h^2r^4\) has a bounded, possibly nonzero, step-independent leading
-term on each wing.
-The coefficient limit then holds uniformly over all small positive
-steps, and the shift has a step-squared expansion as \(h\downarrow0\)
-at each fixed small radius. For a specified three-stage family at a Rosenzweig--MacArthur
-fold, \cref{thm:finite-envelope} counts all positive-step equalities
-in the stated window: two simple zeros of the actual shift coalesce
-at a quadratic maximum as a tableau parameter varies.
+We study a local connection at a canard point. We continue the
+attracting slow graph forward and the repelling graph backward to
+the same section through the fold. At the flow parameter for which
+their heights agree, the two solutions join to
+form a maximal canard, the stronger of the two conditions distinguished
+in \cite[Remark~3.2]{KrupaSzmolyan2001}. For the Runge--Kutta (RK) map
+the same equality selects an orbit with an iterate on the section.
+This fixes the phase of the discrete connection. In normalized coordinates the
+section is \(x=0\). Its physical image can move with the parameter
+(\cref{rem:fixed-physical-section}).
 
-Discretization changes both the invariant graphs and their abscissae after a
-step. Work on the van der Pol relaxation oscillator by Nipp, Stoffer and
-Szmolyan \cite[pp.~865--868]{NippStofferSzmolyan2009} follows Euler graphs
-through regular folds to a closed attracting invariant curve. Nipp and Stoffer
-\cite[Theorem~2.1 and Remark~1]{NippStoffer2017} construct the Euler
-curve in fourteen charts for independently small positive \(h,\varepsilon\).
-In their fold charts 2--4 the curve is \(O(h\varepsilon^3)\)-close to the
-continued attracting flow manifold, with \(\varepsilon^3\) their slow factor.
-For regular folds of planar fast--slow maps, Jelbart and Kuehn
-\cite[Eq.~(36), conditions~(39), and Corollary~4.10]{JelbartKuehn2024}
-(arXiv:2308.06141v2, 12~August~2024) locate the exit height of the
-continued attracting manifold on \(x=\rho\). The cited regular-fold result
-concerns the attracting graph. At a canard point a second, repelling graph
-enters the threshold equation.
+We subtract the flow threshold from the RK threshold at fixed \(\eps\),
+the slow parameter.
+\Cref{thm:displacement} gives the coefficient of \(h^2\eps^2\) in
+this shift for methods of order at least two, where \(h\) is
+the normalized fast-time step. For example, at the right van der Pol
+fold the coefficient in the original parameter is \(1/48\) for
+explicit midpoint and \(-1/96\) for implicit midpoint
+(\cref{cor:vdp,tab:standard-method-defects}).
+\Cref{thm:finite-envelope} counts the positive steps at which the
+difference vanishes in a specified predator--prey system. Within one
+three-stage family the count changes from two to one to zero while
+the small-step coefficient stays strictly negative.
 
-For the canonical fold, Engel and Jard\'on-Kojakhmetov
-\cite[Propositions~3.7 and~3.8(1)]{EngelJardon2020}
-give an invariant Kahan parabola. If the entry is grid-aligned and
-their nonresonance condition holds, the accumulated linear contraction
-and expansion along this parabola cancel at the symmetric exit.
-Engel, Kuehn, Petrera and Suris \cite[Secs.~3.5--3.7, Theorem~3.11]{EngelKuehnPetreraSuris2022}
-locate the nonlinear connection for the Kahan map of their quadratic
-normal form (3.5). They use a discrete Melnikov sum along the map's
-separating curve to find the parameter curve \(\lambda_c^h(\sqrt\varepsilon)\)
-on which the two slow manifolds intersect. Their result holds for
-\(0<h\le h_0,\ 0\le\varepsilon\le\varepsilon_0\) in the original fast
-time, with central-chart step \(h_2=\sqrt{\varepsilon}\,h\) (their Eq.~(3.14)).
-For forward Euler, Engel and Gottwald \cite[Proposition~3.1]{EngelGottwald2024}
-locate the maximal canard of their modified differential equation (3.12)
-at \(\lambda_c=-h/2+O(h\sqrt\varepsilon)\) for \(0<h<\varepsilon\) in
-their time convention.
+\subsection{From a flow connection to a numerical threshold}
 
-For the analytic folds considered here, we compare the actual RK map
-with the flow by measuring graph heights at a common output abscissa.
-Transporting the resulting height error to the fold section separates
-the numerical shift from the exponentially small effect of choosing
-the incident graphs.
+Fenichel \cite[p.~193]{Fenichel1971} gave conditions for persistence
+and smoothness of invariant manifolds under perturbations of a flow.
+For smooth fast--slow systems, Krupa and Szmolyan
+\cite[p.~287]{KrupaSzmolyan2001} recall a consequence of Fenichel's
+theory \cite{Fenichel1979}. A compact normally hyperbolic submanifold
+of equilibria of the fast problem persists as a locally invariant
+slow manifold for sufficiently small positive \(\eps\). This supplies
+the two slow manifolds away from the fold. At the fold the fast
+normal eigenvalue vanishes. The slow rate is nonzero at a regular
+jump point. At a canard point the slow nullcline passes through
+the fold, and in the orientation considered here
+a reduced orbit crosses from the attracting to the repelling branch.
+
+Krupa and Szmolyan \cite[p.~315]{KrupaSzmolyanCycles2001} distinguish
+the nonstandard analysis of Beno{\^\i}t, Callot, Diener and Diener
+\cite{BenoitCallotDienerDiener1981}, matched asymptotic expansions
+as in Eckhaus \cite{Eckhaus1983}, and the geometric method of
+blow-up. In their local analysis
+\cite[p.~288 and Remark~3.2]{KrupaSzmolyan2001} they credit
+Dumortier and Roussarie \cite{DumortierRoussarie1996} with the
+van der Pol connection result and use the same blow-up. For instance,
+in the shifted van der Pol equation with slow rate \(\eps(a-x)\),
+the parameter in the rescaled chart is \(a/\sqrt\eps\)
+\cite[p.~2299, after (11)]{DeMaesschalckDumortier2006}.
+
+For a general planar canard point, Krupa and Szmolyan
+\cite[(3.2)--(3.4), Theorem~3.1 and Sec.~3.6]{KrupaSzmolyan2001}
+extend the two manifolds by blow-up and compute their separation
+using a Melnikov integral. Under their transverse unfolding conditions
+and the reduced connection described above, they obtain a transverse
+flow connection along a parameter curve. They determine its term of
+order \(\eps\) with an \(O(\eps^{3/2})\) remainder. The exponentially
+narrow interval in their local theorem concerns passage all the way
+from one outer section to the other. By continuing each graph only
+as far as the fold, we can measure their separation over a wider
+parameter interval.
+
+To pass from the connection to a family of periodic canards one needs return
+geometry \cite[Theorems~3.2 and~3.3]{KrupaSzmolyanCycles2001}.
+Near a singular Hopf bifurcation, Kuehn \cite{Kuehn2010} relates the
+leading difference between the Hopf and maximal-canard parameters
+to the first Lyapunov coefficient, with a conversion that depends
+on its convention. Both parameters belong to the flow. Here we keep
+the connection condition fixed and change the dynamics.
+
+\smallskip\noindent\textbf{What a map selects.}
+For maps with a prescribed slow increment, Fruchard
+\cite[pp.~826--827]{Fruchard1992} distinguishes an orbit following
+attracting and repelling segments of a slow curve from an invariant
+curve with this property. The scalar problem of El-Rabih
+\cite{ElRabih2003} already involves parameter selection. In the
+notation of \cite[p.~314, (5)]{ElRabih2005}, with the dependence
+of \(w\) on \(\eps\) suppressed, it reads
+\[
+ w(x+\eps)=xw(x)+\eps f(\eps,x,a(\eps),w(x)).
+\]
+The limiting multiplier passes through one at \(x=1\). As reported
+by Fruchard and Sch{\"a}fke \cite[p.~464]{FruchardSchafke2008},
+El-Rabih obtains a canard curve for suitable values of \(a\)
+under analyticity and a transversality condition on the parameter.
+
+For fast--slow maps satisfying their structural hypotheses, Jelbart
+and Kuehn \cite[Theorem~3.1]{JelbartKuehn2023} prove persistence
+of a compact, connected, normally hyperbolic critical manifold as a
+locally invariant slow manifold. They also study the dynamics near
+a regular fold of a planar map \cite{JelbartKuehn2024}.
+An RK discretization at a canard point presents two further issues.
+We need a parameter at which two continued graphs meet. Moreover,
+as the step decreases the normal multiplier tends to one even on
+the incoming intervals away from the fold.
+
+\smallskip\noindent\textbf{What an integration error measures.}
+For implicit RK methods on stiff singularly perturbed systems,
+Nipp and Stoffer \cite[Summary]{NippStoffer1995} use invariant
+manifolds to bound the global error. In the van der Pol relaxation
+regime Nipp, Stoffer and Szmolyan \cite{NippStofferSzmolyan2009}
+combine graph transforms with blow-up at regular folds. Nipp and
+Stoffer \cite[Theorem~2.1 and Remarks~1--3 following it]{NippStoffer2017}
+construct a closed attracting curve for forward Euler in fourteen
+charts. The step and slow parameter can be independently small
+and positive. In charts
+2--4 they give an \(O(h\varepsilon^3)\) distance to the continued
+attracting manifold, with \(\varepsilon^3\) their slow factor.
+They discuss replacing \(h\) by \(h^p\) for order \(p\) without
+giving the proof of that extension. At a canard point a
+common error in the two heights cancels on subtraction. A bound
+for either graph alone can therefore miss both the scale and the
+sign of the shift.
+
+On quadratic fields Kahan's method has an RK representation
+\cite{Celledoni2013} given in
+\cite[Remark~3.1, (3.6)]{EngelKuehnPetreraSuris2022}.
+For the canonical fold Engel and Jard\'on-Kojakhmetov
+\cite{EngelJardon2020} prove entry--exit symmetry in the linearized
+approximation. With slow-time step \(\eps h\), the Kahan map in
+\cite[(3.11)--(3.12)]{EngelKuehnPetreraSuris2022} preserves
+\(y=x^2-\eps/2-\eps^2h^2/8\) and advances \(x\) by \(\eps h/2\)
+on this parabola. The vertical shift is the same on both wings.
+
+On the grid \(x_n=n\eps h/2\) put \(d_n=1-hx_n+\eps h^2/4\).
+The linearized height multiplier above the parabola is
+\(d_{-n-1}/d_n\). If \(2/(\eps h^2)+1/2\notin\mathbb N\),
+the factors for \(n=-N,\ldots,N-1\) pair with their reciprocals
+under \(n\mapsto -n-1\), so their product is one for every integer \(N>0\).
+
+Engel, Kuehn, Petrera and Suris
+\cite[Secs.~3.5--3.7, Theorem~3.11]{EngelKuehnPetreraSuris2022}
+locate a nonlinear connection for the Kahan map of their quadratic
+system (3.5). They evaluate discrete Melnikov sums along a separating
+orbit with \(x_0=0\).
+Their inner step is \(\sqrt\eps\,h\). For small positive \(h,\eps\)
+they state the map location as \(-C\eps+O(\eps^{3/2}h)\).
+We do not assume this remainder holds for our graph selections
+uniformly along all paths \((\eps,h)\to(0,0)\).
+We subtract the full flow root at the same \(\eps\).
+Approximating it by \(-C\eps\) gives only an \(O(\eps^{3/2})\)
+error bound, too large to resolve a shift of order \(h^2\eps^2\).
+
+For forward Euler, Engel and Gottwald \cite{EngelGottwald2024}
+study canards of a modified differential equation for the canonical
+fold. Their slow-time step \(h_s\) corresponds to the fast-time step
+\(h_s/\eps\). Passing from such a flow to the numerical map requires
+a further estimate of the connection parameter. We compare the
+actual RK map directly with the original flow.
+
+\subsection{The shift and its positive-step zeros}
+
+Write \(\Delta_\fl\) and \(\Delta_{\rk}\) for the repelling height
+minus the attracting height on the section for the flow and the
+map, respectively. We first compare these splittings at a common
+parameter, then use the slope of the flow splitting to compare
+their zeros \(\lambda_\fl\) and \(\lambda_{\rk}\). In the normalized fold put
+\(r=\sqrt\eps\). Denote by \(A,B,D\) the coefficients of
+\(x^3,xy,x\lambda\) in the fast rate and by \(E,F_s\) those of
+\(x^2,y\) in the slow rate divided by \(\eps\), as in
+\eqref{eq:normalized-fold-field}. For a tableau
+\((\Amat,b,\cvec)\) of order at least two set
+\(\beta=b^T\Amat\cvec-1/6\). Under the uniform unfolding condition
+\(D+2>0\), the coefficient in \cref{thm:displacement} is
+\[
+ K=-\frac{3\beta}{4(D+2)}[A+B-2(E+F_s)] .
+\]
+Of the two third-order elementary differentials in the RK expansion
+\cite[Table~I]{Butcher1963}, only the chain contributes to \(K\).
+To see why, we translate the two comparison graphs by the same
+amount and measure the one-step error at a common output abscissa.
+The leading transport weight is Gaussian. With this weight
+the contribution from the bushy tree integrates to zero on each
+half-line.
+
+For example, in the Kahan representation
+\(\cvec=(0,1/2,1)^T,\ b=(-1/2,2,-1/2)^T\) and
+\(\Amat=\cvec b^T\), so \(\beta=1/12\). For the coefficients
+of (3.5) in \cite{EngelKuehnPetreraSuris2022} we have
+\(B=-a_2,\ E=a_4,\ F_s=a_5,\ A=D=0\).
+Under the selections of \cref{thm:displacement} we thus obtain
+\(K=(a_2+2a_4+2a_5)/32\). The flow location and its displacement
+involve different combinations of the fold coefficients.
+
+\smallskip\noindent\textbf{Which graphs are compared.}
+For independently chosen admissible graphs we prove
+\[
+ \lambda_{\rk}-\lambda_{\fl}
+ =Kh^2r^4+O(h^2r^5)+O(r^{-M}e^{-c/r^2})
+\]
+for some \(c>0\) and integer \(M\). The last term accounts for graph
+selection and is negligible relative to \(h^2r^4\) on every path
+\(h=r^p,\ p>0\). At fixed \(r\), pairing the same map root with two
+distinct flow roots changes the shift divided by \(h^2r^4\) by a
+nonzero multiple of \(h^{-2}\).
+For uniform convergence over all small positive steps, we match both
+inlet heights to order \(h^2r^4\) with a step-independent coefficient
+and an \(O(h^3r^4)\) error in the specified derivative norms. The
+exponential term is then absorbed into \(O(h^2r^5)\).
+For each matching rule, the formula for the \(h^2\) coefficient
+at fixed \(r\) retains both inlet terms and gives \(Kr^4+O(r^5)\).
+
+\smallskip\noindent\textbf{Equality at a positive step.}
+Vanishing of \(K\) cancels one term of the shift.
+Even a nonzero \(K\) gives no count of zeros on a finite interval.
+We obtain such a count for a slow-predator system of
+Rosenzweig--MacArthur type. Rosenzweig and MacArthur
+\cite[Abstract]{RosenzweigMacArthur1963} studied stability graphically
+in the predator--prey plane. For slow predators Kooi and Poggiale
+\cite[Sec.~3.3]{KooiPoggiale2018} analyzed the canard explosion
+by asymptotic expansion. Poggiale et al.\
+\cite[Secs.~2.1 and~3.1, Theorem~1 and (19)]{PoggialeEtAl2020}
+proved existence of a maximal canard and obtained its leading flow
+location. We use the rational field before their state-dependent
+time change, which preserves oriented flow trajectories locally
+but can change the stages of a fixed-step RK method.
+
+For the three-stage family in \cref{thm:finite-envelope}, we
+select the incoming graphs by periodic completion. At fixed tableau
+and slow parameter, we compare the two threshold attack rates over
+the physical steps \(0<k\le5/2\). Dividing three terms of the trial
+displacement by a positive multiple of \(k^2\) gives a concave
+quadratic in a rescaled step. We transport height errors and their
+variations to the section to bound the remainder and its derivatives.
+Within the specified parameter ranges, interval bounds prove that
+as the scaled chain defect increases, two simple equalities merge
+at a quadratic contact and then disappear.
 
 \smallskip\noindent\textbf{Organization.}
-\Cref{sec:physical-setting} states the two threshold laws and fixes the section convention.
-\Cref{sec:main-results,sec:finite} prove the small-step law and the finite-step classification, respectively.
-\Cref{sec:applications} evaluates the displacement coefficient for the van der Pol fold and for standard Runge--Kutta methods.
+\Cref{sec:physical-setting} states the two results for a common
+section. \Cref{sec:main-results} derives the displacement from the
+one-step error and the transverse flow slope, with the estimates
+for independent and matched graphs in Appendices S1--S5.
+\Cref{sec:finite} proves the finite-step count using the enclosures
+of \cref{app:finite}. \Cref{sec:applications} returns to van der Pol
+and compares the coefficients of several methods.
 
 \smallskip\noindent\textbf{Conventions and notation.}
-We use \(k,\eta,\mu\) for the step size, slow parameter and unfolding parameter in physical units,
-and \(h,\eps,\lambda\) for their normalized counterparts. The tableau index is \(\theta\).
-On the transported section \(h=k/\tau\), \(\tau>0\), and \(\mu=a_\lambda\lambda\)
+We use \(k,\eta,\mu\) for the physical step, slow parameter and
+unfolding parameter, and \(h,\eps,\lambda\) for their normalized
+counterparts. The tableau index is \(\theta\). On the transported
+section \(h=k/\tau,\ \tau>0,\ \mu=a_\lambda\lambda\)
 (\cref{prop:affine-normalization}).

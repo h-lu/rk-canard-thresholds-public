@@ -1,10 +1,11 @@
 \section{Exact Runge--Kutta residuals on the fold chain}
 \label{app:exact-residual}
 
-The shifted canonical orbit gives the quartic step coefficient.
-The first variations of both the field and its invariant graph give
-the mixed coefficient \(r\sigma^3 Q_{10}\) in \cref{prop:exact-residual}.
-
+We derive the two terms in \cref{prop:exact-residual} for an
+inward step \(\sigma\). The shifted canonical orbit determines
+the coefficient of \(\sigma^4\). To obtain \(r\sigma^3Q_{10}\)
+we must vary both the field and the graph on which the stages
+start. We then estimate the remainder for the actual step.
 \subsection{Stage branches and the adjoint inverse}
 
 For an inner vector field \(\mathcal V\) and a tableau \(\vartheta\), let
@@ -168,6 +169,8 @@ follows from \cref{app-res:adjoint-lemma}.
 
 \subsection{The first weighted fold jet}
 
+We now retain the terms linear in \(r\). The field and graph
+are evaluated on different domains, so we specify them separately.
 Let \(\mathcal D_{r,\varsigma,L}=(\mathcal V_{r,L},Y_{r,\varsigma,L})\)
 be the inner field and any admissible flow graph with the enhanced
 weighted \(C_x^5C_L^2\) bounds of \cref{def:enhanced-selection}, on the side
@@ -365,6 +368,9 @@ Their linear combination \(\alpha C_\alpha+\beta C_\beta\) is \eqref{eq:Q10}.
 
 \subsubsection{Uniform division}
 
+To sum the residual over a chain whose length grows as the step
+decreases, we need bounds after division by \(\sigma^3\) that
+remain valid at zero step.
 For a local datum \(\mathcal D=(\mathcal V,Y)\), define the residual
 directly from its stages by
 \begin{equation}
@@ -472,7 +478,15 @@ at the canonical datum gives
  =\frac r{3!}D_{\mathcal D}\partial_\sigma^3\mathfrak E_\vartheta
        (0;\mathcal D_0)(X)[\dot{\mathcal D}]+\ord(r^2P(X)).
 \end{equation}
-The displayed coefficient is \(Q_{10}\) by
+To apply the projection formula here, the interpolating graph
+need only be tangent through first order in \(r\).
+Indeed the polynomial pair \(\mathcal D_0+r\dot{\mathcal D}\)
+has tangency error \(O(r^2)\) with its spatial derivatives by the
+equation for \(Y_1\). The normal residual of its exact flow has
+zero first \(r\)-variation, including in its cubic step coefficient,
+by differentiating the graph error equation at \(r=0\).
+The remaining RK-minus-flow variation and translation give
+\(Q_{10}\) by
 \cref{app-res:Q10-coefficient}.  Finally,
 \cref{app-res:canonical-residual} gives
 \begin{equation}

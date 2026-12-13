@@ -27,7 +27,14 @@ def check(scratch):
                      "make_common_completion_threshold_validation.py", "make_fold_response_geometry.py"):
         shutil.copyfile(HERE / filename, scratch / filename)
     for driver in ("make_fold_response_geometry.py", "make_common_completion_threshold_validation.py"):
-        subprocess.run([sys.executable, driver], cwd=scratch, env=env, check=True)
+        args = [sys.executable, driver]
+        if driver == "make_common_completion_threshold_validation.py":
+            # Avoid the local socket required by the Python 3.14 fork server.
+            args = [sys.executable, "-c",
+                    "import multiprocessing as mp; mp.set_start_method('spawn'); "
+                    "from make_common_completion_threshold_validation import main; "
+                    "main(['--workers', '4'])"]
+        subprocess.run(args, cwd=scratch, env=env, check=True)
     for suffix in ("_data.csv", "_diagnostics.csv"):
         name = STEM + suffix
         current = (scratch / name).read_bytes()

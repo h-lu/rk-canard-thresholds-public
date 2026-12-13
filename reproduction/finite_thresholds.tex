@@ -1,15 +1,16 @@
 \section{Proof of the positive-step classification}\label{sec:finite}
-We now fix the physical field and the inlet graphs in
-\cref{thm:finite-envelope}. We locate the attack root for each dynamics at
-\(U=2/5\), bound their difference, then differentiate the section
-equation along the map root.
+The coefficient in \cref{thm:displacement} describes the shift
+as the slow parameter decreases. For \cref{thm:finite-envelope}
+the slow parameter lies in a prescribed interval and we must
+control the shift all the way to \(k=5/2\). We work directly with
+the two attack rates selected at \(U=2/5\).
 
-\noindent\textbf{Theorem B certificate and replay.}
-\hyperref[app:finite]{Appendix S6} identifies the interval tests used in
-this proof. From the extracted source archive, run \texttt{make finite-audit}
-to replay the certificate. The archive's \texttt{CERTIFICATE.md} maps the
-checks to the bounds they establish.
-
+A bound on their difference locates possible equalities. Near a
+quadratic contact we also need the slope and curvature of the
+normalized difference. We obtain both by differentiating the graph
+equations with the section fixed. The interval estimates in
+\cref{app:finite} use the particular field, switches and parameter
+ranges specified here.
 \subsection{The physical field, tableau and incident graphs}\label{sec:finite-data}
 The parameter compared in \cref{thm:finite-envelope} is the attack rate \(a\).
 We use the dimensionless slow-predator equations of
@@ -29,6 +30,30 @@ Set \(G=9/20,\ s_0=2/3,\ c_p=G^2/(s_0u)\) and
 attack. Use the step, slow and moment coordinates in
 \eqref{eq:finite-box}--\eqref{eq:moment-box}.
 
+To compare scales with \cref{thm:displacement}, put \(B=3/5\) in
+this section and use \(x=(u-U)/B,\ \widetilde y=1-aV/B^2\).
+With normalized time \(t=u t_{\rm phys}\), \(\eps=9\eta/8=r^2\),
+\(\lambda=\eps L\) and \(P_0(x)=1-x/[2(1-x)]\), the field becomes
+\begin{equation}\label{eq:finite-normalized}
+ \dot x=P_0(x)(x^2-\widetilde y),\qquad
+ \dot{\widetilde y}=\eps\big[x/(1-x)-\lambda P_0(x)\big](1-\widetilde y).
+\end{equation}
+The change of state is affine at each attack. Hence it commutes with
+the RK stages. The fold coefficients \(A,B\) of \cref{eq:fold-jet-combinations}
+are \(-1/2,1/2\), respectively, and \(E=1,\ C_\eps=D=F_s=S_\eps=0\).
+Thus \(L_0=3/8,\ \XiJ=-2,\ K_\theta=3\beta_\theta/4\).
+The parameter of \cite[Sec.~3.1]{PoggialeEtAl2020} is
+\(\lambda_P=1-b-2mb/(a-m)\). At \(a=27/20\),
+\(\lambda_P'=16/9\), so the leading term \(a_{\fl}-27/20
+\sim\eta c_p(3/8)\) gives
+\[
+ \frac{16}{9}c_p\frac38=\frac{81}{160}
+       =\frac{mb(1+b)^2}{(1-b)^3}
+\]
+as the coefficient of \(\eta\) in \(\lambda_P\), in agreement
+with their Theorem~1. This is a comparison of leading flow terms.
+Hereafter \(y\) denotes the slow coordinate of \cref{eq:finite-box}.
+
 Write \(w=(1,2,1)^T/4,\ c=(0,1/2,1)^T,\ s=(-1,0,1)^T,\ n=(1,-2,1)^T\)
 and \(e_2=(0,1,0)^T\). With \(t_0=129/150323855360,\ g_0=7t_0/64\)
 and \(\delta^\circ=-1161/461168601842738790400\), the tableau has weights
@@ -42,12 +67,20 @@ and \(\delta^\circ=-1161/461168601842738790400\), the tableau has weights
  \mu_T=\tfrac{32}{7}\big[g_0(q-1)-(25/128-9\delta/16)\theta_T\big].
  \end{aligned}
 \end{equation}
-In particular \(w^TAc=1/6+\delta\). Each step scan freezes \(q,d,t,y\).
+In particular \(w^TAc=1/6+\delta\). Thus the coefficient \(3\delta/4\)
+is strictly negative throughout the family. The positive-step
+equalities below occur with this coefficient nonzero. We establish
+the bounds on the specified box directly, without assigning numerical
+values to the smallness constants in \cref{thm:displacement}.
+Each step scan freezes \(q,d,t,y\).
 
 The two inlet graphs are fixed as follows. On the attracting wing take
 \(j=+1\), on the repelling wing \(j=-1\), so \(j=-\varsigma\) in the
 fold coordinates of \cref{sec:general-data}. Put \(W=19/50,\ U=u-jW\xi\)
 and \(V=f(U)/a+\eta v\) on a circle of period two in \(\xi\).
+For both dynamics we select the unique periodic graph with
+\(.04\le v\le .40\) and Lipschitz constant at most 500
+(\cref{supp:finite-transfer}).
 Complete the inward field by weighting its local expression by
 \(\chi(\xi)\) and the exterior field \((.35\eta,-(v-.15)/2)\) by
 \(1-\chi\). The flow uses the invariant graph of this completed field.
@@ -74,16 +107,19 @@ displacement is \(\Phi=\Delta a=\eta c_p(L_h-L_f)\).
 A marked scan freezes \(q,d,t\) and \(k=k_b>0\) and varies \(\eta\).
 
 \subsection{From the trial attack to the physical section}\label{sec:finite-transfer-body}
-We first locate the two physical roots. A degree-44 trial approximates
-their displacement. To bound its error even as \(k\downarrow0\), we
-correct both its height and its attack by their discrepancies from the
-joined flow at zero step.
+We need a bound on the error in the displacement that remains
+useful after division by \(k^2\). We will first locate the flow
+root, then correct a degree-44 trial for the graph and the attack
+so that it agrees with the joined flow at zero step. Once we have
+bracketed the map root, we estimate its derivatives separately.
+
+\noindent\textbf{The sign on the physical section.}
 Read each selected graph at its first inward passage to \(U=u\).
 For the map, start at this exact abscissa and follow its contained
 preimages back to the open inlet overlap. Adding one step there gives
 the same graph by invariance. Thus neighbouring choices of the last
 inlet cell give identical section functions, including their derivatives
-through order two for \(k>0\). With \(B=3/5\), put
+through order two for \(k>0\). Put
 \(X=(u-U)/(Br)\), \(Y=(1-aV/B^2)/r^2\). Thus \(X=0\) on
 the physical section. At each trial attack and for each
 \(\bullet=\fl,\rk\) separately, the oriented splitting is
@@ -109,6 +145,8 @@ the base displacement \(<2.5\eta k\). Thus both steps in its correction
 use the original rational field.
 Separate inward-arc estimates continue the graphs to the fold.
 
+
+\noindent\textbf{Monotonicity in the attack rate.}
 On the physical inward arcs put \(p=(a-27/20)/\eta=c_pL\) and
 \(\omega=U(aV-f)/(\eta f)\). In these coordinates the step is
 \[
@@ -142,6 +180,8 @@ and \(p=c_pL\), throughout \(|L-3/8|\le r\) we have
 \]
 For \(0<k\le1/4\) the retained sources give each signed derivative
 \(j b>(.75\cdot .03/2-.001)\eta>.01\eta\), hence \(J_L<-.02\eta\).
+
+\noindent\textbf{The flow root.}
 For the flow let \(\widehat p\) be the attack supplied by the Laurent
 trial in \cref{supp:finite-transfer}. At \(p=\widehat p-10^{-52}\)
 the spatial forcing exceeds \(.3\,10^{-52}\) and dominates the
@@ -154,7 +194,12 @@ the unique \(L_f\) in \(|L-3/8|\le r\)
 (\cref{supp:finite-transfer}). We now bracket the map zero in
 \(|L-3/8|\le r\).
 
-To compare the two roots, freeze the tableau and compute a trial graph
+\noindent\textbf{The graph equation for the map.}
+In the flow problem one can choose successive parameter coefficients
+by cancelling the singularity of a graph equation at the fold
+\cite[Secs.~2--3]{Brons2013}. For the map we instead impose the
+graph identity at the actual output abscissa, including its dependence
+on the stages. Freeze the tableau and compute a trial graph
 \(S=\sum_{n=0}^{44}r^n S_n(X,h)\) and attack
 \(rL_m(h)=\sum_{n=1}^{44}r^n c_n(h)\), starting from \(S_0=X^2-1/2\).
 Insert the stages of step \(rh\) into the graph identity at their
@@ -170,6 +215,7 @@ fixed. Uniqueness in \eqref{eq:finite-trial-recursion} gives
 \(r^{n-1}\) for odd \(n\le43\). Its \(h^0\) column is the truncated
 flow trial, and its \(h^1\) column vanishes by order two.
 
+\noindent\textbf{Correction at zero step.}
 At the true attack \(L_f\) the two flow graphs join to \(M(X)\).
 The two real arcs \(U=u+jW\upsilon,\ 0\le\upsilon\le .54\), together
 contain the spatial core \(|X|\le10.2\), or \(|U-u|\le10.2Br\).
@@ -191,6 +237,7 @@ this bounds \(|\rho|<10^{-41}\) on the unit step disk
 (\cref{supp:finite-transfer}). Applying the maximum principle
 after division by \(h^2\) gives \(10^{-41}h^2\) on the real capture core.
 
+\noindent\textbf{Two tests for the map root.}
 To bracket the actual map threshold, we transport the residual on each
 wing to the section at two attack rates, one on each side of the
 corrected trial value. Counting inward, let \(i=0\) be the first
@@ -253,6 +300,7 @@ threshold satisfies
  R=L_h-L_f-[L_m(h)-L_m(0)],\qquad |R|<10^{-38}k^2,\quad 0<k\le5/2 .
 \end{equation}
 
+\noindent\textbf{Derivatives at a fixed target.}
 For the curvature we differentiate the two map readings at the same
 attack \(L\). Write \(l=L-L_m(h)\). In the next two derivative
 formulas \(\xi\) is a path parameter for the step, slow parameter or
@@ -300,6 +348,7 @@ twice differentiating the actual zero equation gives
 \(R=l-[L_f-L_m(0)]\) is constant in step and moments. A slow
 derivative of \(R\) also differentiates this correction.
 
+\noindent\textbf{Curvature after normalization.}
 To compare curvature on different slices, put
 \[
  C=(3/2048)^6(s_0/G)(u/G)^4\,\frac{2539107}{104857600000},
@@ -309,7 +358,9 @@ From the \(r^2h^2,r^4h^3,r^6h^4\) columns of
 \(L_m(h)-L_m(0)\) take the terms
 \(C[-3d\,ye^2k^2+4q\,y^2ek^3-y^3k^4]\):
 the chain and gain give the first two coefficients, and the last term
-extracts the reference quartic contribution. Dividing these terms by
+extracts the quartic contribution of the first matrix alone in
+\eqref{eq:finite-tableau}. Its difference from the full coefficient
+is retained even at \(q=d=1,\ t=0\). Dividing these terms by
 \(N\) gives \(4qz-3d-z^2\). The remaining trial monomials, including
 the variation in the quartic coefficient, and the actual-root error
 \(R/N\) form \(E=F-(4qz-3d-z^2)\).
@@ -337,10 +388,12 @@ gives
 lower-face mark in \cref{app:finite-signs}, item~\ref{band:marked}.
 
 \subsection{The step maximum and the local fold}\label{sec:finite-count}
-To count the zeros of the physical shift, we use the bounds on the
-normalized shift and its derivatives. At fixed slow
-parameter, \(z=yk/e\) is an increasing coordinate in the step.
-
+At fixed slow parameter \(z=yk/e\) increases with the physical
+step. We first exclude zeros near both ends of the step interval.
+On the remaining interval we use the slopes on either side of the
+maximum and the curvature near it to count crossings. A stationary
+zero then gives two equations for locating the contact as the
+tableau varies.
 \begin{proof}[Proof of \cref{thm:finite-envelope}]
 Since \(\Phi=\eta c_p N F\), the positive factors leave the signs
 of \(F\) at positive steps unchanged. The enclosures in \cref{app:finite-signs}, item~\ref{band:outer}, give
@@ -505,13 +558,17 @@ face one may construct the coordinates using the \(C^2\) extension
 \end{proof}
 
 \subsection{The marked step}
-At \(k_b=1/8\) define the lower-face chain level \(d=b_s(q,t)\)
-by \(\Phi(k_b,2^{-20},b_s(q,t),q,t)=0\), with controls ordered
-as \((d,q,t)\). A stationary equality also requires \(\Phi_k=0\).
-First fix \(q,t\) and compare the slow scans for different chain levels
-\(d\), keeping the tableau fixed within each scan. The table then takes
-\(d=b_s(q,t)\) and counts step zeros at each slow value. All cutoffs and face conventions of
-\cref{thm:finite-envelope} apply.
+We can now compare the two scans at \(k_b=1/8\). Fix \(q,t\)
+and let \(d=b_s(q,t)\) solve
+\(\Phi(k_b,2^{-20},b_s(q,t),q,t)=0\) on the lower slow face,
+with the controls ordered as \((d,q,t)\). This equality at the
+mark is stationary precisely when \(\Phi_k=0\) as well.
+
+In the first part of the corollary we vary the slow parameter
+with the step fixed, comparing different choices of \(d\). In the
+table we set \(d=b_s(q,t)\) and count step equalities at each
+slow value. Within each scan the tableau stays fixed. The cutoffs
+and face conventions of \cref{thm:finite-envelope} apply.
 \begingroup
 \emergencystretch=1em
 \begin{corollary}[Classification at the marked step \(k_b=1/8\)]

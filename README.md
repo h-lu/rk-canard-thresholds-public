@@ -2,9 +2,11 @@
 
 **Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0009-0000-2717-5968)
 
-[**Read the 54-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.0.0/fold-response-law-nonlinearity.pdf) ·
-[**Source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
-[Zenodo DOI](https://doi.org/10.5281/zenodo.24864706)
+[**Read the 62-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.1.0/fold-response-law-nonlinearity.pdf) ·
+[**Source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.1.0/fold-response-law-nonlinearity-source.zip) ·
+[Zenodo 4.0.0](https://doi.org/10.5281/zenodo.25145301)
+
+**Cite this version:** Lu, H. (2026). *Local Maximal-Canard Thresholds under Runge–Kutta Discretization: Shifts and Their Zeros* (Version 4.0.0). Zenodo. [10.5281/zenodo.25145301](https://doi.org/10.5281/zenodo.25145301).
 
 ## Lean 4 verification
 
@@ -15,7 +17,7 @@
 | **A · Small-step threshold shift** | The common-window threshold roots and the leading shift law for the specified Runge–Kutta families. | [![Theorem A Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml/badge.svg?branch=formalization%2Ftheorem-a-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692) · [Replay](#theorem-a-in-lean) |
 | **B · Positive-step coincidences** | The two-simple / one-double / zero coincidence classification for the specified three-stage family. | [![Theorem B Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml/badge.svg?branch=theorem-b-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/49036743473) · [Replay](#theorem-b-in-lean) |
 
-The proof sources are on the default branch in [`formalization/`](formalization/) and [`theorem-b/formalization/`](theorem-b/formalization/). The badges show the independently passing runs from before the merge; the source trees were merged unchanged. The [paper release](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0) is unchanged.
+The proof sources are on the default branch in [`formalization/`](formalization/) and [`theorem-b/formalization/`](theorem-b/formalization/). The badges show the independently passing runs from before the merge; the source trees were merged unchanged. The [62-page paper release](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.1.0) preserves the statements of Theorems A and B. The [earlier 54-page release](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0) remains available.
 
 **Jump to:** [Mathematical results](#mathematical-results) · [How to verify in Lean](#how-to-verify-in-lean) · [Paper and reproduction](#paper-and-reproduction)
 
@@ -101,8 +103,7 @@ The [Lean 4 formalization](formalization/) proves the frozen
 The [proof entry point](formalization/RKPilot/GeneralTableau/DotMatchedTheoremA.lean)
 establishes the common-window roots, existence of a matched rule, and the
 signed shift laws, including the uniform small-radius limit with independently
-small step and radius and the fixed-radius step expansion. The manuscript
-and its v1.0.0 artifacts are unchanged.
+small step and radius and the fixed-radius step expansion. The earlier v1.0.0 artifacts remain unchanged; the current paper preserves the frozen theorem statement.
 
 With [Elan](https://github.com/leanprover/elan) installed, run:
 
@@ -188,7 +189,7 @@ statement and its certificate in Lean.
 ### Rebuild the paper and figures
 
 The [reproduction directory](reproduction/) is an exact extraction of the
-versioned bundle. Its [build and integrity manifest](reproduction/SUBMISSION_MANIFEST.md)
+versioned bundle. Its [build and integrity manifest](reproduction/MANIFEST.md)
 lists the TeX and Python toolchain, the paper build, and the figure, statement,
 and link audits. The plot inputs, numerical data, and production scripts
 are included. The [root checksums](SHA256SUMS) cover the downloadable PDF and ZIP.

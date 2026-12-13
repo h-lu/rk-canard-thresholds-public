@@ -1,11 +1,13 @@
 \section{Examples and interpretation}\label{sec:applications}
-At the right van der Pol fold, \cref{cor:physical-threshold} gives
-the sign of the leading threshold displacement. The coefficient of this
-leading term vanishes for a member of the two-stage family below.
-
+We return to the van der Pol parameter that motivated the
+comparison. At the right fold the chain defect determines the
+sign of the leading coefficient. Varying a two-stage
+tableau then illustrates the difference between cancellation of
+the leading term and the positive-step equalities proved in
+\cref{thm:finite-envelope}.
 \subsection{The right fold of van der Pol}
 
-Consider the fast-time van der Pol system
+We apply \cref{cor:physical-threshold} to the fast-time system
 \begin{equation}
  \label{eq:vdp-physical-system}
  \dot x=y-\frac{x^3}{3}+x,
@@ -52,8 +54,8 @@ numerical threshold and its paired flow threshold is \(O_\eps(h^2)\)
 as \(h\to0\).
 \end{corollary}
 
-For a numerical approximation to one fold-matched observable, consider the
-self-adjoint two-stage order-two family
+To vary the sign of the coefficient while keeping the field
+fixed, consider the self-adjoint two-stage family of order two
 \begin{equation}
  \label{eq:vdp-two-stage-family}
  \Amat_\rho=
@@ -75,46 +77,50 @@ It has \(\beta_\rho=1/12-\rho\), so
  \longrightarrow \frac{12\rho-1}{96},
  \qquad \eps\downarrow0,\quad h=\eps^q,\quad q>0,
 \end{equation}
-uniformly over the admissible selection labels \(\sigma_f,\sigma_m\).
-For \cref{fig:vdp-invariant-graph-thresholds} we use the periodic
-completion specified in \cref{app:vdp-completion}, with the actual branches
-on the physical collars and a contained inverse on the repelling side.
-A periodic cubic-spline graph transform approximates the four graphs.
-From \(0.20\le |u|\le0.25\), continue each to \(u=0\) by its local
-dynamics. Solve the flow splitting for \(L_{\fl}\) and the map splitting
-at \(L_{\fl}+h^2r^2Q\). Thus \(-Q=(a_{\rk}-a_\fl)/(h^2\eps^2)\).
-The companion source archive includes the readings in
-\path{common_completion_threshold_validation_data.csv}
-(SHA-256 begins \texttt{44fa550647c8ad95}) and the separate off-grid
-residual, slope, refinement and inverse-step diagnostics. Panel (a) gives numerical readings at the fixed
-step \(h=0.4\). The coefficient in \cref{cor:vdp} applies on the
-sufficiently small rectangle of part \textup{(ii)} of \cref{thm:displacement}.
+uniformly over the admissible selections \(\sigma_f,\sigma_m\).
 
+\Cref{fig:vdp-invariant-graph-thresholds} illustrates one matched
+choice. We use the periodic completion in \cref{app:vdp-completion},
+with the actual branches on the physical collars and a contained
+inverse on the repelling side. A periodic cubic-spline graph transform
+approximates the four graphs. From \(0.20\le |u|\le0.25\) we continue
+each graph to \(u=0\) by its local dynamics. We solve the flow
+splitting for \(L_{\fl}\) and the map splitting at
+\(L_{\fl}+h^2r^2Q\). Thus \(-Q=(a_{\rk}-a_\fl)/(h^2\eps^2)\).
+
+Panel (a) compares numerical values at \(h=0.4\) with the lines
+\((12\rho-1)/96\). The square markers are indistinguishable from
+zero at this resolution. In panel (b), at \(r=.06\), the absolute
+displacements divided by \(\eps^2\) for \(\rho=1/24,1/8\) overlap.
+The off-grid residuals, slopes and refinement comparisons are
+numerical diagnostics. A plotted zero cannot certify equality at
+a positive step. The matched estimate in \cref{cor:vdp} applies
+on the sufficiently small rectangle of \cref{thm:displacement}\textup{(ii)}.
 \begin{figure}[!t]
  \centering
  \includegraphics[width=0.96\textwidth]
    {common_completion_threshold_validation.pdf}
- \caption{Van der Pol thresholds from 1024 graph nodes. In (a) the
- lines give \((12\rho-1)/96\) and the square markers coincide with
- zero at this resolution. In (b), at \(r=.06\), the absolute displacements
- divided by \(\eps^2\) for \(\rho=1/24,1/8\) overlap.}
+ \caption{Numerical van der Pol threshold shifts from 1024 graph nodes,
+ with (a) fixed step and (b) fixed fold radius.}
  \label{fig:vdp-invariant-graph-thresholds}
 \end{figure}
 
 \subsection{Threshold coefficients for standard methods}
 
-In the two third-order defect coordinates the normalized half-Gaussian
-mean of \(Q_{10}\) in \eqref{eq:Q10-projection} is
+The same dependence on a single method coefficient holds for the
+whole fold class. In the two third-order defect coordinates, the
+normalized half-Gaussian mean in \eqref{eq:Q10-projection} is
 \begin{equation}
  \label{eq:rank-one-response}
  (\alpha,\beta)
  \longmapsto -\frac38\beta\,\XiJ(J).
 \end{equation}
-For \(\XiJ(J)\ne0\) its kernel is the bushy axis; for \(\XiJ(J)=0\) it vanishes identically.
-The last column of \cref{tab:standard-method-defects} multiplies
-\(\XiJ/(D+2)\) to give \(K_\theta\). The three explicit RK2 rows have the same chain
-defect and threshold coefficient, although their bushy defects differ.
-
+If \(\XiJ(J)\ne0\), its kernel is the bushy axis \(\beta=0\).
+If \(\XiJ(J)=0\), the functional vanishes identically.
+Multiplying the last column of \cref{tab:standard-method-defects}
+by \(\XiJ/(D+2)\) gives \(K_\theta\). In particular, the three
+explicit RK2 methods have different bushy defects but the same
+threshold coefficient.
 \begin{table}[!htbp]
  \centering
  \small
@@ -137,6 +143,9 @@ defect and threshold coefficient, although their bushy defects differ.
 \end{tabular}
 \end{table}
 
+The last row shows why cancellation of the threshold coefficient
+requires only one of the two third-order conditions when
+\(\XiJ(J)\ne0\).
 \begin{corollary}[Observable-specific cancellation]
  \label{cor:chain-cancellation}
 For every fold datum in the normalized class, the coefficient of
@@ -150,4 +159,6 @@ does not require the bushy-tree condition and is therefore strictly weaker
 than classical third order.  For a particular system, the same leading
 coefficient also vanishes when \(\XiJ(J)=0\).
 \end{corollary}
-The two-stage member at \(\rho=1/12\) is an order-two witness in \cref{tab:standard-method-defects}.
+For example, the two-stage method at \(\rho=1/12\) has
+\(\beta=0\) and \(\alpha=-1/96\) (\cref{tab:standard-method-defects}).
+Its classical order is two.

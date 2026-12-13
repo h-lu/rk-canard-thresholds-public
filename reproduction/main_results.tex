@@ -1,15 +1,16 @@
 \section{Proof of the small-step displacement law}\label{sec:main-results}
-At fixed fold and method, we compare the two splittings as functions of
-the same parameter \(L\) on \(\mathcal W_r(J)\). We first obtain a
-nonzero flow slope and compute the local RK residual there. Its two
-transported wing values determine the displacement in \cref{thm:displacement}.
-
+We first compare the two splittings in \cref{thm:displacement} at
+the same \(L\) throughout \(\mathcal W_r(J)\). We transport the
+one-step height error along each wing and subtract the contributions
+at the section. The flow slope then tells us how far the parameter
+must move to compensate for this difference.
 \subsection{Fold data and incident graphs}\label{sec:general-data}
-We first specify the uniform bounds used to compare section heights in
-\cref{thm:displacement}. They concern the normalized vector field, the
-RK stages, and the two selected graphs. Here \(y\) is the normalized slow
-state coordinate.
-
+There are two small parameters in this comparison. The field
+determines the scale \(r\) of the fold region, while the method takes
+steps of size \(H=hr\) in the rescaled time. We specify the bounds
+on the field, the stages and the graphs that will hold uniformly as
+both parameters decrease. Here \(y\) is the normalized slow state
+coordinate.
 \begin{definition}[Normalized analytic fold class]\label{def:normalized-fold-class}
 Give the variables the weights
 \begin{equation}
@@ -73,10 +74,10 @@ In the fold jet we use the combinations
  \qquad \XiJ(J)=F_3(J)-2G_2(J).
 \end{equation}
 
-Use the RK branch issuing from coincident stages at zero step, forward
-on the attracting wing and with its contained inverse on the repelling wing.
-
-Choose a common \(\delta>0\) with the graphs in the real part of \(\Omega\), and set
+We use the RK branch issuing from coincident stages at zero step.
+We follow it forward on the attracting wing and use its contained
+inverse on the repelling wing. Choose a common \(\delta>0\) with
+the graphs in the real part of \(\Omega\) and set
 \begin{equation}
  \label{eq:local-sections}
  \Sigma_{\rm in}=\{x=-\delta\},
@@ -86,10 +87,9 @@ Choose a common \(\delta>0\) with the graphs in the real part of \(\Omega\), and
  \Sigma_{\rm out}=\{x=\delta\}.
 \end{equation}
 
-The side sections supply the two graphs. Their splitting in
-\cref{def:local-splitting} is read at \(\Sigma_{\rm c}\).
-The coordinates for its evaluation in the fold are
-
+We continue the graphs from the side sections to \(\Sigma_{\rm c}\),
+where we measure the splitting in \cref{def:local-splitting}. In
+the fold region we use the variables
 \begin{equation}
  \label{eq:fold-scaling}
  r=\sqrt\eps,
@@ -105,7 +105,8 @@ The coordinates for its evaluation in the fold are
  \zeta=rt.
 \end{equation}
 
-The center of the flow crossing and its closed response window are
+The leading flow threshold in \(L\) and the window in which we
+locate both roots are
 \begin{align}
  \label{eq:main-L0-definition}
  L_0(J)&=
@@ -116,13 +117,18 @@ The center of the flow crossing and its closed response window are
 with \(C_W>0\) uniform.
 
 Fix a compact \(L\)-interval \(\Lambda\) containing all these windows
-for sufficiently small \(r\). On the attracting wing the collar and bridge
-are \(I_{\att}^{\rm col}=[-2\delta,-\delta/2]\) and
-\(I_{\att}^{\rm br}=[-\delta,0]\); on the repelling wing use their
-reflections. They meet on \(I_q^{\rm ov}=I_q^{\rm col}\cap I_q^{\rm br}\).
-Let \(f_J(x,\phi_J(x),0,0)=0\) define the critical graph and write
+for sufficiently small \(r\). On the attracting wing the collar and
+bridge are \(I_{\att}^{\rm col}=[-2\delta,-\delta/2]\) and
+\(I_{\att}^{\rm br}=[-\delta,0]\). On the repelling wing we use
+their reflections. Write
+\(I_q^{\rm ov}=I_q^{\rm col}\cap I_q^{\rm br}\) for the overlap.
+Let \(f_J(x,\phi_J(x),0,0)=0\) define the critical graph and put
 \(a_+=\max(a,0)\).
 
+On the collar we control the distance to the critical graph together
+with its derivatives. On the bridge the horizontal scale shrinks to
+\(r\) near the fold. The weights in the second bound below allow
+for this change of scale when we differentiate the height.
 \begin{definition}[Admissible selections]\label{def:admissible-selection}
 For each wing \(q=\att,\rep\), a collar graph \(m_{\bullet,q}\) and a
 bridge graph \(u_{\bullet,q}\), both over \(\Lambda\), agree on the
@@ -210,8 +216,9 @@ with the same uniform coefficient bound.
 \end{definition}
 
 \subsection{From the incident graphs to a one-step defect}\label{sec:fold-geometry}
-The attracting and repelling graphs use opposite time directions. We record the stages used
-on each wing before comparing their section heights.
+A step toward the section on the repelling side is an inverse
+step. Writing the inverse as a forward formula with negative step
+allows us to use the same residual calculation on the two wings.
 For \(F_J=(f_J,\eps g_J)\), the stages and output are
 \begin{equation}
  \label{eq:normalized-rk-map}
@@ -243,7 +250,10 @@ on contained branches. Both tableau families are compact. Over their union
 write \(B_A=\sup_{\vartheta,i}\sum_j|a_{ij}^{\vartheta}|\),
 \(B_b=\sup_\vartheta\sum_i|b_i^\vartheta|\), so \(\|c_\vartheta\|_\infty\le B_A\).
 
-The leading flow slope is set by
+We next separate two sources of variation in the section heights.
+Changing the incident graph for a given flow or map has an exponentially
+small effect. Varying \(\lambda\) changes the flow splitting at a
+rate of order \(r\), with leading coefficient
 \begin{equation}
  \label{eq:flow-slope-coefficient}
  a(J)=(D+2)\sqrt{\frac{\pi}{2}},
@@ -294,15 +304,11 @@ The constants and neighbourhoods are uniform over folds, tableaux and selections
 We extend the dynamics beyond each collar, using the forward branch on
 the attracting wing and the backward branch on the repelling wing.
 We restrict each invariant graph to the region where the extended
-dynamics agree with the original branch. With \(L\) frozen, the reduced normal
-equilibria of the oriented field attract at a uniform positive rate
-on the collar \cite[Theorem~1 and Remark~0]{Nipp1992Smooth}.
-For the separately completed map the strip is invariant and the base
-map is invertible. On its invariant slope cone let \(N\) bound normal
-transfer and \(1/\beta\) the inverse base derivative. The inequalities
-\(N/\beta^j\le1-ch\) for \(1\le j\le7\) in \cref{lem:collar-jets}
-(\(\omega=r^2,\ m=7\)) give smooth reference graphs at fixed
-step \cite[H1, Theorems~3 and~5]{NippStoffer1992}.
+dynamics agree with the original branch. We include \(L\) as a frozen base coordinate.
+The oriented normal equation is uniformly attracting on either collar.
+For the flow time map and the completed numerical step the normal
+contraction per step is \(1-\kappa h\) or better, while the base
+increment has derivative \(O(hr^2)\).
 In \cref{lem:collar-jets,app-geom:construction} we bound the jets uniformly
 as the step tends to zero and continue the reference graphs to the section.
 Write \(X=\varsigma z\), with \(z=|x|/r\), \(\varsigma=-1\) on the
@@ -343,7 +349,9 @@ for \(C_W\) larger than the uniform profile error constant divided
 by \(\inf a\). This gives the simple root in the closed window.
 \end{proof}
 
-The scaling \(\mathcal S_r(X,Y)=(rX,r^2Y)\) conjugates the numerical map exactly:
+We now hold the flow graph fixed and measure how far one RK step
+takes a point off that graph. The linear scaling \(\mathcal S_r(X,Y)=(rX,r^2Y)\)
+gives the exact conjugacy
 \begin{equation}
  \label{eq:inner-map}
  \widehat\Phi_{J,r,H,\theta,L}
@@ -351,9 +359,9 @@ The scaling \(\mathcal S_r(X,Y)=(rX,r^2Y)\) conjugates the numerical map exactly
    \Phi_{J,h,\theta,r^2,r^2L}\circ\mathcal S_r.
 \end{equation}
 
-The two cubic defects of the method are as follows, with \(\cvec_\theta^{\circ2}\)
-denoting the entrywise square of \(\cvec_\theta\):
-
+Write \(\cvec_\theta^{\circ2}\) for the entrywise square of
+\(\cvec_\theta\). The cubic defects for the bushy tree and the chain,
+respectively, are
 \begin{equation}
  \label{eq:rk-defect-coordinates}
  \alpha_\theta
@@ -363,18 +371,19 @@ denoting the entrywise square of \(\cvec_\theta\):
  =b_\theta^T\Amat_\theta\cvec_\theta-\frac16.
 \end{equation}
 
-In the canonical inner fold
+The canonical inner fold has the connecting orbit
 \begin{equation}
  \label{eq:canonical-fold-orbit}
  Y=X^2-\frac12,
  \qquad
  \frac{\dd X}{\dd\zeta}=\frac12.
 \end{equation}
-Write \(Y=Y_{\rm f}(X)\) for the actual flow graph. On the canonical
+Let \(Y=Y_{\rm f}(X)\) denote the actual flow graph. We are free
+to translate both flow graphs vertically by the same amount because
+their difference at the section is unchanged. On the canonical
 parabola the unshifted cubic normal defect is \((\beta-\alpha)X\).
-A height translation by \(q_\theta H^2\) adds \(2q_\theta X\) to
-that coefficient. We therefore compare to the shifted graph
-\(e=Y_{\rm f}+q_\theta H^2\), with
+A translation by \(q_\theta H^2\) adds \(2q_\theta X\) to that
+coefficient. To cancel it we use \(e=Y_{\rm f}+q_\theta H^2\), with
 \begin{equation}
  \label{eq:rk-comparator-data}
  \begin{aligned}
@@ -401,7 +410,7 @@ The adjoint satisfies
  d^\dagger=d,\qquad
  \gamma^\dagger=-\gamma.
 \end{equation}
-The shifted canonical graph has first residual
+The quartic term of the shifted canonical residual is
 \begin{equation}
  \label{eq:canonical-hermite-mode}
  \widehat H^4\gamma\mathscr H_2(X),
@@ -445,7 +454,16 @@ by \cref{app-res:datum-jet,sec:divided-proof}.
 All value bounds are uniform over the specified data and graphs.
 \end{proposition}
 \begin{proof}
-Write \(\sigma\) for a signed step, \(|\sigma|\le H\). For an invariant
+For clarity, the stages of a step \(\sigma\) from \(Z\) on
+the unshifted graph satisfy
+\[
+ Z_i-Z=\sigma c_i\mathcal V+\sigma^2(\Amat\cvec)_i
+                 \mathcal V'\mathcal V+O(\sigma^3P(X)).
+\]
+Inserting these into the output gives cubic coefficients
+\(b^T\cvec^{\circ 2}/2\) and \(b^T\Amat\cvec\), whereas two
+differentiations of the flow velocity give \(1/6\) for each.
+Take \(|\sigma|\le H\). For an invariant
 flow graph the exact flow from \((X,Y_{\rm f}(X))\) lands on the graph at its
 new abscissa. The RK map has the same constant, linear and quadratic
 terms as the flow by \eqref{eq:rk-order-two-conditions}. Translating the
@@ -526,17 +544,18 @@ enhanced choice.
 \end{proof}
 
 \subsection{Transport to the section}\label{sec:gaussian-root}
-To transport the signed residual of \cref{prop:exact-residual}, we
-compare the two output heights at the same abscissa on each inward step.
-In \(Y\)-units write \(w\) for the numerical graph and set
+When applying \cref{prop:exact-residual}, we must allow for
+different horizontal displacements on the two graphs. We fix the \emph{output} abscissa on
+each inward step and allow the two inputs to differ. In \(Y\)-units
+write \(w\) for the numerical graph and use the comparison graph
 \begin{equation}
  \label{app-tr:shifted-comparator}
  e=Y_{\rm f}+q_\theta H^2
 \end{equation}
-
-where \(Y_{\rm f}\) is the enhanced flow graph. In the oriented coordinate
-\(z=\varsigma X\), the full cells of \cref{app-geom:construction} run
-inward along \(w\) on a chain
+where \(Y_{\rm f}\) is the enhanced flow graph. Write
+\(z=\varsigma X\), so that the section is at \(z=0\) on either wing.
+Index the nodes from the section outwards. The full cells of
+\cref{app-geom:construction} run inwards along \(w\) on the chain
 \begin{equation}
  \label{app-tr:stopped-chain}
  0=z_0<z_1<\cdots<z_N,
@@ -544,9 +563,8 @@ inward along \(w\) on a chain
 \end{equation}
 
 Cell \(k\) takes \(z_{k+1}\) on \(w\) and \(\xi_{k+1}\) on \(e\)
-to the same \(z_k\). In the next identity \(t,\zeta,\xi\) are these
-three spatial abscissae \(z_k,z_{k+1},\xi_{k+1}\), respectively.
-
+to the same \(z_k\). In the next lemma the target is \(t=z_k\)
+and the two sources are \(\zeta=z_{k+1}\) and \(\xi=\xi_{k+1}\).
 \begin{lemma}[Common-target cell identity]
  \label{app-tr:common-target}
 Let
@@ -555,7 +573,7 @@ Let
  \qquad T(z,v)=z-H\mathcal P(z,v),
 \]
 be \(C^1\) on a convex neighbourhood.  Let \(w\) be an invariant graph
-and let \(e\) be a comparison graph.  Suppose that the projected graph
+and let \(e\) be a \(C^1\) comparison graph. Suppose that the projected graph
 maps are strictly monotone and that \(\zeta\) on \(w\) and \(\xi\) on
 \(e\) have the same target \(t\):
 \begin{equation}
@@ -571,7 +589,7 @@ Assume that
  1-H\overline{\mathcal P}_z\ne0,\qquad
  1-H\overline{\mathcal P}_z-H\overline{\mathcal P}_v\,\overline e'\ne0 .
 \]
-Then the following quotients are defined:
+The cell multiplier \(M\) is defined by
 \begin{equation}
  \label{app-tr:exact-multiplier}
  a=\frac{\overline{\mathcal P}_v}
@@ -760,7 +778,12 @@ The same section identity consequently has remainder
 \end{equation}
 
 \subsection{From section heights to the two parameter laws}\label{sec:root-transfer}
-We now locate the numerical root and distinguish the two terminal regimes.
+The estimates \eqref{eq:all-selection-response-remainder} and
+\eqref{eq:matched-response-remainder} concern heights at a common
+parameter. We first show that the numerical splitting has a positive
+slope throughout the window. This lets us pass from heights to roots.
+For matched graphs we can also take the limit in the step at fixed
+radius.
 \begin{proof}[Proof of \cref{thm:displacement}]
 \textup{(i)} Use the inner splitting functions
 \begin{equation}
@@ -873,10 +896,17 @@ and \eqref{eq:matched-uniform-limit}.
 
 To find the quadratic coefficient at fixed \(r>0\), we retain the matched
 inlet term in the transport formula as the step tends to zero.
-Let \(p_\varsigma(z)>0\) be the inward speed of the
-selected flow, \(G(z)\) its normal transport from \(z\) to the section with \(G(0)=1\),
-and \(Q_0(z,L)=\mathcal Q_\varsigma(r,0,z,L)\) the full divided residual
-on that wing at zero step. Write
+In the inward inner time let the flow in \((z,Y)\) be
+\((\dot z,\dot Y)=(-p,b)\). On its graph \(Y=Y_{\fl}(\varsigma z)=:m_*(z)\)
+put \(p_\varsigma=p(z,m_*)>0\) and define
+\[
+ G(z)=\exp\!\left(\int_0^z
+ \frac{b_Y(s,m_*)+m_*'(s)p_Y(s,m_*)}{p_\varsigma(s)}\,\dd s\right).
+\]
+Indeed \(Y-m_*(z)\) has linear time rate \(b_Y+m_*'p_Y\).
+Thus \(G\) transports a height variation from \(z\) to the fixed section.
+Let \(Q_0(z,L)=\mathcal Q_\varsigma(r,0,z,L)\) be the full divided
+residual on that wing at zero step. Write
 \(\gamma_0(z,L)=U_{\varsigma,2}(\varsigma rz,L)-q_\theta\).
 With its own collar endpoint \(Z=z_N(L)\) on each wing, the one-wing
 limit of \cref{app-tr:moving-terminal} gives
@@ -965,12 +995,12 @@ at fixed \(r\) now gives
 
 \subsection{Displacement in physical units}
 
-To express the root shift measured in \(\lambda\) in the original
-parameter \(\mu\), we carry the same section and each RK stage through
-the affine change of variables.
+Returning to physical units requires a choice of section and a
+conversion of both the parameter and the step. We carry the section
+and every RK stage through the same affine change of variables.
+The orientation of the parameter matters for the sign of the shift.
 
 Translate the physical fold to the origin. In fast time \(s\) the field is
-
 \begin{equation}
  \label{eq:physical-germ}
  \frac{\dd u}{\dd s}=f(u,v,\eta,\mu),

@@ -16,6 +16,8 @@ DISPLAY_KEYS = {
     "eq:fold-jet-combinations", "eq:flow-slope-coefficient", "eq:threshold-coefficient",
     "eq:main-L0-definition", "eq:rank-one-response", "eq:Q10", "eq:Q10-projection",
     "eq:finite-green", "eq:section-response-coefficient", "eq:attack-field",
+    "eq:finite-normalized", "eq:finite-tableau", "eq:finite-low", "eq:finite-jet-bound",
+    "eq:physical-attack-bracket", "eq:finite-terminal-hessian", "eq:finite-curvature-transfer",
     "eq:finite-box", "eq:moment-box", "eq:finite-margins", "eq:finite-trace",
 }
 

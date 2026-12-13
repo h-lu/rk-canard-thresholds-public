@@ -1,15 +1,19 @@
 \section{The two local threshold laws}\label{sec:physical-setting}\label{sec:headlines}
-Continue the attracting graph from \(x=-\delta\) forward and the
-repelling graph from \(x=\delta\) backward to the fold section
-\(\Sigma_{\rm c}=\{x=0\}\), where \(\delta>0\).
-Each bridge overlaps an incoming collar away from the fold. The two
-pieces of the selected graph agree on that overlap. For the RK map we
-take the branch continuous from zero step and its inverse when both
-endpoints lie on that wing's collar or bridge and the stages stay in
-the common field neighbourhood of \cref{def:admissible-selection}.
-The section value \(m^\sigma(0;r^2L)\) below is the bridge value
-\(u(0;L)\) in that definition.
 
+We call the attracting and repelling sides of the fold the two wings. On each wing an incoming interval away from the fold
+(the collar) overlaps the interval from the side section to the fold
+(the bridge). The two pieces of the selected graph agree on the
+overlap.
+
+We continue the attracting graph forward from \(x=-\delta\) and
+the repelling graph backward from \(x=\delta\), with \(\delta>0\).
+Both continuations end at \(\Sigma_{\rm c}=\{x=0\}\).
+For the RK map we use the branch continuous from zero step and
+its inverse. A step is contained if both endpoints lie in the
+collar or bridge on that wing and the stages stay in the common
+field neighbourhood of \cref{def:admissible-selection}.
+The section height denoted by \(m^\sigma(0;r^2L)\) below is the
+bridge value \(u(0;L)\) in that definition.
 \begin{definition}[Section splitting and threshold]\label{def:local-splitting}
 A selection \(\sigma_\bullet\) for \(\bullet=\fl,\rk\) provides an attracting and a repelling invariant graph from their side
 sections to \(\Sigma_{\rm c}\). Write
@@ -22,22 +26,32 @@ for the graph on wing \(q\in\{\att,\rep\}\). Their splitting is
   -m_{\bullet,\att}^{\sigma_\bullet}(0;\lambda).
 \end{equation}
 Its zero in \(\lambda\) is the selected local maximal-canard threshold.
-Indeed the two heights then give the same point. Flow uniqueness or
-invariance and the contained inverse give its backward attracting and
-forward repelling continuations for as long as they stay in the bridges.
+For the flow, uniqueness identifies the two continuations through that
+point. For the map the condition selects a connecting orbit through
+that point. Its negative iterates lie on the attracting graph and its
+positive iterates on the repelling graph, as long as the steps are
+contained. In particular the definition fixes the phase of the discrete
+connection by requiring an iterate on the section. It asserts neither
+equality of the two graphs on an interval nor uniqueness among
+connections measured on other sections.
 We display \(\theta\) in \(\Delta_{\rk,\theta}^{\sigma_\rk}\) when needed.
 \end{definition}
 
+
+\smallskip\noindent\textbf{The data for \cref{thm:displacement}.}
 In the normalized analytic fold \(J\) of \cref{def:normalized-fold-class}
-write \(\dot x=f_J=x^2-y+\cdots\), \(\dot y=\eps g_J\), with
-\(g_J=x-\lambda+\cdots\). Set \(r=\sqrt\eps,\ \lambda=r^2L,\ H=hr\).
-The window \(\mathcal W_r(J)=\{L:|L-L_0(J)|\le C_Wr\}\) is centered at
-the leading flow threshold \(L_0(J)\) in \eqref{eq:main-L0-definition}.
-In \(f_J\), \(A,B,D\) multiply \(x^3,xy,x\lambda\), and in \(g_J\),
-\(E,F_s\) multiply \(x^2,y\). Put \(\XiJ(J)=A+B-2(E+F_s)\).
-For the RK tableau \((\Amat_\theta,b_\theta,\cvec_\theta)\), its chain
-defect is \(\beta_\theta=b_\theta^T\Amat_\theta\cvec_\theta-1/6\).
-With \(D+2\) uniformly positive, the shift coefficient is
+the rates are \(\dot x=f_J=x^2-y+\cdots\) and \(\dot y=\eps g_J\),
+with \(g_J=x-\lambda+\cdots\). Put \(r=\sqrt\eps,\ \lambda=r^2L\)
+and \(H=hr\). We seek both roots in the same window
+\(\mathcal W_r(J)=\{L:|L-L_0(J)|\le C_Wr\}\) about the leading flow
+value \(L_0(J)\) in \eqref{eq:main-L0-definition}.
+
+The coefficients of \(x^3,xy,x\lambda\) in \(f_J\) are \(A,B,D\),
+and those of \(x^2,y\) in \(g_J\) are \(E,F_s\). Their contribution
+to the shift involves \(\XiJ(J)=A+B-2(E+F_s)\). The RK tableau
+\((\Amat_\theta,b_\theta,\cvec_\theta)\) enters through its chain
+defect \(\beta_\theta=b_\theta^T\Amat_\theta\cvec_\theta-1/6\).
+For \(D+2\) uniformly positive the coefficient is
 \begin{equation}
  \label{eq:threshold-coefficient}
  \boxed{
@@ -48,23 +62,28 @@ With \(D+2\) uniformly positive, the shift coefficient is
  =-\frac{3\beta_\theta}{4(D+2)}\XiJ(J).}
 \end{equation}
 
-On the collar an admissible height differs from the critical graph by
-\(O(r^2)\) through four \(x\)- and two \(L\)-derivatives. On the bridge
-\(r^{\max(i-2,0)}\partial_x^i\partial_L^j u\) is uniformly bounded
-for \(i\le4,\ j\le2\). The forward horizontal flow velocity is comparable
-to \(r^2\), and the forward map increment to \(hr^2\)
-(\cref{def:admissible-selection}). At fixed \(J,r\) for the flow, and
-\(J,\theta,r,h\) for the map, an independent choice selects a pair of
-wing graphs over the entire \(L\)-interval for each dynamics. The
-parameter \(L\) varies within the chosen graphs. The order conditions
-allow every classical order at least two. A matched rule fixes the flow
-graphs independently of \(h,\theta\), with five spatial derivatives
-in the weighted bounds (four for admissibility), two in \(L\),
-and a flow continuation across the section. On each incoming collar (a normally hyperbolic interval away from the fold), it requires
-the map-minus-flow height divided by \(h^2r^4\) to have a step-independent
-coefficient with a uniform \(O(h)\) error in \(C_x^3C_L^1\)
-(\cref{def:enhanced-selection,def:fold-matched}).
 
+The order conditions allow every classical order at least two.
+We fix the bounds on the graphs before choosing them.
+On each collar an admissible height differs from the critical graph
+by \(O(r^2)\) through four \(x\)- and two \(L\)-derivatives. On the
+bridge \(r^{\max(i-2,0)}\partial_x^i\partial_L^j u\) is uniformly
+bounded for \(i\le4,\ j\le2\). The forward horizontal flow velocity
+is comparable to \(r^2\), and the forward map increment to \(hr^2\)
+(\cref{def:admissible-selection}).
+
+\emph{Independent selections.} At fixed \(J,r\) for the flow and
+\(J,\theta,r,h\) for the map, choose the two pairs of graphs independently
+over the entire \(L\)-interval. We vary \(L\) within each
+choice to locate its root.
+
+\emph{Matched selections.} We fix the flow graphs independently of
+\(h,\theta\) and require the weighted bounds through five spatial
+derivatives and two in \(L\), together with a flow continuation
+across the section. On each collar the map height minus the flow
+height, divided by \(h^2r^4\), must have a step-independent coefficient
+with a uniform \(O(h)\) error in \(C_x^3C_L^1\)
+(\cref{def:enhanced-selection,def:fold-matched}).
 \begin{theorem}[Small-step threshold displacement]\label{thm:displacement}
 Fix a compact normalized analytic fold class \(\Gclass\) and a compact
 order-two RK family \(\ThetaRK\) as in
@@ -136,20 +155,28 @@ uniform in \(J,\theta\) such that
 \end{equation}
 \end{theorem}
 
-In part \textup{(i)} the displacement divided by \(h^2r^4\) tends to
-\(K_\theta(J)\), including when this coefficient vanishes, whenever
-\(h^{-2}r^{-M-4}e^{-c/r^2}\to0\), in particular for \(h=r^p,\ p>0\).
 
-For the finite-step count fix the Rosenzweig--MacArthur field
-\eqref{eq:attack-field} with \(b=1/5,\ m=9/10\), the three-stage lift
-\eqref{eq:finite-tableau} and the inlet selection of \cref{sec:finite-data}.
-Each wing starts on the invariant graph of its completed flow or map
-over a spatial circle of period two. At \(U=u=2/5\) vary
-\(a=27/20+\eta c_pL\), \(c_p=243/320\), over \(|L-3/8|\le r\).
-Equal wing heights select the flow root \(L_f\) and the map root \(L_h\).
-We count zeros of \(\Phi=\Delta a=a_\rk-a_\fl=\eta c_p(L_h-L_f)\).
-We use \(y\) for the scaled slow parameter and \(z\) for the scaled step,
+In part \textup{(i)} the shift divided by \(h^2r^4\) tends to
+\(K_\theta(J)\) whenever \(h^{-2}r^{-M-4}e^{-c/r^2}\to0\), in
+particular for \(h=r^p,\ p>0\). In part \textup{(ii)} we may also
+let \(h\downarrow0\) first. For each fixed rule, the calculation of
+the coefficient in \eqref{eq:matched-fixed-r-law} retains the inlet
+term on each wing (see \eqref{app-tr:continuous-stopped-expression}).
+Even if \(K_\theta(J)=0\), the matched estimate allows a nonzero
+shift of size \(O(h^2r^5)\).
 
+\smallskip\noindent\textbf{The data for \cref{thm:finite-envelope}.}
+We now count zeros of the displacement itself. Fix the
+Rosenzweig--MacArthur field \eqref{eq:attack-field} with \(b=1/5\),
+\(m=9/10\), the three-stage tableau \eqref{eq:finite-tableau}
+and the selection in \cref{sec:finite-data}. Each wing starts on
+the invariant graph of its completed flow or map over a circle of
+period two. At the physical section \(U=u=2/5\) we vary the attack
+rate \(a=27/20+\eta c_pL\), with \(c_p=243/320\) and
+\(|L-3/8|\le r\). Equality of the two wing heights determines
+\(L_f\) for the flow and \(L_h\) for the map. The shift in attack
+rate is \(\Phi=\Delta a=a_\rk-a_\fl=\eta c_p(L_h-L_f)\).
+Here \(y\) denotes the scaled slow parameter and \(z\) the scaled step,
 \begin{equation}\label{eq:finite-box}
  \begin{gathered}
  0<k\le5/2,\qquad y=2^{19}\eta\in[y_-,y_+]=[1/2,10201/10000],\\
@@ -157,45 +184,47 @@ We use \(y\) for the scaled slow parameter and \(z\) for the scaled step,
  \end{gathered}
 \end{equation}
 
-The gain \(q\), scaled chain defect \(d\), and centered fourth-moment
-control \(t\) range over
 
+The three controls are the gain \(q\), the scaled chain defect
+\(d\) and the centered fourth-moment control \(t\). Their ranges are
 \begin{equation}\label{eq:moment-box}
  3/4\le q\le 1+1/75000,\qquad 1/2\le d\le3/2,\qquad
  3/4\le t\le11/8 .
 \end{equation}
 
-The tableau moments realizing \(q,d,t\) are given in
-\cref{supp:finite-input}. With \(C=10449/(2^{76}5^4)\), the
-normalized displacement compared on each step scan is
+
+\Cref{supp:finite-input} gives the moments realizing \(q,d,t\).
+In a \emph{step scan} we fix \(q,d,t,y\) and vary \(k\).
+With \(C=10449/(2^{76}5^4)\), the normalized displacement is
 \[
  F=\frac{\Phi}{\eta c_p N}=4q^2-3d-(z-2q)^2+E,\qquad N=Ck^2ye^2>0 .
 \]
-The polynomial retains the reference quartic coefficient. Its variation,
-the other trial terms and the error in replacing the actual roots by
-the trial enter \(E\) (\cref{sec:finite-transfer-body}).
-The positive factor \(\eta c_pN\) gives \(\Phi=(\eta c_pN)F\), so the two
-functions have the same zeros. At a zero,
-\(\Phi_k=(\eta c_pN)F_k=(\eta c_pN)(y/e)F_z\). Thus first-derivative
-stationarity transfers at a zero. The peak used below is the peak of \(F\) on
-\(1\le z\le5/2\). With \(q,d,t,y\) fixed, the sign of this peak determines
-whether the step scan has two crossings, one quadratic contact, or no equality
-in the full step window.
-A step scan fixes \(q,d,t,y\) and varies \(k\). A marked scan fixes \(q,d,t\)
-and the physical step \(k_b>0\), and varies \(\eta\). The \(h_0\) in the cutoff
-clause below is a freely prescribed normalized step bound.
+The quadratic in \(z\) comes from three terms of a trial approximation.
+For the quartic term in \(k\) before division we use only the first
+matrix in \eqref{eq:finite-tableau}. Its variation, the remaining
+trial terms and the error in approximating the actual roots all
+enter \(E\) (\cref{sec:finite-transfer-body}).
 
-At a stationary equality \((k_b,\eta_b)\) we have \(\Phi=\Phi_k=0\). If \(\Phi_{kk}<0\),
-\(\Phi_\eta<0\) at fixed step and \(\det D_{d,q}(\Phi,\Phi_k)\ne0\),
-\cref{lem:marked-fold} describes the nearby equality curve by
+Since \(\Phi=(\eta c_pN)F\) with a positive factor, the two functions
+have the same zeros. At each zero,
+\(\Phi_k=(\eta c_pN)F_k=(\eta c_pN)(y/e)F_z\), so stationarity
+there is equivalent to \(F_z=0\). We use the maximum of \(F\) on
+\(1\le z\le5/2\). Its sign determines the number of equalities
+over the full step window.
+
+In a \emph{marked scan} we hold the tableau and a physical step
+\(k_b>0\) fixed and vary \(\eta\). To relate the scans, consider
+a stationary equality \(\Phi=\Phi_k=0\) at \((k_b,\eta_b)\).
+Suppose \(\Phi_{kk}<0\), \(\Phi_\eta<0\) at fixed step and
+\(\det D_{d,q}(\Phi,\Phi_k)\ne0\). By \cref{lem:marked-fold},
+the nearby equality curve has the form
 \(\eta-\eta_b=H_b+2VX-X^2\) in an increasing step coordinate \(X\).
-The marked step is \(X=0\), where \(H_b\) is the slow height relative to
-\(\eta_b\). At \(X=V\) the slow height reaches its maximum, \(V^2\) above
-the marked height, with the controls fixed and the slow parameter varying
-on the equality curve. A step scan instead holds the slow parameter fixed
-and takes the maximum of \(F\) on \(1\le z\le5/2\) as \(k\) varies.
-At coincidence \(V=0\), and varying the controls gives either sign nearby.
-
+The marked step is \(X=0\). With the controls fixed, the slow
+parameter on the curve reaches its maximum at \(X=V\), exactly
+\(V^2\) above its value at the mark. The maximum occurs at the marked step for
+\(V=0\). Both signs of \(V\) occur for nearby controls.
+The cutoff \(h_0\) below is a freely prescribed bound on the
+normalized step.
 \begin{theorem}[Step equalities over the slow interval]\label{thm:finite-envelope}
 For the field, section, periodic selection and tableau of \cref{sec:finite-data}, take the boxes
 \eqref{eq:finite-box}--\eqref{eq:moment-box}. For each \((q,t,y)\)
@@ -231,14 +260,16 @@ in \cref{eq:finite-trace}.
 \end{theorem}
 
 Retuning solves \(\Phi=\Phi_k=0\) for \(d,q\) at the same \(k_b,y_-\).
-The \hyperref[sec:finite]{proof of Theorem~B} opens with the certificate replay instructions.
+The estimates in \cref{sec:finite,app:finite} give the upper step
+\(5/2\) independently of the existence constants in \cref{thm:displacement}.
 
 \smallskip\noindent\textbf{Proof roadmap.}
 For \cref{thm:displacement}, we measure the one-step height error at a
 common output abscissa. Two polynomial terms integrate to zero against
 each wing's half-Gaussian transport weight. Dividing the remaining section
 response by the transverse flow slope gives the root shift. Matching the
-incident heights improves the terminal error bound by two powers of the step.
+incident heights improves the terminal error bound by two powers
+of the step.
 
 To count finite-step equalities in \cref{thm:finite-envelope}, we correct
 a trial graph at the flow root. We transport its residual to the section

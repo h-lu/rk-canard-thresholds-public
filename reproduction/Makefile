@@ -1,15 +1,16 @@
 LATEXMK ?= latexmk
 PYTHON ?= python3
-export SOURCE_DATE_EPOCH ?= 1796256000
+export SOURCE_DATE_EPOCH ?= 1797120000
 export FORCE_SOURCE_DATE ?= 1
 CERTIFICATE_ROOT := finite-certificate
-OUTPUT_DIR := ../../output/pdf
-MANUSCRIPT_OUTPUT := $(OUTPUT_DIR)/fold-response-law-nonlinearity.pdf
+export OPENBLAS_NUM_THREADS := 1
+export OMP_NUM_THREADS := 1
+export MKL_NUM_THREADS := 1
+export MALLOC_ARENA_MAX := 2
 PAPER := fold-response-law-nonlinearity
-SUBMISSION_DIR := $(if $(wildcard cover_letter.tex),../../output/submission,.)
-SUBMISSION_ARCHIVE := $(SUBMISSION_DIR)/fold-response-law-nonlinearity-source.zip
-SUBMISSION_SOURCES := \
-	Makefile README.md SUBMISSION_MANIFEST.md CERTIFICATE.md certificate.sha256 package_source.py verify_statements.py statement-fingerprints.sha256 requirements.txt verify_links.py verify_figures.py verify_stage_components.py PROOF_MAP.md \
+ARCHIVE := RK-source.zip
+PACKAGE_SOURCES := \
+	Makefile README.md MANIFEST.md CERTIFICATE.md certificate.sha256 package_source.py verify_statements.py statement-fingerprints.sha256 requirements.txt verify_links.py verify_figures.py verify_stage_components.py verify_low_columns.py verify_section_bounds.py PROOF_MAP.md \
 	main.tex macros.tex abstract.tex introduction.tex \
 	physical_setting.tex main_results.tex \
 	finite_thresholds.tex applications.tex \
@@ -25,12 +26,14 @@ SUBMISSION_SOURCES := \
 	make_common_completion_threshold_validation.py \
 	make_invariant_graph_threshold_validation.py symbolic_audit_residual.py
 
-.PHONY: all audit finite-audit component-audit statement-audit link-audit figure-audit papers main package cover reproduce-threshold-figure release submission clean distclean
+.PHONY: all audit finite-audit component-audit statement-audit link-audit figure-audit papers main package clean distclean
 
 all: papers
 
 audit:
 	$(PYTHON) -B -W error symbolic_audit_residual.py
+	$(PYTHON) -B -W error verify_low_columns.py
+	$(PYTHON) -B -W error verify_section_bounds.py
 
 finite-audit:
 	sha256sum --status -c certificate.sha256
@@ -54,22 +57,8 @@ main: papers
 papers:
 	$(LATEXMK) -pdf -jobname=$(PAPER) -interaction=nonstopmode -halt-on-error main.tex
 
-cover: cover_letter.pdf
-
-reproduce-threshold-figure:
-	python3 make_common_completion_threshold_validation.py
-
-release: audit statement-audit papers
-	mkdir -p $(OUTPUT_DIR)
-	cp $(PAPER).pdf $(MANUSCRIPT_OUTPUT)
-
 package: audit statement-audit papers
-	$(PYTHON) package_source.py $(SUBMISSION_ARCHIVE) $(SUBMISSION_SOURCES) $(PAPER).pdf
-
-submission: package
-
-cover_letter.pdf: cover_letter.tex
-	$(LATEXMK) -pdf -interaction=nonstopmode -halt-on-error cover_letter.tex
+	$(PYTHON) package_source.py $(ARCHIVE) $(PACKAGE_SOURCES) $(PAPER).pdf
 
 clean:
 	$(LATEXMK) -c -jobname=$(PAPER) main.tex

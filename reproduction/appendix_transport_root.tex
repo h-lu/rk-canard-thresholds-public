@@ -1,7 +1,12 @@
 \section{Exact transport and capture of the numerical root}
 \label{app:transport-root}
 
-For the section response and the root transfer in \cref{thm:displacement}, reduce \(h_0\le1\) and take
+In \eqref{eq:finite-green} the section error is the sum of
+transported residuals and a contribution from the incoming graph.
+We bound the multipliers on each cell, compare their products with
+the Gaussian weight, and estimate the incoming term separately
+for the two parts of \cref{thm:displacement}. Reduce \(h_0\le1\)
+and take
 \begin{equation}
  \label{app-tr:small-rectangle}
  0<r\le r_0,\qquad 0<h\le h_0,\qquad H=hr\le r.
@@ -57,12 +62,12 @@ The two expressions agree on the overlap, as do their \(L\)-derivatives.
 
 \subsection{Gaussian products and mesh-weighted quadrature}
 
-In \eqref{eq:finite-green} the contribution of a polynomial source \(p\)
-involves \(H\sum_{k<N}P_kp(\xi_{k+1})\) on each wing. Here \(P\) denotes a positive polynomial majorant whose
-degree may increase from line to line.  Fixed algebraic powers of
-\(r^{-1}\) are absorbed by increasing the integer \(M\).
-
-
+For a polynomial source \(p\) in \eqref{eq:finite-green}, the sum
+to estimate on each wing is \(H\sum_{k<N}P_kp(\xi_{k+1})\).
+The subscripted \(P_k\) are products of cell multipliers. We use
+\(P\) without a subscript for a positive polynomial majorant whose
+degree may increase from line to line. We absorb fixed algebraic
+powers of \(r^{-1}\) by increasing the integer \(M\).
 The superscript \(\mathrm{pw}\) on a \(C_L^1\) norm means the supremum
 of the value and its total \(L\)-derivative over all open fixed-count
 patches. We first record the value estimate for general polynomial data.
@@ -316,8 +321,10 @@ This proves \cref{app-tr:Q-quadrature,app-tr:H-quadrature}.
 
 \subsection{The two terminal-data regimes}
 
-The two regimes of \cref{thm:displacement} require different estimates
-of the terminal term \(P_Nd(z_N,L)\) in \eqref{eq:finite-green}.
+The two parts of \cref{thm:displacement} use the same quadrature
+but different bounds for \(P_Nd(z_N,L)\) in \eqref{eq:finite-green}.
+Matching provides a factor \(H^2\) in the discrepancy at the
+incoming end of the chain.
 The exact residual of the shifted flow comparator can be written, on the
 side \(\varsigma\), as
 \begin{equation}

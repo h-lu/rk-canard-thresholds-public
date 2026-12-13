@@ -1,3 +1,16 @@
-At a planar fast--slow fold, a local maximal canard occurs when the attracting and repelling slow manifolds meet. We ask how Runge--Kutta discretization shifts the parameter at which they meet, and whether the two thresholds can agree at a positive step size. At very small steps, choosing the incoming slow manifolds independently for the flow and the map can obscure the numerical shift. Matching their graphs to second order resolves this ambiguity.
-
-For compact classes of analytic folds and compact families of Runge--Kutta methods of order at least two, we determine the leading coefficient of the shift. Of the two third-order Runge--Kutta defects, only the chain-tree defect enters this coefficient. For a specified three-stage family at a Rosenzweig--MacArthur fold, we classify the zeros of the shift in a finite step window. As a method parameter varies, two simple zeros merge at a quadratic contact and then disappear.
+Near a planar canard point, selected attracting and repelling slow graphs
+meet on a prescribed section at a threshold parameter.
+We ask how far Runge--Kutta discretization shifts
+this threshold and when the shift vanishes. For compact analytic
+fold classes and compact families of methods of order at least two, we compute the coefficient of
+\(h^2\varepsilon^2\) in the shift, where \(h\) is the normalized
+fast-time step and \(\varepsilon\) the slow parameter. Of the two
+third-order defects, only the chain defect contributes. Independent graph choices
+leave an exponentially small uncertainty. Matching at entry to second order
+gives convergence of the scaled shift as \(\varepsilon\to0\), uniformly
+over all sufficiently small positive steps.
+For a specified three-stage family
+and graph selection in a Rosenzweig--MacArthur system, interval bounds
+show that two zeros in a finite positive-step window
+coalesce and disappear as a tableau parameter varies, despite a
+strictly negative coefficient.

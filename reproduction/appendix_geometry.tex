@@ -1,10 +1,12 @@
 \section{Uniform invariant-graph geometry}
 \label{app:fold-geometry}
 
-For \cref{prop:fold-geometry} we construct the actual graphs, compare
-the section heights of two selections on the same wing of the same
-dynamics, and compute the transverse flow slope.
-
+In \cref{prop:fold-geometry} we need both the dependence on the
+incident graph and the dependence on the parameter. We first
+construct reference graphs that reach the section. We then compare
+two selections on a single wing for the same flow or the same map.
+Once we have bounded their difference at the section, we can compute
+the transverse slope using the reference flow graphs.
 Recall \(L_0(J)\) from \eqref{eq:main-L0-definition}.  It is continuous and
 bounded on \(\Gclass\).  Fix \(L_*>0\) so that
 \(\abs{L_0(J)}\le L_*-2\) for every \(J\in\Gclass\), and put
@@ -18,7 +20,9 @@ uniformly on the compact class.
 
 \subsection{The divided flow equation}
 
-Put \(\nu=r^2\) temporarily and write
+On the collar the height differs from the critical graph by
+\(O(r^2)\). We therefore measure the difference in units of
+\(r^2\), using the temporary notation \(\nu=r^2\). We write
 \begin{equation}
  \label{app-geom:divided-coordinate}
  \eps=\nu,
@@ -95,9 +99,10 @@ variation of constants is
 
 \subsection{Collar graphs and continuation to the fold}
 
-First construct the actual oriented step in divided coordinates. The
-stage calculation is local to the original field; the completion in
-this lemma serves the independent reference graphs.
+To construct the reference graphs for independent selections, we
+first express the inward step in divided coordinates. We compute
+the stages in the original field and then extend the resulting
+map beyond the collar.
 \begin{lemma}[Uniform divided stages and completed collar maps]
  \label{app-geom:completed-collar-map}
 Let \(q\in\{\att,\rep\}\) and \(K_q=I_q^{\rm col}\times\Lambda\). On the attracting collar take the positive
@@ -258,30 +263,49 @@ The inverse-base and normal rates satisfy
  \beta=1-\mathcal L_{11}-\ell\mathcal L_{12}\ge1-C_*h\omega,\qquad
  N=\mathcal L_{22}+\ell\mathcal L_{12}\le1-3\kappa h/4 .
 \]
-Taking \(mC_*\omega\le\kappa/2\) gives \(N/\beta^j\le1-c h\) for
-\(1\le j\le m\). These are the strict slope and smoothness conditions
-of \cite[H1 and Remark~0, Theorems~3 and~5, pp.~3, 7--15]{NippStoffer1992};
-the strip is a closed subset of the ambient normal line. The theorem
-gives the unique invariant graph and its derivatives for each \(h>0\).
+Reduce \(\omega\) so that \((m+1)C_*\omega\le\kappa/2\).
+Then \(N/\beta^j\le1-ch\) for \(0\le j\le m+1\).
 
-For their uniform bounds put \(D_S=(T(\cdot,S))^{-1}\).
-Differentiate \(S=V(\cdot,S)\circ D_S\) and the inverse equation
-\(T(\cdot,S)\circ D_S=\mathrm{id}\).
-At order \(j\) the coefficient of \(D^jS\circ D_S\), including its
-\(j\) inverse base factors, has norm at most \(N/\beta^j\)
-\cite[eqs.~(29)--(32), pp.~21--22]{NippStoffer1992}.
-With lower jets bounded, \(DD_S=I+O(h\omega)\); the lower-jet terms in
-each higher inverse derivative are \(O(h\omega)\).
-Every remaining term contains a higher normal-output derivative, a
-base derivative of its increment, a base-increment derivative, or a
-higher inverse-base derivative. Its bound is \(C_j h\). Consequently
+For a strip-valued graph \(S\) of Lipschitz constant at most \(\ell\),
+the projected map \(T_S=T(\cdot,S)\) has inverse Lipschitz constant
+at most \(1/\beta\). Indeed it is the identity plus a perturbation of
+Lipschitz constant at most \(1-\beta\), so each inverse equation
+has a unique solution by contraction. The image graph
+\(\bar S=V(\cdot,S)\circ T_S^{-1}\) stays in the strip and has the
+same slope bound. At the target \(T_S(w)\), subtract the value
+of a second image graph \(\bar R\), using
+\(\bar R(T_R(w))=V(w,R(w))\). This gives
+\[
+ \|\bar S-\bar R\|_\infty\le
+ (\mathcal L_{22}+\ell\mathcal L_{12})\|S-R\|_\infty .
+\]
+The closed space of these graphs is complete for the uniform norm,
+so the transform has a unique fixed graph in it. In fact any full
+orbit in the strip lies on this graph. The same subtraction against
+the fixed graph reduces vertical distance by \(N\) at each step,
+and the backward distances are bounded by the strip width.
+
+Start the iteration at a constant graph. To obtain differentiability
+of the limit we bound the smooth iterates through order \(m+1\).
+For \(2\le j\le m+1\) differentiate
+\(\bar S\circ T_S=V(\cdot,S)\) \(j\) times. The two highest jets satisfy
+\[
+ (D^j\bar S\circ T_S)(DT_S)^{\otimes j}
+  =\{V_v-(D\bar S\circ T_S)T_v\}D^jS+R_j .
+\]
+With lower jets of both iterates bounded, \(\|R_j\|\le C_jh\).
+All its terms contain a derivative of order at least two of \(V\)
+or a derivative of the base increment. Thus
 \begin{equation}\label{app-geom:uniform-collar-jets}
- \|D^jS\|\le (N/\beta^j)\|D^jS\|+C_j h,\qquad \|D^jS\|\le C_j/c .
+ \|D^j\bar S\|\le (N/\beta^j)\|D^jS\|+C'_jh,\qquad
+ \sup_n\|D^j S_n\|\le C'_j/c .
 \end{equation}
-The strip and slope bounds start the induction. The difference quotient
-at the preceding order has the same lower-jet factors; the \(m+1\)
-map derivatives bound the final quotient. On a lifted circle,
-uniqueness under period translation makes the graph periodic.
+Here \(S_n\) is the \(n\)th iterate. The strip and slope bounds
+start the induction. On compact base sets the last derivative bound
+gives equicontinuity through order \(m\). By Arzel\`a--Ascoli and
+a diagonal subsequence the uniform limit is \(C^m\) with the same
+bounds. On a lifted circle uniqueness under period translation makes
+it periodic.
 \end{proof}
 
 The additional flow derivative in the following construction has the weights of \cref{def:enhanced-selection}. At order five the collar bound is on
@@ -301,17 +325,18 @@ displayed bounds; its flow references have one additional uniform
 \begin{proof}
 For the flow, complete each oriented field separately on the collar, using
 the derivative cutoff \eqref{app-geom:normal-derivative-extension}
-for the normal field. The reduced graph is \(\Gamma_J^0\);
-\eqref{app-geom:coercivity} gives the uniform normal gap. These are the
-bounded-domain and parameter hypotheses of \cite[Theorem~1 and Remark~0,
-pp.~1--7]{Nipp1992Smooth}, with frozen base variable \(L\).
+for the normal field. On the collar the reduced equilibrium
+\(\Gamma_J^0\) has a uniform normal gap by
+\eqref{app-geom:coercivity}. Outside the collar use the same
+inward strip and derivative bounds as in the map completion.
 For its time-\(h\) map \((T,V)\) the integrated variational equations give
 \(\|D^j(T-\mathrm{id}_{w})\|\le C_jh\nu\),
 \(\|D^j(V-v)\|\le C_jh\) through the required orders \(j\ge1\),
 and \(|V_v|\le1-\kappa h\). The base-to-normal feedback costs \(O(h^2\nu)\).
 Apply \cref{lem:collar-jets} with \(m=7,\ \omega=\nu\).
-Commutation of time maps and uniqueness preserve the graph under the
-flow. For the separately completed numerical map use
+The image of each point of the fixed graph by any short positive
+flow time has a full time-\(h\) orbit in the strip by commutation.
+It therefore lies on the graph, giving flow tangency. For the separately completed numerical map use
 \cref{app-geom:completed-collar-map,lem:collar-jets} with the same orders.
 These seven base derivatives include \(i\le5,\ j\le2\) in \(x,L\).
 The completed numerical graph satisfies
@@ -325,15 +350,15 @@ graph is the pointwise root of
 neighbourhood, consistency of the stage branch and the normal implicit-function
 bound place this root within \(Ch\) of \(\Gamma_J^0\).  The maps at
 \(\nu>0\) and \(\nu=0\), made with the same cutoffs, differ by
-\(O(h\nu)\) in both components.  Corollary 4 of Nipp--Stoffer gives the
-explicit fixed-graph comparison
+\(O(h\nu)\) in both components.  For the graphs \(S_\nu,S_0\)
+evaluate both invariance equations from a common base point. The
+difference in target base points costs at most the slope bound times
+their separation. Taking the supremum over the first target gives
 \[
- \norm{S_\nu-S_0}_{C^0}
- \le\frac{\ell\,O(h\nu)+O(h\nu)}{1-N}
- \le C\nu,
- \qquad 1-N\ge\frac12\kappa h
+ (1-N)\|S_\nu-S_0\|_{C^0}
+ \le \ell\,O(h\nu)+O(h\nu),\qquad 1-N\ge\kappa h/2 .
 \]
-\cite[Corollary~4, pp.~12--14]{NippStoffer1992}.  This proves
+This proves
 \eqref{app-geom:collar-location} without a constant singular in \(h\).
 
 Restriction to the local neighbourhood gives
@@ -439,7 +464,7 @@ The multiplier is independent of \(L\). Equivalently the unknown
 \(1-R\ge c_\delta h\); at second order the same holds for \(w_{LL}\).
 Hence
 \(w,w_L,w_{LL}=O(\nu)\) on the initial arc. Each spatial
-\(z\)-derivative there contributes a factor \(r\). These estimates apply
+\(z\)-derivative of the bounded collar jets contributes a factor \(r\). These estimates apply
 also to any admitted collar used to start a matched pair.
 
 Along successive inward steps let \(s\ge t\) be the source and final
@@ -495,7 +520,8 @@ base factors for the target norm. The remaining terms are \(O(Hr)\):
 the frozen part contributes \(R_{zz}w\) and \(R_z Dw\),
 where \(R_{zz}=O(Hr+H^2)\). The \(\mathcal B\) terms carry \(Hr\),
 and the remaining base derivatives carry \(H\bar b\).
-The initial second-jet bounds therefore give
+On the initial arc \(w_{LL}=O(\nu)\), \(w_{zL}=O(r)\)
+and \(w_{zz}=O(r^2)\). The initial second-jet bounds therefore give
 \begin{equation}\label{eq:bridge-second-jet}\|D^2_{z,L}w\|\le Cr .\end{equation}
 In particular these conclusions use only admitted collar jets when the
 incoming graph is prescribed.
@@ -534,8 +560,9 @@ uniqueness of the scalar graph equation. Pasting each collar to its own bridge o
 uniform bounds, and reducing \(r_0,h_0\) completes the construction.
 \end{proof}
 \subsection{A slow-tube estimate independent of weight signs}
-The graph drift controls even the individual fast stage rates.
-
+The drift hypothesis bounds a weighted sum of stage rates.
+To extend the estimate to each fast stage rate we use the stage
+equations, since the weights may have either sign.
 \begin{lemma}[Uniform slow tube]
  \label{app-geom:slow-tube}
 Every admissible flow or numerical-map graph satisfies
@@ -576,8 +603,10 @@ terms in \eqref{app-geom:stage-fast-bound}--
 \eqref{app-geom:common-slow-tube} for the map.
 \end{proof}
 \subsection{Gaussian shielding of the outer selection}
-Compare two selections for the same dynamics at a common target.
-
+The preceding bound applies to any admissible graph. We now
+compare two such graphs at a common target, keeping the dynamics
+fixed. The contraction accumulated on the way to the section
+controls the effect of the initial choice.
 \begin{lemma}[Exponential closeness at the central section]
  \label{app-geom:shielding}
 For two admissible selections of the same flow, or of the same map with the
@@ -630,6 +659,12 @@ From each point one can take a unit segment in at least one direction
 inside \([0,\delta/r]\). Taylor's formula there gives
 \(|w_z|\le2\|w\|_\infty+\|w_{zz}\|_\infty/2\), including at \(z=0\).
 On the collar the divided collar bound gives \(w_z=O(r)\).
+For the inverse branch the same drift comparison follows from the
+stage equations even at an endpoint. At a graph input both signed
+tableaux have \(O(\nu)\) fast stage rates by
+\eqref{app-geom:stage-fast-bound} and the forward estimate.
+Thus each signed mean differs from \(f_J\) there by \(O(h\nu)\),
+and is at least \(c_d\nu/2\) after shrinking \(h_0\).
 On this bounded tube the divided stages in
 \cref{app-geom:bridge-factorization,app-geom:bridge-base-quotient}
 have bounded first \(z,W\) derivatives of \(\mathcal P_\varsigma\).
@@ -687,8 +722,9 @@ Multiplying by the scale factor
 \end{proof}
 
 \subsection{The transverse flow profile}
-The reference flow profile supplies the slope at the captured root.
-
+Having bounded the effect of changing the inlet, we vary \(L\).
+The difference of the two reference heights gives both the center
+of the response window and the slope at the flow root.
 \begin{lemma}[Gaussian flow crossing]
  \label{app-geom:flow-profile}
 Every admissible flow selection satisfies

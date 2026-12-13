@@ -24,7 +24,7 @@ def build_archive(destination, sources):
     try:
         with ZipFile(temporary, 'w') as archive:
             for name, data in sorted(entries.items()):
-                header = ZipInfo(name, (2026, 12, 3, 0, 0, 0))
+                header = ZipInfo(name, (2026, 12, 13, 0, 0, 0))
                 header.create_system = 3
                 header.external_attr = 0o100644 << 16
                 archive.writestr(header, data, compress_type=ZIP_DEFLATED)
