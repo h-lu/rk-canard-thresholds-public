@@ -1,0 +1,771 @@
+Local verification of RKPilot.Physical.theoremB
+Temporary absolute directories are replaced by <build> and <export>.
+The second check used the fresh output of the first check.
+
+$ cd formalization
+$ /usr/bin/time -v bash check-theorem-b.sh
+Verification directory <build>
+RKPilot/StatementB.lean: OK
+RKPilot/StatementA.lean: OK
+RKPilot/Physical.lean: OK
+RKPilot/Scalar.lean: OK
+RKPilot/Cell.lean: OK
+RKPilot/Enclosure.lean: OK
+lean-toolchain: OK
+lake-manifest.json: OK
+lakefile.toml: OK
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Prepared 467 modules, including the ordinary readback
+PASS kernel replay LeanCert.Core.Interval
+PASS kernel replay LeanCert.Core.IntervalRat.Basic
+PASS strict compile and replay RKPilot.Physical
+PASS strict compile and replay RKPilot.StatementA
+PASS strict compile and replay RKPilot.Scalar
+PASS strict compile and replay RKPilot.StatementB
+PASS strict compile and replay RKPilot.Finite.Superposition
+PASS strict compile and replay RKPilot.Finite.Volterra
+PASS strict compile and replay RKPilot.Finite.IntegralSystem
+PASS strict compile and replay RKPilot.Finite.OdeCurve
+PASS strict compile and replay RKPilot.Finite.FlightUnique
+PASS strict compile and replay RKPilot.Finite.OdeShooting
+PASS strict compile and replay RKPilot.Finite.ScalarArc
+PASS strict compile and replay RKPilot.Finite.SecantArc
+PASS strict compile and replay RKPilot.Finite.Variation
+PASS strict compile and replay RKPilot.Finite.ArcColumn
+PASS strict compile and replay RKPilot.Enclosure
+PASS strict compile and replay RKPilot.Cell
+PASS strict compile and replay RKPilot.Finite.FlowData
+PASS strict compile and replay RKPilot.Finite.TurnRates
+PASS strict compile and replay RKPilot.Finite.TurnEquation
+PASS strict compile and replay RKPilot.Finite.FlowInlet
+PASS strict compile and replay RKPilot.Finite.CircleSwitch
+PASS strict compile and replay RKPilot.Finite.CircleDamping
+PASS strict compile and replay RKPilot.Finite.CircleFieldDiff
+PASS strict compile and replay RKPilot.Finite.CircleFlight
+PASS strict compile and replay RKPilot.Finite.CirclePath
+PASS strict compile and replay RKPilot.Finite.CircleSmooth
+PASS strict compile and replay RKPilot.Finite.ScalarLocal
+PASS strict compile and replay RKPilot.Finite.FlowShooting
+PASS strict compile and replay RKPilot.Finite.FlowPeriodic
+PASS strict compile and replay RKPilot.Finite.LastEquation
+PASS strict compile and replay RKPilot.Finite.LastArc
+PASS strict compile and replay RKPilot.Finite.LastSensitivity
+PASS strict compile and replay RKPilot.Finite.FlowTerminal
+PASS strict compile and replay RKPilot.Finite.RKBox
+PASS strict compile and replay RKPilot.Finite.RKRate
+PASS strict compile and replay RKPilot.Finite.RKContraction
+PASS strict compile and replay RKPilot.Finite.RKSmooth
+PASS strict compile and replay RKPilot.Finite.RKCoordinates
+PASS strict compile and replay RKPilot.Finite.RKStep
+PASS strict compile and replay RKPilot.Finite.RKRows
+PASS strict compile and replay RKPilot.Finite.RKRelax
+PASS strict compile and replay RKPilot.Finite.RKZone
+PASS strict compile and replay RKPilot.Finite.RKLeading
+PASS strict compile and replay RKPilot.Finite.RKBounds
+PASS strict compile and replay RKPilot.Finite.RKChord
+PASS strict compile and replay RKPilot.Finite.RKChordBounds
+PASS strict compile and replay RKPilot.Finite.RKVariation
+PASS strict compile and replay RKPilot.Finite.RKAttack
+PASS strict compile and replay RKPilot.Finite.CircleChart
+PASS strict compile and replay RKPilot.Finite.CircleBarrier
+PASS strict compile and replay RKPilot.Finite.CircleColumns
+PASS strict compile and replay RKPilot.Finite.CircleRK
+PASS strict compile and replay RKPilot.Finite.CircleSpeeds
+PASS strict compile and replay RKPilot.Finite.CircleRKDiff
+PASS strict compile and replay RKPilot.Finite.CircleMix
+PASS strict compile and replay RKPilot.Finite.CircleMixDiff
+PASS strict compile and replay RKPilot.Finite.CircleHorizontal
+PASS strict compile and replay RKPilot.Finite.CircleLift
+PASS strict compile and replay RKPilot.Finite.CircleSaturation
+PASS strict compile and replay RKPilot.Finite.RecurrenceBase
+PASS strict compile and replay RKPilot.Finite.RecurrenceLinear
+PASS strict compile and replay RKPilot.Finite.RecurrenceDiff
+PASS strict compile and replay RKPilot.Finite.RecurrenceWeights
+PASS strict compile and replay RKPilot.Finite.RecurrenceBalance
+PASS strict compile and replay RKPilot.Finite.RecurrenceTransport
+PASS strict compile and replay RKPilot.Finite.RecurrenceSmooth
+PASS strict compile and replay RKPilot.Finite.BackwardWeights
+PASS strict compile and replay RKPilot.Finite.BackwardRule
+PASS strict compile and replay RKPilot.Finite.BackwardCompact
+PASS strict compile and replay RKPilot.Finite.BackwardBounds
+PASS strict compile and replay RKPilot.Finite.BackwardGerm
+PASS strict compile and replay RKPilot.Finite.CircleFamily
+PASS strict compile and replay RKPilot.Finite.CircleExtension
+PASS strict compile and replay RKPilot.Finite.CircleProjection
+PASS strict compile and replay RKPilot.Finite.CircleGraph
+PASS strict compile and replay RKPilot.Finite.CircleInlet
+PASS strict compile and replay RKPilot.Finite.CircleBackward
+PASS strict compile and replay RKPilot.Finite.CircleGerm
+PASS strict compile and replay RKPilot.Finite.RKStageMoment
+PASS strict compile and replay RKPilot.Finite.FlowTrial
+PASS strict compile and replay RKPilot.Finite.RKTrial
+PASS strict compile and replay RKPilot.Finite.RKModel
+PASS strict compile and replay RKPilot.Finite.RKTestBounds
+PASS strict compile and replay RKPilot.Finite.RKTestErrors
+PASS strict compile and replay RKPilot.Finite.RKResidual
+PASS strict compile and replay RKPilot.Finite.RKVertical
+PASS strict compile and replay RKPilot.Finite.RKPad
+PASS strict compile and replay RKPilot.Finite.RKTrack
+PASS strict compile and replay RKPilot.Finite.RKCone
+PASS strict compile and replay RKPilot.Finite.RKHorizontal
+PASS strict compile and replay RKPilot.Finite.RKTwoPoint
+PASS strict compile and replay RKPilot.Finite.MapSource
+PASS strict compile and replay RKPilot.Finite.MapReach
+PASS strict compile and replay RKPilot.Finite.MapCover
+PASS strict compile and replay RKPilot.Finite.MapGerm
+PASS strict compile and replay RKPilot.Finite.TimeChange
+PASS strict compile and replay RKPilot.Finite.FlowContinuation
+PASS strict compile and replay RKPilot.Finite.FlowBracket
+PASS strict compile and replay RKPilot.Finite.FlowReading
+PASS strict compile and replay RKPilot.Finite.MapPath
+PASS strict compile and replay RKPilot.Finite.MapProjection
+PASS strict compile and replay RKPilot.Finite.MapAttack
+PASS strict compile and replay RKPilot.Finite.MapComparison
+PASS strict compile and replay RKPilot.Finite.FlowRealization
+PASS strict compile and replay RKPilot.Finite.MapMatch
+PASS strict compile and replay RKPilot.Finite.MapRegular
+PASS strict compile and replay RKPilot.Finite.FlowRegular
+PASS strict compile and replay RKPilot.Finite.Endpoints
+PASS strict compile and replay RKPilot.Finite.PlaneLocal
+PASS strict compile and replay RKPilot.Finite.MethodRegular
+PASS strict compile and replay RKPilot.Finite.MethodRetune
+PASS strict compile and replay RKPilot.Finite.StepScale
+PASS strict compile and replay RKPilot.Finite.ScanRegular
+PASS strict compile and replay RKPilot.Finite.ScanColumns
+PASS strict compile and replay RKPilot.Finite.PhysicalScale
+PASS strict compile and replay RKPilot.Finite.PhysicalColumns
+PASS strict compile and replay RKPilot.Finite.PhysicalSigns
+PASS strict compile and replay RKPilot.Finite.RootTypes
+PASS strict compile and replay RKPilot.Finite.ScanBands
+PASS strict compile and replay RKPilot.Finite.ScanFamily
+PASS strict compile and replay RKPilot.Finite.ScanContact
+PASS strict compile and replay RKPilot.Finite.ScanImplicit
+PASS strict compile and replay RKPilot.Finite.ScanRates
+PASS strict compile and replay RKPilot.Finite.ScanMotion
+PASS strict compile and replay RKPilot.Finite.ScanMark
+PASS strict compile and replay RKPilot.Finite.TracePower
+PASS strict compile and replay RKPilot.Finite.TraceRate
+PASS strict compile and replay RKPilot.Finite.TraceJets
+PASS strict compile and replay RKPilot.Finite.TraceMoments
+PASS strict compile and replay RKPilot.Finite.TraceTrees
+PASS strict compile and replay RKPilot.Finite.TraceFrame
+PASS strict compile and replay RKPilot.Finite.TraceChart
+PASS strict compile and replay RKPilot.Finite.TraceMotion
+PASS strict compile and replay RKPilot.Finite.TraceExact
+PASS strict compile and replay RKPilot.Finite.TraceSecants
+PASS strict compile and replay RKPilot.Finite.TraceBlend
+PASS strict compile and replay RKPilot.Finite.TraceShift
+PASS strict compile and replay RKPilot.Finite.TraceGraph
+PASS strict compile and replay RKPilot.Finite.TraceVary
+PASS strict compile and replay RKPilot.Finite.TraceUniform
+PASS strict compile and replay RKPilot.Finite.TraceInlet
+PASS strict compile and replay RKPilot.Finite.TraceReach
+PASS strict compile and replay RKPilot.Finite.TraceGrowth
+PASS strict compile and replay RKPilot.Finite.TraceTail
+PASS strict compile and replay RKPilot.Finite.TraceResponse
+PASS strict compile and replay RKPilot.Finite.TraceColumns
+PASS strict compile and replay RKPilot.Finite.TraceField
+PASS strict compile and replay RKPilot.Finite.TraceForcing
+PASS strict compile and replay RKPilot.Finite.TraceProjection
+PASS strict compile and replay RKPilot.Finite.TraceAcceleration
+PASS strict compile and replay RKPilot.Finite.TraceBoundary
+PASS strict compile and replay RKPilot.Finite.TraceStrip
+PASS strict compile and replay RKPilot.Finite.TraceJoined
+PASS strict compile and replay RKPilot.Finite.TraceContinuation
+PASS strict compile and replay RKPilot.Finite.TraceInput
+PASS strict compile and replay RKPilot.Finite.TraceLinear
+PASS strict compile and replay RKPilot.Finite.TraceLoop
+PASS strict compile and replay RKPilot.Finite.TraceApply
+PASS strict compile and replay RKPilot.Finite.TraceDenominator
+PASS strict compile and replay RKPilot.Finite.TraceLimit
+PASS strict compile and replay RKPilot.Finite.TraceTrial
+PASS strict compile and replay RKPilot.Finite.TraceRemainder
+PASS strict compile and replay RKPilot.Finite.TraceLaurent
+PASS strict compile and replay RKPilot.Finite.TraceError
+PASS strict compile and replay RKPilot.Finite.TracePad
+PASS strict compile and replay RKPilot.Finite.TraceTube
+PASS strict compile and replay RKPilot.Finite.TracePrecision
+PASS strict compile and replay RKPilot.Finite.TraceCancel
+PASS strict compile and replay RKPilot.Finite.TraceSigns
+PASS strict compile and replay RKPilot.Finite.TraceActionRate
+PASS strict compile and replay RKPilot.Finite.TraceWeight
+PASS strict compile and replay RKPilot.Finite.TraceAction
+PASS strict compile and replay RKPilot.Finite.TraceDecay
+PASS strict compile and replay RKPilot.Finite.TraceRamp
+PASS strict compile and replay RKPilot.Finite.TraceCrude
+PASS strict compile and replay RKPilot.Finite.TraceBush
+PASS strict compile and replay RKPilot.Finite.TraceOffset
+PASS strict compile and replay RKPilot.Finite.TraceChain
+PASS strict compile and replay RKPilot.Finite.TraceLaw
+PASS strict compile and replay RKPilot.Finite.SeriesGrade
+PASS strict compile and replay RKPilot.Finite.SeriesStrip
+PASS strict compile and replay RKPilot.Finite.SeriesShift
+PASS strict compile and replay RKPilot.Finite.SeriesScheme
+PASS strict compile and replay RKPilot.Finite.SeriesTriangular
+PASS strict compile and replay RKPilot.Finite.SeriesFixed
+PASS strict compile and replay RKPilot.Finite.SeriesMass
+PASS strict compile and replay RKPilot.Finite.SeriesDivisor
+PASS strict compile and replay RKPilot.Finite.SeriesBounds
+PASS strict compile and replay RKPilot.Finite.SeriesEnvelope
+PASS strict compile and replay RKPilot.Finite.SeriesNaturality
+PASS strict compile and replay RKPilot.Finite.SeriesEval
+PASS strict compile and replay RKPilot.Finite.SeriesQuotient
+PASS strict compile and replay RKPilot.Finite.SeriesDefect
+PASS strict compile and replay RKPilot.Finite.SeriesUniform
+PASS strict compile and replay RKPilot.Finite.PackKeys
+PASS strict compile and replay RKPilot.Finite.PackCode
+PASS strict compile and replay RKPilot.Finite.PackAtoms
+PASS strict compile and replay RKPilot.Finite.PackSound
+PASS strict compile and replay RKPilot.Finite.PackMass
+PASS strict compile and replay RKPilot.Finite.PackLimit
+PASS strict compile and replay RKPilot.Finite.PackBook
+PASS strict compile and replay RKPilot.Finite.PackLookup
+PASS strict compile and replay RKPilot.Finite.PackCache
+PASS strict compile and replay RKPilot.Finite.PackRules
+PASS strict compile and replay RKPilot.Finite.PackWeights
+PASS strict compile and replay RKPilot.Finite.PackCompose
+PASS strict compile and replay RKPilot.Finite.PackHorner
+PASS strict compile and replay RKPilot.Finite.Certificate.DataW
+PASS strict compile and replay RKPilot.Finite.Certificate.DataB
+PASS strict compile and replay RKPilot.Finite.Certificate.DataF0
+PASS strict compile and replay RKPilot.Finite.Certificate.DataF1
+PASS strict compile and replay RKPilot.Finite.Certificate.DataF2
+PASS strict compile and replay RKPilot.Finite.Certificate.DataU0
+PASS strict compile and replay RKPilot.Finite.Certificate.DataU1
+PASS strict compile and replay RKPilot.Finite.Certificate.DataU2
+PASS strict compile and replay RKPilot.Finite.PackData
+PASS strict compile and replay RKPilot.Finite.PackStages
+PASS strict compile and replay RKPilot.Finite.PackGraph
+PASS strict compile and replay RKPilot.Finite.InnerChart
+PASS strict compile and replay RKPilot.Finite.InnerShrink
+PASS strict compile and replay RKPilot.Finite.InnerScheme
+PASS strict compile and replay RKPilot.Finite.InnerStages
+PASS strict compile and replay RKPilot.Finite.InnerTranslate
+PASS strict compile and replay RKPilot.Finite.InnerDegree
+PASS strict compile and replay RKPilot.Finite.InnerConstant
+PASS strict compile and replay RKPilot.Finite.InnerData
+PASS strict compile and replay RKPilot.Finite.PackPartition
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart0
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart1
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart2
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart3
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart4
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart5
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart6
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart7
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart8
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart9
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart10
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart11
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart12
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart13
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart14
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart15
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart16
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart17
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart18
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart19
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart20
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart21
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart22
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart23
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart24
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart25
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart26
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart27
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart28
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart29
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart30
+PASS strict compile and replay RKPilot.Finite.Certificate.GraphPart31
+PASS strict compile and replay RKPilot.Finite.Certificate.Graph
+PASS strict compile and replay RKPilot.Finite.PackBatch
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageF2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part0
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part1
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part2
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part3
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part4
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part5
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2Part6
+PASS strict compile and replay RKPilot.Finite.Certificate.StageG2
+PASS strict compile and replay RKPilot.Finite.PackExact
+PASS strict compile and replay RKPilot.Finite.InnerTidy
+PASS strict compile and replay RKPilot.Finite.InnerEstimates
+PASS strict compile and replay RKPilot.Finite.InnerDivisor
+PASS strict compile and replay RKPilot.Finite.InnerTail
+PASS strict compile and replay RKPilot.Finite.InnerDistance
+PASS strict compile and replay RKPilot.Finite.InnerChanges
+PASS strict compile and replay RKPilot.Finite.InnerErrors
+PASS strict compile and replay RKPilot.Finite.InnerCompare
+PASS strict compile and replay RKPilot.Finite.SeriesSolution
+PASS strict compile and replay RKPilot.Finite.SeriesRecover
+PASS strict compile and replay RKPilot.Finite.SeriesTransport
+PASS strict compile and replay RKPilot.Finite.SeriesStill
+PASS strict compile and replay RKPilot.Finite.SeriesNil
+PASS strict compile and replay RKPilot.Finite.SeriesNodes
+PASS strict compile and replay RKPilot.Finite.SeriesTranslate
+PASS strict compile and replay RKPilot.Finite.SeriesOrderTwo
+PASS strict compile and replay RKPilot.Finite.SeriesRead
+PASS strict compile and replay RKPilot.Finite.SeriesDual
+PASS strict compile and replay RKPilot.Finite.SeriesQuadratic
+PASS strict compile and replay RKPilot.Finite.FocusLedger
+PASS strict compile and replay RKPilot.Finite.FocusSum
+PASS strict compile and replay RKPilot.Finite.FocusBound
+PASS strict compile and replay RKPilot.Finite.CauchyCircle
+PASS strict compile and replay RKPilot.Finite.FocusDisk
+PASS strict compile and replay RKPilot.Finite.FocusPrincipal
+PASS strict compile and replay RKPilot.Finite.FocusBox
+PASS strict compile and replay RKPilot.Finite.FocusScale
+PASS strict compile and replay RKPilot.Finite.CauchyReal
+PASS strict compile and replay RKPilot.Finite.FocusReal
+PASS strict compile and replay RKPilot.Finite.FocusLine
+PASS strict compile and replay RKPilot.Finite.FocusHol
+PASS strict compile and replay RKPilot.Finite.FocusPartial
+PASS strict compile and replay RKPilot.Finite.FocusSigns
+PASS strict compile and replay RKPilot.Finite.FocusSlow
+PASS strict compile and replay RKPilot.Finite.FocusEnds
+PASS strict compile and replay RKPilot.Finite.FocusBand
+PASS strict compile and replay RKPilot.Finite.FocusRegion
+PASS strict compile and replay RKPilot.Finite.CarryRates
+PASS strict compile and replay RKPilot.Finite.CarryWeight
+PASS strict compile and replay RKPilot.Finite.CarryTerminal
+PASS strict compile and replay RKPilot.Finite.CarryClock
+PASS strict compile and replay RKPilot.Finite.CarryField
+PASS strict compile and replay RKPilot.Finite.CarryTaylor
+PASS strict compile and replay RKPilot.Finite.CarryOrder
+PASS strict compile and replay RKPilot.Finite.CarryBracket
+PASS strict compile and replay RKPilot.Finite.CarryLocal
+PASS strict compile and replay RKPilot.Finite.CarryInlet
+PASS strict compile and replay RKPilot.Finite.CarryOrigin
+PASS strict compile and replay RKPilot.Finite.CarryCollar
+PASS strict compile and replay RKPilot.Finite.CarryScale
+PASS strict compile and replay RKPilot.Finite.MotionJet
+PASS strict compile and replay RKPilot.Finite.FocusGerm
+PASS strict compile and replay RKPilot.Finite.FocusInterior
+PASS strict compile and replay RKPilot.Finite.FocusClosure
+PASS strict compile and replay RKPilot.Finite.FocusRead
+PASS strict compile and replay RKPilot.Finite.FlightStep
+PASS strict compile and replay RKPilot.Finite.FlightField
+PASS strict compile and replay RKPilot.Finite.FlightDiff
+PASS strict compile and replay RKPilot.Finite.FlightSolve
+PASS strict compile and replay RKPilot.Finite.FlightHol
+PASS strict compile and replay RKPilot.Finite.FlightSheet
+PASS strict compile and replay RKPilot.Finite.FlightGap
+PASS strict compile and replay RKPilot.Finite.FlightSample
+PASS strict compile and replay RKPilot.Finite.FlightDefect
+PASS strict compile and replay RKPilot.Finite.FlightTrial
+PASS strict compile and replay RKPilot.Finite.FlightForward
+PASS strict compile and replay RKPilot.Finite.FlightInverse
+PASS strict compile and replay RKPilot.Finite.FlightTable
+PASS strict compile and replay RKPilot.Finite.FlightUnits
+PASS strict compile and replay RKPilot.Finite.FlightPhysical
+PASS strict compile and replay RKPilot.Finite.FlightBridge
+PASS strict compile and replay RKPilot.Finite.FlightResidual
+PASS strict compile and replay RKPilot.Finite.FlightAnalytic
+PASS strict compile and replay RKPilot.Finite.MotionGraph
+PASS strict compile and replay RKPilot.Finite.MotionSize
+PASS strict compile and replay RKPilot.Finite.MotionBudget
+PASS strict compile and replay RKPilot.Finite.MotionRoad
+PASS strict compile and replay RKPilot.Finite.MotionSheet
+PASS strict compile and replay RKPilot.Finite.MotionFactors
+PASS strict compile and replay RKPilot.Finite.MotionCompress
+PASS strict compile and replay RKPilot.Finite.MotionMax
+PASS strict compile and replay RKPilot.Finite.MotionPeriodic
+PASS strict compile and replay RKPilot.Finite.MotionTotal
+PASS strict compile and replay RKPilot.Finite.MotionBounds
+PASS strict compile and replay RKPilot.Finite.MotionOps
+PASS strict compile and replay RKPilot.Finite.MotionImplicit
+PASS strict compile and replay RKPilot.Finite.MotionStage
+PASS strict compile and replay RKPilot.Finite.MotionRates
+PASS strict compile and replay RKPilot.Finite.MotionMild
+PASS strict compile and replay RKPilot.Finite.MotionRaw
+PASS strict compile and replay RKPilot.Finite.MotionOpening
+PASS strict compile and replay RKPilot.Finite.MotionSwitch
+PASS strict compile and replay RKPilot.Finite.MotionField
+PASS strict compile and replay RKPilot.Finite.MotionVelocity
+PASS strict compile and replay RKPilot.Finite.MotionIntegral
+PASS strict compile and replay RKPilot.Finite.MotionVariations
+PASS strict compile and replay RKPilot.Finite.MotionTime
+PASS strict compile and replay RKPilot.Finite.MotionMixed
+PASS strict compile and replay RKPilot.Finite.MotionDefect
+PASS strict compile and replay RKPilot.Finite.MotionTilt
+PASS strict compile and replay RKPilot.Finite.MotionProfile
+PASS strict compile and replay RKPilot.Finite.MotionTransfer
+PASS strict compile and replay RKPilot.Finite.MotionTerminal
+PASS strict compile and replay RKPilot.Finite.MotionLane
+PASS strict compile and replay RKPilot.Finite.MotionPair
+PASS strict compile and replay RKPilot.Finite.MotionApprox
+PASS strict compile and replay RKPilot.Finite.FocusPhysical
+PASS strict compile and replay RKPilot.Finite.FocusComparison
+PASS strict compile and replay RKPilot.Finite.FocusContinuity
+PASS strict compile and replay RKPilot.Finite.FocusPositive
+PASS strict compile and replay RKPilot.Finite.RayLane
+PASS strict compile and replay RKPilot.Finite.RayComplex
+PASS strict compile and replay RKPilot.Finite.RayBounds
+PASS strict compile and replay RKPilot.Finite.RayTable
+PASS strict compile and replay RKPilot.Finite.RaySurface
+PASS strict compile and replay RKPilot.Finite.RayProfile
+PASS strict compile and replay RKPilot.Finite.RayPerturb
+PASS strict compile and replay RKPilot.Finite.RayMirror
+PASS strict compile and replay RKPilot.Finite.RayRescale
+PASS strict compile and replay RKPilot.Finite.RayTests
+PASS strict compile and replay RKPilot.Finite.RayTrial
+PASS strict compile and replay RKPilot.Finite.FocusStill
+PASS strict compile and replay RKPilot.Finite.ChordSamples
+PASS strict compile and replay RKPilot.Finite.ChordRate
+PASS strict compile and replay RKPilot.Finite.ChordFields
+PASS strict compile and replay RKPilot.Finite.ChordArcs
+PASS strict compile and replay RKPilot.Finite.ChordGates
+PASS strict compile and replay RKPilot.Finite.ChordResponse
+PASS strict compile and replay RKPilot.Finite.ChordBounds
+PASS strict compile and replay RKPilot.Finite.ChordSelected
+PASS strict compile and replay RKPilot.Finite.ChordDyadic
+PASS strict compile and replay RKPilot.Finite.FocusBend
+PASS strict compile and replay RKPilot.Finite.FocusFlow
+PASS strict compile and replay RKPilot.Finite.RayScale
+PASS strict compile and replay RKPilot.Finite.RayRead
+PASS strict compile and replay RKPilot.Finite.TinyArrival
+PASS strict compile and replay RKPilot.Finite.TinyWeight
+PASS strict compile and replay RKPilot.Finite.TinyShift
+PASS strict compile and replay RKPilot.Finite.TinyMove
+PASS strict compile and replay RKPilot.Finite.TinyCross
+PASS strict compile and replay RKPilot.Finite.TinyPatch
+PASS strict compile and replay RKPilot.Finite.TinyStart
+PASS strict compile and replay RKPilot.Finite.TinySpeed
+PASS strict compile and replay RKPilot.Finite.TinyDisk
+PASS strict compile and replay RKPilot.Finite.TinyJet
+PASS strict compile and replay RKPilot.Finite.TinyLift
+PASS strict compile and replay RKPilot.Finite.TinyNodes
+PASS strict compile and replay RKPilot.Finite.TinyAverage
+PASS strict compile and replay RKPilot.Finite.TinyTangent
+PASS strict compile and replay RKPilot.Finite.TinyNormal
+PASS strict compile and replay RKPilot.Finite.TinyDouble
+PASS strict compile and replay RKPilot.Finite.TinyField
+PASS strict compile and replay RKPilot.Finite.TinyLanding
+PASS strict compile and replay RKPilot.Finite.TinyDerivative
+PASS strict compile and replay RKPilot.Finite.TinyCubic
+PASS strict compile and replay RKPilot.TheoremB
+RKPilot.Physical.theoremB : RKPilot.Physical.Statement
+'RKPilot.Physical.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS strict compile and replay FiniteReadback
+Checked 9850 declarations from 467 local modules
+PASS readback and axiom audit in <build>
+	Command being timed: "bash check-theorem-b.sh"
+	User time (seconds): 2679.13
+	System time (seconds): 936.67
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00:50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6496460
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 74014728
+	Voluntary context switches: 463054
+	Involuntary context switches: 564351
+	Swaps: 0
+	File system inputs: 13736
+	File system outputs: 428680
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+$ python3 -B check-theorem-b-export.py --nanoda <build>
+Proof exports in <export>
+PASS lean -j1 in 0.8s, peak 1695924 KiB
+replaying LeanCert.Core.Interval
+PASS leanchecker --verbose in 1.7s, peak 2831008 KiB
+PASS lean -j1 in 3.0s, peak 1763412 KiB
+replaying LeanCert.Core.IntervalRat.Basic
+PASS leanchecker --verbose in 1.6s, peak 2838232 KiB
+PASS LeanCert/Core/Interval.olean imports and declarations across 3 layers (11 declarations in final layer)
+PASS LeanCert/Core/IntervalRat/Basic.olean imports and declarations across 3 layers (160 declarations in final layer)
+PASS lean -j1 in 0.6s, peak 1562408 KiB
+PASS leanexport RKPilot.StatementB in 2.6s, peak 3015720 KiB
+PASS leanexport RKPilot.TheoremB in 15.9s, peak 3772876 KiB
+PASS 83 named definitions in the frozen statement export
+PASS 250 named proof dependencies including 136 certificate and 7 ledger checks
+PASS identical statement prefix of 74201645 bytes
+PASS RKPilot.Physical.theoremB : RKPilot.Physical.Statement
+PASS exported axioms Classical.choice Quot.sound propext
+18b27c8a8f4d089f1c33009c25d2c955a543b77695d7bf1fdfc4067758e43bf2  statement.ndjson
+feb199503018d1a053454e662dddcd078b14b3e77d13f2977e25a125b96f5235  theorem.ndjson
+Lean default kernel accepts the solution
+PASS leanchecker --from-export in 713.9s, peak 4289140 KiB
+PASS lean4lean --import in 853.0s, peak 4215328 KiB
+checked 58721 declarations
+PASS nanoda_bin nanoda.json in 880.3s, peak 3443712 KiB
+Checked 61006 declarations with no errors
+'_private.CertificateBReadback.0.TheoremBRegression.flipped_fails_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CertificateBReadback.0.TheoremBRegression.degree_rejected' does not depend on any axioms
+PASS lean -j1 in 3.8s, peak 2334364 KiB
+replaying CertificateBReadback
+PASS leanchecker --verbose in 4.8s, peak 3406064 KiB
+PASS proof from exports and certificate regression tests
+
+Nanoda output for the full export with the strict three-axiom allowlist
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 61006 declarations with no errors
+
+$ python3 -B generate-theorem-b.py
+W   221 rows   5347 words
+B   125 rows    429 words
+F0  197 rows   9601 words
+U0  191 rows   8499 words
+F1  197 rows   8538 words
+U1  191 rows   7595 words
+F2  197 rows   9725 words
+U2  191 rows   8628 words
+PASS 90 regenerated Lean files match byte for byte
+
+Supplemental counts obtained by reading the verified exports
+$ python3 -B - <export> <<'END'
+from collections import Counter
+import json
+from pathlib import Path
+import sys
+
+def summarize(path):
+    counts = Counter()
+    constructors = 0
+    types = 0
+    recursors = 0
+    for line in path.open("rb"):
+        if line.startswith((b'{"inductive":',b'{"def":',b'{"thm":',b'{"opaque":',b'{"axiom":',b'{"quot":')):
+            [(kind,d)] = json.loads(line).items()
+            counts[kind] += 1
+            if kind == "def" and d.get("safety") != "safe":
+                raise ValueError("unexpected definition safety")
+            if d.get("isUnsafe", False):
+                raise ValueError("unsafe declaration")
+            if kind == "inductive":
+                types += len(d["types"])
+                constructors += len(d["ctors"])
+                recursors += len(d["recs"])
+                for section in ("types", "ctors", "recs"):
+                    for ind in d[section]:
+                        if ind["isUnsafe"]:
+                            raise ValueError("unsafe inductive declaration")
+    print(path.name + " declaration records", dict(sorted(counts.items())))
+    print("Inductive types", types, "constructors", constructors, "recursors", recursors)
+    print("Record count",sum(counts.values()),"after expanding inductive blocks", sum(counts.values())-counts["inductive"]+types+constructors+recursors)
+    print("PASS definition and inductive declaration safety flags")
+for name in ("statement.ndjson","theorem.ndjson"):
+    summarize(Path(sys.argv[1]) / name)
+END
+statement.ndjson declaration records {'axiom': 3, 'def': 4585, 'inductive': 600, 'opaque': 2, 'quot': 4, 'thm': 11553}
+Inductive types 600 constructors 673 recursors 602
+Record count 16747 after expanding inductive blocks 18022
+PASS definition and inductive declaration safety flags
+theorem.ndjson declaration records {'axiom': 3, 'def': 11424, 'inductive': 1093, 'opaque': 2, 'quot': 4, 'thm': 46198}
+Inductive types 1093 constructors 1187 recursors 1095
+Record count 58724 after expanding inductive blocks 61006
+PASS definition and inductive declaration safety flags
+
+Comparison with the development objects (public, server and private layers)
+Compared 467 modules, 1401 object files and 204974320 bytes
+Nonidentical byte streams 0 []
+Object digest (module order, three raw digest bytestrings per module) 6164a74cc1483b48273c89387a32bb69faebf99fe7b748560a7bb0eee4e49a39
+Identical statement.ndjson and theorem.ndjson for both builds.
+
+Ordinary import of the 72 named items used in the mathematical guide
+LEAN_PATH is set to the fresh objects and external libraries, with the same strict flags.
+$ cat > Names.lean <<'END'
+module
+import RKPilot.TheoremB
+
+open RKPilot.Physical
+open RKPilot.Physical.Finite
+#check RK.original_lift
+#check flow_inlet_unique
+#check physical_arc
+#check flow_reading_iff
+#check flow_realization
+#check Circle.Setup.inlet_spec
+#check Circle.Setup.map_inlet_unique
+#check Circle.Setup.reading_iff
+#check Circle.Setup.reading_unique
+#check Circle.Setup.terminal_germ
+#check Model.reading
+#check Model.anti
+#check Model.root
+#check Model.interior
+#check Model.simple
+#check Model.smooth_root
+#check physical_realization
+#check physical_difference
+#check physical_section_regularity
+#check flow_root_germ
+#check Scan.Bands.left
+#check Scan.Bands.right
+#check Scan.Bands.concave
+#check Scan.Family.critical
+#check Scan.Critical.signed_at
+#check Scan.Critical.identifies
+#check Scan.Region.mark_gain
+#check Scan.Region.marked
+#check Scan.Region.gain_rates
+#check Scan.Region.slow_rates
+#check Scan.Region.count
+#check Scan.Region.through_gain
+#check Scan.Region.through_slow
+#check Scan.Region.face
+#check Scan.Region.slow_monotone
+#check orientations_of_signed
+#check retune_of_signed
+#check step_cutoff
+#check Trace.Family.limit
+#check Trace.Transfer.B_bounds
+#check Trace.Transfer.T_bound
+#check physical_trace_law
+#check Pack.verify
+#check Pack.Limit.check
+#check Pack.Book.approved_limits
+#check Pack.Certificate.checked
+#check Pack.Certificate.zeroF
+#check Pack.Certificate.zeroG
+#check Pack.Certificate.zeroW
+#check Inner.Knobs.restoreF
+#check Inner.Knobs.restoreG
+#check Inner.Knobs.restoreW
+#check Inner.Knobs.Allowed.shrink
+#check Inner.Knobs.Allowed.attack_difference
+#check Series.Window.fast
+#check Series.Window.slow_rate
+#check Series.Window.descent
+#check Series.Data.Order.derivatives
+#check Carry.root_bound
+#check Carry.Corrected.reading
+#check Inner.Focus.trial_eq
+#check Inner.Focus.step_value
+#check Inner.Focus.flow_value
+#check Inner.Focus.Tiny.value
+#check Inner.Focus.Tiny.Anchor.cubic_bound
+#check Inner.Focus.Ray.attack_bounds
+#check Inner.Focus.Ray.read_tangent
+#check Inner.Focus.Ray.read_curvature
+#check Inner.Focus.Tracking.region
+#check tracking
+#check region
+#check theoremB
+#print axioms theoremB
+END
+$ lean -j1 -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false Names.lean
+PASS 72 names checked. Last two output lines follow.
+RKPilot.Physical.theoremB : Statement
+'RKPilot.Physical.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Supplementary con-ron check of the following components only
+RKPilot.Physical.Statement
+RKPilot.Physical.Finite.physical_realization
+RKPilot.Physical.Finite.physical_section_regularity
+RKPilot.Physical.Finite.physical_trace_law
+RKPilot.Physical.Finite.step_cutoff
+RKPilot.Physical.Finite.Scan.Region.count
+RKPilot.Physical.Finite.Scan.Region.through_slow
+RKPilot.Physical.Finite.Scan.Region.face
+RKPilot.Physical.Finite.Scan.Region.marked
+RKPilot.Physical.Finite.Pack.verify
+RKPilot.Physical.Finite.Pack.Limit.check
+RKPilot.Physical.Finite.Pack.Book.fits
+RKPilot.Physical.Finite.Inner.Focus.Panel.scaled_eq
+4cf37d6645cb84c9a70303e8e2c8a889b8de41d79798964ca6fb68a3055a867f  structural.ndjson
+$ con-ron --verified --jobs=1 --progress=500 structural.ndjson
+con-ron: check done: 49030/49030 t=92.338s (check 76.037s)
+con-ron: done: parse 1.619s, install 14.682s, check 76.037s, 1 worker t=92.338s
+con-ron: accepted 50015 declarations (--verified)
+Seconds 93.18 KiB peak 1029936 exit 0
+
+Supplementary con-ron check of RKPilot.Physical.Finite.Pack.Certificate.F0_0 only
+f5ce450b99eab54ee6d832d1974735f6012b6cba55a3d79bc2e9224520c9088f  stage-faster.ndjson
+$ con-ron --verified --jobs=1 --progress=500 stage-faster.ndjson
+con-ron: check done: 5947/5947 t=2705.675s (check 2701.401s)
+con-ron: done: parse 0.224s, install 4.050s, check 2701.401s, 1 worker t=2705.675s
+con-ron: accepted 6278 declarations (--verified)
+Seconds 2705.88 KiB peak 4079644 exit 0
+
+Pinned toolchain files used in these checks (SHA-256)
+db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00  bin/lean
+2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798  bin/leanchecker
+8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5  bin/leanexport
+baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97  bin/lean4lean
+8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8  bin/nanoda_bin
+e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252  lib/lean/libleanshared.so
+4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef  bin/con-ron
+
+Comparison of the inherited sources with the original commit (SHA-256)
+PASS research branch, HEAD, original theorem A tag and tracked tree
+2724941a642d812634e19d14e1f31cd39747fc0c2fc8a848e919764071a7461f  RKPilot/Physical.lean
+0f1d6d9b2b90d1fd1abe426b15d7e5ec35122a3062b94c8f28ad16da9b966ac9  RKPilot/StatementA.lean
+03854749dc33a1ed015db65a9f02e80b4fe247385541c7d60211778f91fb9f99  RKPilot/StatementB.lean
+c17fbc344b65f65a518778d552ff7f7fa8022beafdbb609cbf541b2007c473fe  RKPilot/Enclosure.lean
+cc87843ba02a23b3a6280bc2a904a6b411ba27481fc0516643dcb5a054da921f  RKPilot/Scalar.lean
+25142a4b3a4f3da861c1a5c9dfe48e13158002d24e92da6477821cf25fa7c273  RKPilot/Cell.lean
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+bdaeb33bd5a9510b024ee388514948811250798f802987f1757579df48dfbd0e  lakefile.toml
+77a5483e4c60ca97c503366f27bed69244d2dd685f8c472e98f10347055ad2a1  lake-manifest.json
+cdd0e50a09eea257979fb0e3f8e6e6d009508515e3a22cf7e512a36fee378bb0  ../physical_setting.tex
+d0e58ac87d2445db16e9edc81bf0aff6b816c4f9ccd0d7f21b6291bb960dfeca  ../finite_thresholds.tex
+e46bda6560d499ebcc3342c1d40acb2b4ecfd1b92db92f7f3b7764a054195e83  ../appendix_finite.tex
+PASS byte-for-byte comparison to baseline
+PASS additional source review
+$ cd ..
+$ sha256sum --check --quiet SHA256SUMS
+PASS 77 paper file hashes
+$ sha256sum --check --quiet certificate.sha256
+PASS 38 original certificate file hashes
+$ python3 -B verify_statements.py
+statement: 36 fingerprints verified
+display: 22 fingerprints verified
+selection: 2 fingerprints verified
+certificate: 1 fingerprints verified
