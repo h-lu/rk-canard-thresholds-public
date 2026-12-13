@@ -3,16 +3,25 @@
 **Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0009-0000-2717-5968)
 
 [**Read the 54-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.0.0/fold-response-law-nonlinearity.pdf) ·
-[**Download the source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
-[**Replay Theorem B**](#replay-theorem-b) · [**Theorem B in Lean**](#theorem-b-in-lean) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24864706)
+[**Source and reproduction bundle (ZIP)**](https://raw.githubusercontent.com/h-lu/rk-canard-thresholds-public/v1.0.0/fold-response-law-nonlinearity-source.zip) ·
+[Zenodo DOI](https://doi.org/10.5281/zenodo.24864706)
 
-[![RK Theorem A — Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml/badge.svg?branch=formalization%2Ftheorem-a-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml?query=branch%3Aformalization%2Ftheorem-a-lean) · [Lean verification](#theorem-a-in-lean) · [Verified source tag](https://github.com/h-lu/rk-canard-thresholds-public/tree/theorem-a-lean-verified) · [Passing CI run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692)
+## Lean 4 verification
 
-**Main results:** Theorem A identifies the leading shift of the local maximal-canard threshold for the specified Runge–Kutta families. Theorem B gives certified positive-step coincidences in a specified family, with an interval-arithmetic replay.
+**Both Theorem A and Theorem B are formalized in Lean 4, and both dedicated CI runs passed.** These checks cover the frozen theorem statements within their stated hypotheses, not every result in the preprint.
 
-The GitHub manuscript and artifacts are pinned at [v1.0.0](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0); the Zenodo preprint is listed as version 3.0.0.
+| Theorem | What Lean verifies | Status and replay |
+| --- | --- | --- |
+| **A · Small-step threshold shift** | The common-window threshold roots and the leading shift law for the specified Runge–Kutta families. | [![Theorem A Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-a.yml/badge.svg?branch=formalization%2Ftheorem-a-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692) · [Replay](#theorem-a-in-lean) |
+| **B · Positive-step coincidences** | The two-simple / one-double / zero coincidence classification for the specified three-stage family. | [![Theorem B Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml/badge.svg?branch=theorem-b-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/49036743473) · [Replay](#theorem-b-in-lean) |
 
-## The question
+The proof sources are on the default branch in [`formalization/`](formalization/) and [`theorem-b/formalization/`](theorem-b/formalization/). The badges show the independently passing runs from before the merge; the source trees were merged unchanged. The [paper release](https://github.com/h-lu/rk-canard-thresholds-public/tree/v1.0.0) is unchanged.
+
+**Jump to:** [Mathematical results](#mathematical-results) · [How to verify in Lean](#how-to-verify-in-lean) · [Paper and reproduction](#paper-and-reproduction)
+
+## Mathematical results
+
+### The question
 
 Near a planar fast–slow fold, a local maximal canard appears when the
 attracting and repelling slow manifolds meet. The paper measures that
@@ -25,7 +34,7 @@ parameters can be compared directly.
 The paper answers two different questions: **what is the leading shift
 at small steps**, and **can the shift vanish at a strictly positive step?**
 
-## Theorem A: what causes the small-step shift?
+### Theorem A: what causes the small-step shift?
 
 For the compact classes of normalized analytic folds and finite-stage
 RK families of classical order at least two specified in the paper,
@@ -58,7 +67,32 @@ $$
   it with half-Gaussian weights. The transverse derivative of the section
   splitting converts the resulting height error into a parameter shift.
 
-## Theorem A in Lean
+### Theorem B: when do the flow and map thresholds agree exactly?
+
+For a specified **three-stage RK family at a Rosenzweig–MacArthur fold**,
+the paper studies the full positive-step window of the theorem rather than
+only its small-step expansion. With the other scan parameters fixed, varying
+the stated chain parameter leads to:
+
+| Parameter regime | Exact zero-shift step sizes in the stated window |
+| --- | --- |
+| Below the contact threshold | Two simple equalities |
+| At the contact threshold | One quadratic contact, and no other equality |
+| Above the contact threshold | No equality |
+
+The proof compares the **actual** map threshold with the actual flow
+threshold, not just the roots of a trial equation. It transports the trial
+graph's error to the common section, brackets the map threshold by opposite
+signs, and checks the height and curvature of a normalized threshold
+difference. A strictly positive normalization factor preserves the physical
+zeros. The [interval certificate](reproduction/CERTIFICATE.md) checks the
+bounds used for this classification and the separate marked-step diagram.
+The finite-step classification is specific to the field, family, and
+parameter ranges in the paper; it is not a general theorem for every RK method.
+
+## How to verify in Lean
+
+### Theorem A in Lean
 
 The verified source is pinned at [`theorem-a-lean-verified`](https://github.com/h-lu/rk-canard-thresholds-public/tree/theorem-a-lean-verified). The [passing GitHub Actions run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/48944587692) checked frozen source hashes, built the proof and its dependencies, checked the original statement and its axioms, and performed kernel replay of the `TheoremACheck` module. The public CI replay step does not recheck each imported module individually.
 
@@ -84,33 +118,41 @@ Lean and its dependencies are pinned in `lean-toolchain` and
 imports the original statement and the proof, checks their exact type match,
 and rejects every axiom other than `propext`, `Classical.choice`, and
 `Quot.sound`. The [GitHub Actions workflow](.github/workflows/rk-theorem-a.yml)
-runs the build and kernel replay. This Lean result is for **Theorem A**;
-Theorem B's interval-arithmetic replay below is a separate check.
+runs the build and kernel replay.
 
-## Theorem B: when do the flow and map thresholds agree exactly?
+### Theorem B in Lean
 
-For a specified **three-stage RK family at a Rosenzweig–MacArthur fold**,
-the paper studies the full positive-step window of the theorem rather than
-only its small-step expansion. With the other scan parameters fixed, varying
-the stated chain parameter leads to:
+The [Lean proof](theorem-b/formalization/RKPilot/TheoremB.lean) establishes
+`RKPilot.Physical.theoremB : RKPilot.Physical.Statement`, the
+[frozen finite-step statement](theorem-b/formalization/RKPilot/StatementB.lean)
+for the specified three-stage RK family. This covers the actual matching
+section, the positive-step zero/one/two-root classification, and the
+associated crossing and contact conclusions. The checked theorem depends
+only on `propext`, `Classical.choice` and `Quot.sound`. The scope is the
+paper's stated family and parameter domain, not arbitrary RK methods.
 
-| Parameter regime | Exact zero-shift step sizes in the stated window |
-| --- | --- |
-| Below the contact threshold | Two simple equalities |
-| At the contact threshold | One quadratic contact, and no other equality |
-| Above the contact threshold | No equality |
+See the [statement correspondence](theorem-b/formalization/TheoremB.md),
+[certificate guide](theorem-b/formalization/TheoremBCertificate.md), and
+[local verification instructions](theorem-b/formalization/verification-theorem-b.md).
+A clean replay checked 467 modules. The [passing dedicated CI run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/49036743473)
+rebuilt and kernel-replayed the Theorem B dependency closure
+and checked the exact frozen statement and axiom whitelist. The Theorem B
+workflow is independent of the Theorem A workflow. The three-checker exported-term replay is documented
+separately and is not part of this CI job.
 
-The proof compares the **actual** map threshold with the actual flow
-threshold, not just the roots of a trial equation. It transports the trial
-graph's error to the common section, brackets the map threshold by opposite
-signs, and checks the height and curvature of a normalized threshold
-difference. A strictly positive normalization factor preserves the physical
-zeros. The [interval certificate](reproduction/CERTIFICATE.md) checks the
-bounds used for this classification and the separate marked-step diagram.
-The finite-step classification is specific to the field, family, and
-parameter ranges in the paper; it is not a general theorem for every RK method.
+With the pinned toolchain installed through Elan:
 
-## Where to read
+```sh
+cd theorem-b/formalization
+sha256sum --check --quiet verification-theorem-b.sha256
+lake exe cache get
+lake build +LeanCert.Core.IntervalRat.Basic
+bash check-theorem-b.sh
+```
+
+## Paper and reproduction
+
+### Where to read
 
 | Part of the paper | What it covers |
 | --- | --- |
@@ -122,7 +164,7 @@ parameter ranges in the paper; it is not a general theorem for every RK method.
 
 See the [proof map](reproduction/PROOF_MAP.md) for a more detailed cross-reference.
 
-## Replay Theorem B
+### Replay the paper’s interval certificate
 
 The [certificate guide](reproduction/CERTIFICATE.md) maps each computation
 to the bound it verifies. From a fresh clone, with the tested Python version
@@ -143,42 +185,10 @@ the PDF. This is the manuscript’s interval-arithmetic replay. The separate
 [Lean formalization of Theorem B](#theorem-b-in-lean) checks the frozen
 statement and its certificate in Lean.
 
-## Rebuild the paper and figures
+### Rebuild the paper and figures
 
 The [reproduction directory](reproduction/) is an exact extraction of the
 versioned bundle. Its [build and integrity manifest](reproduction/SUBMISSION_MANIFEST.md)
 lists the TeX and Python toolchain, the paper build, and the figure, statement,
 and link audits. The plot inputs, numerical data, and production scripts
 are included. The [root checksums](SHA256SUMS) cover the downloadable PDF and ZIP.
-
-## Theorem B in Lean
-
-[![RK Theorem B — Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml/badge.svg?branch=theorem-b-lean)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b.yml?query=branch%3Atheorem-b-lean)
-
-The [Lean proof](theorem-b/formalization/RKPilot/TheoremB.lean) establishes
-`RKPilot.Physical.theoremB : RKPilot.Physical.Statement`, the
-[frozen finite-step statement](theorem-b/formalization/RKPilot/StatementB.lean)
-for the specified three-stage RK family. This covers the actual matching
-section, the positive-step zero/one/two-root classification, and the
-associated crossing and contact conclusions. The checked theorem depends
-only on `propext`, `Classical.choice` and `Quot.sound`. The scope is the
-paper's stated family and parameter domain, not arbitrary RK methods.
-
-See the [statement correspondence](theorem-b/formalization/TheoremB.md),
-[certificate guide](theorem-b/formalization/TheoremBCertificate.md), and
-[local verification instructions](theorem-b/formalization/verification-theorem-b.md).
-The author's clean replay checked 467 modules. The [passing dedicated CI run](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/49036743473)
-rebuilt and kernel-replayed the Theorem B dependency closure
-and checked the exact frozen statement and axiom whitelist. The Theorem B
-workflow is independent of the Theorem A workflow. The three-checker exported-term replay is documented
-separately and is not part of this CI job.
-
-With the pinned toolchain installed through Elan:
-
-```sh
-cd theorem-b/formalization
-sha256sum --check --quiet verification-theorem-b.sha256
-lake exe cache get
-lake build +LeanCert.Core.IntervalRat.Basic
-bash check-theorem-b.sh
-```
