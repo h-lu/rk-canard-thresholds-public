@@ -1,0 +1,38 @@
+version: "v0.4"
+project:
+  name: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Small-Step Shifts"
+  description: "For the admitted compact normalized analytic families and Runge\u2013Kutta tableaux, the continuous and discrete matching sections admit simple common-window threshold roots. The formalized result proves the signed leading shift, the uniform small-radius law for independently small step and radius on the matched branch, and the fixed-radius step expansion."
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L06"]
+sources:
+  - title: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Shifts and Their Zeros"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25145301"
+    location: "https://doi.org/10.5281/zenodo.25145301"
+    relationship: formalizes
+    note: "Frozen Theorem A of the 62-page public preprint. The finite-step classification Theorem B is separate."
+status:
+  scope: "Frozen Theorem A of the 62-page public preprint. The finite-step classification Theorem B is separate."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Lake dependencies."
+  notes: "Mainly AI-written; the human author has read and understood part of the work."
+review:
+  status: "agent-reviewed"
+  notes: "The public source was checked in its dedicated GitHub Lean workflow. The Challenge and Solution entries were prepared separately from the proof. No human peer review or full human verification is claimed."
+alignment:
+  statements:
+    - source: "Theorem A"
+      lean: "RKPilotRegistry.theorem_A"
+      module: "Solution"
+      status: "proved"

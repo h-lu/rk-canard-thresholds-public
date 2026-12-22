@@ -1,0 +1,38 @@
+version: "v0.4"
+project:
+  name: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Positive-Step Coincidences"
+  description: "For the specified physical section and three-stage Runge\u2013Kutta family, the formalization proves the two-simple, one-double, or zero positive-step coincidence classification in the stated parameter domains. It proves the genuine selected-branch realization, crossing and contact statements, and the positive-step cutoff law."
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L06"]
+sources:
+  - title: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Shifts and Their Zeros"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25145301"
+    location: "https://doi.org/10.5281/zenodo.25145301"
+    relationship: formalizes
+    note: "Frozen Theorem B of the 62-page public preprint, within its quantified family and parameter domains. Theorem A is separate."
+status:
+  scope: "Frozen Theorem B of the 62-page public preprint, within its quantified family and parameter domains. Theorem A is separate."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Lake dependencies."
+  notes: "Mainly AI-written; the human author has read and understood part of the work."
+review:
+  status: "agent-reviewed"
+  notes: "The public source was checked in its dedicated GitHub Lean workflow. The Challenge and Solution entries were prepared separately from the proof. No human peer review or full human verification is claimed."
+alignment:
+  statements:
+    - source: "Theorem B"
+      lean: "RKPilotRegistry.theorem_B"
+      module: "Solution"
+      status: "proved"
