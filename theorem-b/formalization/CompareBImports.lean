@@ -1,3 +1,5 @@
+module
+
 import Lean
 
 /-! Compare each layer of a pinned interval dependency with its fresh build.
@@ -9,7 +11,7 @@ private def parts (file : System.FilePath) : IO (Array ModuleData) := do
   let paths := #[file, OLeanLevel.server.adjustFileName file, OLeanLevel.private.adjustFileName file]
   return (← readModuleDataParts paths).map Prod.fst
 
-def main (args : List String) : IO Unit := do
+public def main (args : List String) : IO Unit := do
   let [reference, rebuilt] := args | throw <| IO.userError "expected two object directories"
   for path in ["LeanCert/Core/Interval.olean", "LeanCert/Core/IntervalRat/Basic.olean"] do
     let old ← parts (System.FilePath.mk reference / path)

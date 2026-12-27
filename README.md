@@ -168,8 +168,10 @@ For the first 65 named batch pairs common to both measured logs, time
 fell from 57,934.653 seconds to 337.704 seconds (about 172-fold).
 The complete optimized Con-Ron replay took 1,371.56 seconds.
 See the [verification and replay guide](rkB/README.md) for details and scope.
-The historical Theorem A and Theorem B proof trees, checksums, and
-manuscript remain available unchanged.
+The historical Theorem A and Theorem B mathematical proof sources and
+manuscript remain unchanged. The historical standalone import-comparison
+utility uses the module header for repository-wide compatibility; the
+original verified revision remains available at its pinned commit.
 
 ## Paper and reproduction
 
