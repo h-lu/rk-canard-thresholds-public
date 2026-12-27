@@ -151,6 +151,26 @@ lake build +LeanCert.Core.IntervalRat.Basic
 bash check-theorem-b.sh
 ```
 
+### Optimized Theorem B verification
+
+[![Optimized Theorem B official Lean CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b-optimized.yml/badge.svg?branch=main)](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b-optimized.yml)
+
+The [optimized independent comparison project](rkB/) proves the same frozen
+Theorem B through [`RKPilotRegistry.theorem_B`](rkB/Solution.lean), preserving
+all 128 named finite checks, the eight coefficient tables, and the original
+approval proofs. Three independent local exported-term checkers accepted
+the optimized proof: Con-Ron (57,870 checks), LeanChecker, and NanoDa
+(61,239 declarations).
+
+The proof reduces expensive finite certificate computation by establishing
+exact equivalence of shortened arithmetic and the original calculations.
+For the first 65 named batch pairs common to both measured logs, time
+fell from 57,934.653 seconds to 337.704 seconds (about 172-fold).
+The complete optimized Con-Ron replay took 1,371.56 seconds.
+See the [verification and replay guide](rkB/README.md) for details and scope.
+The historical Theorem A and Theorem B proof trees, checksums, and
+manuscript remain available unchanged.
+
 ## Paper and reproduction
 
 ### Where to read

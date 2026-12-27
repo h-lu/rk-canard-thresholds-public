@@ -1,0 +1,64 @@
+version: "v0.4"
+project:
+  name: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Positive-Step Coincidences"
+  description: >-
+    For one three-stage Runge–Kutta family at a Rosenzweig–MacArthur fold, the displacement of the selected physical thresholds has two simple positive-step zeros, one quadratic contact or no zero according to the chain control. The result covers the specified parameter boxes, contact motion, the marked equality and local retuning, the negative right trace and the prescribed cutoff.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NA"]
+  msc2020: ["65L06"]
+sources:
+  - title: "Local Maximal-Canard Thresholds under Runge\u2013Kutta Discretization: Shifts and Their Zeros"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25145301"
+    location: "https://github.com/h-lu/rk-canard-thresholds-public/blob/f706cbccbaf782cfd9e171f20b0508735323c923/fold-response-law-nonlinearity.pdf"
+    license: "CC-BY-4.0"
+    relationship: formalizes
+    note: "Frozen Theorem B of the 62-page public preprint, within its quantified family and parameter domains. Theorem A is separate."
+related_formalizations:
+  - id: "https://github.com/h-lu/rk-canard-thresholds-public/tree/f706cbccbaf782cfd9e171f20b0508735323c923/theorem-b/formalization"
+    relationship: builds-on
+    note: "Original proof of Theorem B, preserved with statement definitions regrouped for independent comparison."
+  - id: "https://github.com/h-lu/rk-canard-thresholds-public/tree/96810fe8ca2effe29bcae322b49181e6735d4457/rkB"
+    relationship: adapts
+    note: "Earlier comparison package. The entry theorem and Comparator target are unchanged."
+  - id: "https://github.com/alerad/leancert/tree/9a8e32901dc4606b6cfc5769fc35a6801a5662a6"
+    relationship: builds-on
+    note: "Rational interval enclosures. Apache-2.0."
+status:
+  scope: "The full frozen Theorem B (RKPilot.Physical.Statement) in section 2. Counts refer to Solution and its dependencies. Challenge contains one deliberate theorem hole."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RKPilotRegistry.theorem_B"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: "Historical Lean proof work, including the final recorded development run. Lean 4.36.0 with pinned dependencies."
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Comparison packaging, declaration and provenance checks, local build and export replay. The original proof is reused; optimized finite-certificate proofs and explicit analytic proof steps were developed and independently replayed in the revision."
+  notes: "Predominantly AI-written proof. The historical account reports partial reading and understanding by the author. The model list does not reconstruct all earlier runs or costs."
+fidelity:
+  divergences: "The continuous periodic strip class has unique invariant readings. The paper slope bound 500 is not a separate assertion. Signs of the marked coordinate are expressed by physical step slopes. The separate marked-diagram corollary is outside the target."
+review:
+  status: "agent-reviewed"
+  notes: "Agent review covered the paper, both frozen propositions, provenance and the comparison layout. The public development has historical build evidence. No claim of peer review, comprehensive human checking or Palomar acceptance."
+alignment:
+  statements:
+    - source: "Theorem B"
+      lean: "RKPilotRegistry.theorem_B"
+      module: "Solution"
+      status: "proved"
+      note: "The type is exactly RKPilot.Physical.Statement. See CORRESPONDENCE.md for hypotheses, endpoints and proof paths."
