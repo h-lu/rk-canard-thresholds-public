@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: 'Local Maximal-Canard Thresholds under Runge–Kutta Discretization: Small-Step
+    Shifts'
+  description: For the admitted compact normalized analytic families and Runge–Kutta
+    tableaux, the continuous and discrete matching sections admit simple common-window
+    threshold roots. The formalized result proves the signed leading shift, the uniform
+    small-radius law for independently small step and radius on the matched branch,
+    and the fixed-radius step expansion.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NA
+  msc2020:
+  - 65L06
+sources:
+- title: 'Local Maximal-Canard Thresholds under Runge–Kutta Discretization: Shifts
+    and Their Zeros'
+  type: paper
+  authors:
+  - Haibo Lu
+  id: 10.5281/zenodo.25145301
+  location: https://doi.org/10.5281/zenodo.25145301
+  relationship: formalizes
+  note: Frozen Theorem A of the 62-page public preprint. The finite-step classification
+    Theorem B is separate.
+status:
+  scope: Frozen Theorem A of the 62-page public preprint. The finite-step classification
+    Theorem B is separate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: RKPilotRegistry.theorem_A
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Lake dependencies.
+  notes: Mainly AI-written; the human author has read and understood part of the work.
+review:
+  status: agent-reviewed
+  notes: The public source was checked in its dedicated GitHub Lean workflow. The
+    Challenge and Solution entries were prepared separately from the proof. No human
+    peer review or full human verification is claimed. The previously failed preflight
+    archive omitted eight root support modules. These modules are restored byte-for-byte
+    from the already published Theorem A source and the complete locally built package.
+    The frozen Challenge and Solution are unchanged. Official preflight is pending.
+alignment:
+  statements:
+  - source: Theorem A
+    lean: RKPilotRegistry.theorem_A
+    module: Solution
+    status: proved
