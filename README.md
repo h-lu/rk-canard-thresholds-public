@@ -1,5 +1,9 @@
 # Local Maximal-Canard Thresholds under Runge–Kutta Discretization: Shifts and Their Zeros
 
+[![Theorem A official CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-a-palomar-preflight.yml/badge.svg?branch=main)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/52417712589) [![Theorem B official CI](https://github.com/h-lu/rk-canard-thresholds-public/actions/workflows/rk-theorem-b-optimized.yml/badge.svg?branch=main)](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/52090386004)
+
+**Formalization scope:** Theorem A (small-step threshold shift) and Theorem B (positive-step coincidences) passed separate exact official mechanical preflights; the other paper results are outside this scope. [official run 1](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/52417712589) · [official run 2](https://github.com/h-lu/rk-canard-thresholds-public/actions/runs/52090386004).
+
 **Haibo Lu** · Shanghai Institute of Technology · [ORCID](https://orcid.org/0009-0000-2717-5968)
 
 [**Read the 62-page preprint (PDF)**](https://github.com/h-lu/rk-canard-thresholds-public/blob/v1.1.0/fold-response-law-nonlinearity.pdf) ·
